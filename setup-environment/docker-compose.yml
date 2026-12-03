@@ -1,0 +1,30 @@
+services:
+  jupyter:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    volumes:
+      - type: bind
+        source: ../notebooks
+        target: /home/jovyan/work
+    ports:
+      - 8888:8888
+    command: "start-notebook.py --IdentityProvider.token=''"
+    depends_on:
+      - mysql
+  mysql:
+    image: mysql:8.4
+    command: --log-bin-trust-function-creators=1
+    environment:
+      MYSQL_ROOT_PASSWORD: bd
+      MYSQL_USER: bd
+      MYSQL_PASSWORD: bd
+      MYSQL_DATABASE: bd
+      TZ: Europe/Madrid
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql-init:/docker-entrypoint-initdb.d
+      - bd_mysql_data:/var/lib/mysql
+volumes:
+  bd_mysql_data:

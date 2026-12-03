@@ -1,0 +1,5 @@
+/* Enlaces de descarga sin icono */
+a.reference.download:before {
+  content: none;
+  padding: 0;
+}

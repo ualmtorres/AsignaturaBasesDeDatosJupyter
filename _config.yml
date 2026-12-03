@@ -1,0 +1,45 @@
+# Archivo _config.yml
+title: "Bases de datos"
+author: "Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería"
+logo: "assets/di.png"
+copyright: "2026"
+
+# Los notebooks se publican con las salidas guardadas; no se ejecutan al construir el libro
+execute:
+  execute_notebooks: "off"
+
+# Ficheros que no forman parte del libro (soluciones, entorno, ...)
+exclude_patterns:
+  - "**/*resuelto*"
+  - "**/.ipynb_checkpoints"
+  - "setup-environment/*"
+  - "README.md"
+  - "_build"
+
+repository:
+  url: https://github.com/ualmtorres/AsignaturaBasesDeDatosJupyter
+  path_to_book: "."
+  branch: main
+
+parse:
+  myst_enable_extensions:
+    - colon_fence
+    - dollarmath
+    - amsmath
+    - deflist
+
+sphinx:
+  config:
+    language: es
+
+html:
+  use_repository_button: true
+  use_issues_button: false
+  use_edit_page_button: false
+  use_multitoc_numbering: false
+
+latex:
+  latex_documents:
+    targetname: book.tex
+    # Autor de la portada del PDF, en LaTeX: \\ salta de línea. El "author" de arriba se usa en la web.
+    author: '\texorpdfstring{Manuel Torres, Manuel Muñoz \\[2ex] {\Large Departamento de Informática} \\ {\Large Universidad de Almería}}{Manuel Torres, Manuel Muñoz. Departamento de Informática. Universidad de Almería}'

@@ -1,0 +1,39 @@
+# Archivo _toc.yml
+format: jb-book
+
+root: notebooks/intro
+options:
+  numbered: false
+
+parts:
+  - caption: Antes de comenzar
+    chapters:
+    - file: notebooks/Labs/Lab00/entorno
+  - caption: Grupo docente
+    maxdepth: 3
+    chapters:
+    - file: notebooks/Docs/Tema1/tema1
+    - file: notebooks/Docs/Tema2/tema2
+    - file: notebooks/Docs/Tema3/tema3
+    - file: notebooks/Docs/Tema4/tema4
+      sections:
+      - file: notebooks/Docs/Tema4/sql-tutorial
+    - file: notebooks/Docs/Tema5/tema5
+    - file: notebooks/Docs/Tema6/tema6
+  - caption: Grupo de trabajo
+    maxdepth: 3
+    chapters:
+    - file: notebooks/Labs/Lab01/lab01
+      sections:
+      - file: notebooks/Labs/Lab01/actividad
+    - file: notebooks/Labs/Lab02/lab02
+      sections:
+      - file: notebooks/Labs/Lab02/actividad
+    - file: notebooks/Labs/Lab03/lab03
+      sections:
+      - file: notebooks/Labs/Lab03/sql-consultas
+      - file: notebooks/Labs/Lab03/sql-procedures-triggers
+    - file: notebooks/Labs/Lab04/lab04
+  - caption: Licencia
+    chapters:
+    - file: LICENSE
