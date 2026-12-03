@@ -1,0 +1,1365 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Tema 6. Transacciones y seguridad &#8212; Bases de datos</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=3b0a4402" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/Docs/Tema6/tema6';</script>
+    <link rel="index" title="Índice" href="../../../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../../../search.html" />
+    <link rel="next" title="Lab 01. Desarrollo de bases de datos con Microsoft Access" href="../../Labs/Lab01/lab01.html" />
+    <link rel="prev" title="Tema 5. Diseño de bases de datos relacionales mediante normalización" href="../Tema5/tema5.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/di.png" class="logo__image only-light" alt="Bases de datos - Home"/>
+    <script>document.write(`<img src="../../../_static/di.png" class="logo__image only-dark" alt="Bases de datos - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Búsqueda</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Bases de datos
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Antes de comenzar</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Labs/Lab00/entorno.html">Lab 00. Configuración del entorno de trabajo</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo docente</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Tema1/tema1.html">Tema 1. Introducción a las bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tema2/tema2.html">Tema 2. Modelado conceptual de bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tema3/tema3.html">Tema 3. Modelo relacional</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Tema4/tema4.html">Tema 4. Lenguajes de consulta: SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Tema4/sql-tutorial.html">Tutorial interactivo de SQL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tema5/tema5.html">Tema 5. Diseño de bases de datos relacionales mediante normalización</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Tema 6. Transacciones y seguridad</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo de trabajo</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Labs/Lab01/lab01.html">Lab 01. Desarrollo de bases de datos con Microsoft Access</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Labs/Lab01/actividad.html">Lab 01. Actividad. Aplicación de gestión de una biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Labs/Lab02/lab02.html">Lab 02. Diseño de bases de datos con MySQL Workbench</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Labs/Lab02/actividad.html">Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Labs/Lab03/lab03.html">Lab 03. SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Labs/Lab03/sql-consultas.html">Lab 03. Actividad. Consultas SQL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Labs/Lab03/sql-procedures-triggers.html">Lab 03. Actividad. Procedimientos almacenados y triggers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Labs/Lab04/lab04.html">Lab 04. Creación de una API REST para MySQL con FastAPI</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Licencia</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../LICENSE.html">Licencia</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/ualmtorres/AsignaturaBasesDeDatosJupyter" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Repositorio de origen"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/notebooks/Docs/Tema6/tema6.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Tema 6. Transacciones y seguridad</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transacciones">1. Transacciones</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#que-es-una-transaccion">1.1 Qué es una transacción</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-de-transaccion">1.2 Modelo de transacción</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estados-de-una-transaccion">1.3 Estados de una transacción</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#registro-del-sistema-log">1.4 Registro del sistema (log)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#propiedades-acid">1.5 Propiedades ACID</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problemas-del-acceso-concurrente">2. Problemas del acceso concurrente</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#actualizacion-perdida">2.1 Actualización perdida</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lectura-sucia">2.2 Lectura sucia</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otros-problemas">2.3 Otros problemas</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#serializabilidad">3. Serializabilidad</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#planes-en-serie-y-serializables">3.1 Planes en serie y serializables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operaciones-en-conflicto">3.2 Operaciones en conflicto</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grafo-de-precedencia">3.3 Grafo de precedencia</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#como-garantizan-los-sgbd-la-serializabilidad">3.4 Cómo garantizan los SGBD la serializabilidad</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transacciones-en-sql">4. Transacciones en SQL</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transacciones-en-mysql">4.1 Transacciones en MySQL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#confirmar-y-deshacer">4.2 Confirmar y deshacer</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#puntos-de-salvaguarda">4.3 Puntos de salvaguarda</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modo-de-acceso-y-nivel-de-aislamiento">4.4 Modo de acceso y nivel de aislamiento</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transacciones-read-only">4.5 Transacciones READ ONLY</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#niveles-de-aislamiento-y-anomalias">4.6 Niveles de aislamiento y anomalías</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bloqueos">4.7 Bloqueos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interbloqueos">4.8 Interbloqueos</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seguridad">5. Seguridad</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mecanismos-de-seguridad">5.1 Mecanismos de seguridad</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#control-de-acceso-basado-en-privilegios">5.2 Control de acceso basado en privilegios</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#usuarios-en-mysql">5.3 Usuarios en MySQL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#privilegios-en-mysql">5.4 Privilegios en MySQL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceder-privilegios-grant">5.5 Conceder privilegios: GRANT</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#privilegios-de-columna-y-vistas">5.6 Privilegios de columna y vistas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delegar-y-retirar-privilegios">5.7 Delegar y retirar privilegios</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#roles">5.8 Roles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#consultar-usuarios-y-privilegios">5.9 Consultar usuarios y privilegios</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen">Resumen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicios-de-autoevaluacion">Ejercicios de autoevaluación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bibliografia">Bibliografía</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursos">Recursos</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="tema-6-transacciones-y-seguridad">
+<h1>Tema 6. Transacciones y seguridad<a class="headerlink" href="#tema-6-transacciones-y-seguridad" title="Link to this heading">#</a></h1>
+<p>Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería</p>
+<p>Bases de datos. Grado en Ingeniería Informática. Universidad de Almería</p>
+<hr class="docutils" />
+<p>Una base de datos real la usan muchas personas a la vez: cajeros, aplicaciones web y procesos nocturnos leen y modifican los mismos datos al mismo tiempo. Este tema estudia dos mecanismos imprescindibles para que eso funcione. Las <strong>transacciones</strong> garantizan que las operaciones se ejecuten completas o no se ejecuten, que no se interfieran entre sí y que sus efectos no se pierdan. La <strong>seguridad</strong> controla qué puede ver o modificar cada usuario.</p>
+<p>Todos los ejemplos de concurrencia y de permisos se han ejecutado en MySQL 8.4 con varias sesiones abiertas a la vez, y los resultados que se muestran son los que devolvió el servidor. Puedes reproducirlos abriendo dos conexiones al entorno del <a class="reference internal" href="../../Labs/Lab00/entorno.html"><span class="std std-doc">Lab 00</span></a>, por ejemplo dos pestañas de MySQL Workbench.</p>
+<p><strong>Objetivos del tema.</strong> Al terminar este tema deberías ser capaz de:</p>
+<ul class="simple">
+<li><p>Explicar qué es una transacción, sus estados y las propiedades ACID.</p></li>
+<li><p>Reconocer los problemas del acceso concurrente: actualización perdida, lectura sucia, lectura no repetible y fantasmas.</p></li>
+<li><p>Decidir si un plan es serializable con el grafo de precedencia.</p></li>
+<li><p>Usar transacciones en MySQL: <code class="docutils literal notranslate"><span class="pre">START</span> <span class="pre">TRANSACTION</span></code>, <code class="docutils literal notranslate"><span class="pre">COMMIT</span></code>, <code class="docutils literal notranslate"><span class="pre">ROLLBACK</span></code>, <code class="docutils literal notranslate"><span class="pre">SAVEPOINT</span></code>, niveles de aislamiento y bloqueos.</p></li>
+<li><p>Entender los bloqueos y los interbloqueos y cómo los gestiona InnoDB.</p></li>
+<li><p>Gestionar usuarios, privilegios y roles con <code class="docutils literal notranslate"><span class="pre">CREATE</span> <span class="pre">USER</span></code>, <code class="docutils literal notranslate"><span class="pre">GRANT</span></code> y <code class="docutils literal notranslate"><span class="pre">REVOKE</span></code>.</p></li>
+</ul>
+<p><strong>Duración estimada:</strong> 6 horas.</p>
+<p><strong>Presentación del tema:</strong> <a class="reference download internal" download="" href="../../../_downloads/0920754546bf0851dcabbc672b7830cf/tema6-presentacion.pdf"><span class="xref download myst">Tema 6. Transacciones y seguridad (PDF)</span></a></p>
+<section id="transacciones">
+<h2>1. Transacciones<a class="headerlink" href="#transacciones" title="Link to this heading">#</a></h2>
+<section id="que-es-una-transaccion">
+<h3>1.1 Qué es una transacción<a class="headerlink" href="#que-es-una-transaccion" title="Link to this heading">#</a></h3>
+<p>Una <strong>transacción</strong> es una secuencia de operaciones que forma una unidad lógica de trabajo: se ejecuta entera o no se ejecuta. El ejemplo clásico es una transferencia de N € de la cuenta X a la cuenta Y:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Transacción 1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>leer(X)</p></td>
+</tr>
+<tr class="row-odd"><td><p>X := X − N</p></td>
+</tr>
+<tr class="row-even"><td><p>escribir(X)</p></td>
+</tr>
+<tr class="row-odd"><td><p>leer(Y)</p></td>
+</tr>
+<tr class="row-even"><td><p>Y := Y + N</p></td>
+</tr>
+<tr class="row-odd"><td><p>escribir(Y)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Si el sistema falla justo después de escribir X, el dinero ha salido de una cuenta sin llegar a la otra. El SGBD tiene que poder <strong>deshacer</strong> la escritura de X. Además, muchas transacciones se ejecutan <strong>a la vez</strong> sobre los mismos datos (concurrencia), y el SGBD debe evitar que se interfieran.</p>
+</section>
+<section id="modelo-de-transaccion">
+<h3>1.2 Modelo de transacción<a class="headerlink" href="#modelo-de-transaccion" title="Link to this heading">#</a></h3>
+<p>Para estudiar las transacciones se usa un modelo sencillo. La base de datos es un conjunto de <strong>elementos</strong> con nombre (X, Y), que pueden ser filas, bloques de disco o tablas, y una transacción hace dos tipos de operaciones sobre ellos:</p>
+<ul class="simple">
+<li><p><strong>leer(X):</strong> copia el valor de X de la base de datos a una variable del programa.</p></li>
+<li><p><strong>escribir(X):</strong> copia el valor de la variable a la base de datos.</p></li>
+</ul>
+<p>Los cálculos (X := X − N) se hacen en memoria. Lo que importa para la concurrencia y la recuperación son las lecturas y las escrituras. Además, el SGBD distingue estas operaciones de control:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">BEGIN_TRANSACTION</span></code>: comienza la transacción.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">READ</span></code> / <code class="docutils literal notranslate"><span class="pre">WRITE</span></code>: lecturas y escrituras.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">END_TRANSACTION</span></code>: han terminado las operaciones de la transacción.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">COMMIT</span></code>: confirma la transacción; sus cambios son definitivos.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ROLLBACK</span></code> (o <code class="docutils literal notranslate"><span class="pre">ABORT</span></code>): cancela la transacción; se deshacen todos sus cambios.</p></li>
+</ul>
+</section>
+<section id="estados-de-una-transaccion">
+<h3>1.3 Estados de una transacción<a class="headerlink" href="#estados-de-una-transaccion" title="Link to this heading">#</a></h3>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../../_images/estados.png"><img alt="Diagrama de estados: activa, parcialmente confirmada, confirmada, fallida y terminada, con las transiciones End, Commit, Abort y Rollback." src="../../../_images/estados.png" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 76 </span><span class="caption-text">Estados de una transacción.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Una transacción está <strong>activa</strong> mientras lee y escribe. Al terminar sus operaciones pasa a <strong>parcialmente confirmada</strong>. Todavía puede fallar en ese estado: por ejemplo, si el SGBD descubre que viola una restricción o no consigue escribir el registro en disco. Si todo va bien, se <strong>confirma</strong>. Si algo falla en cualquiera de los dos estados, pasa a <strong>fallida</strong> y se deshacen sus cambios. En los dos casos acaba <strong>terminada</strong>.</p>
+</section>
+<section id="registro-del-sistema-log">
+<h3>1.4 Registro del sistema (log)<a class="headerlink" href="#registro-del-sistema-log" title="Link to this heading">#</a></h3>
+<p>El SGBD anota en el <strong>registro</strong> (<em>log</em>) cada operación que modifica la base de datos:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[begin_transaction, T]
+[write_item, T, X, valorAntiguo, valorNuevo]
+[commit, T]
+[rollback, T]
+</pre></div>
+</div>
+<p>El registro se escribe <strong>antes</strong> que los propios datos (<em>write-ahead log</em>). Así, tras un fallo, el SGBD puede <strong>deshacer</strong> (con los valores antiguos) las transacciones que no llegaron a confirmarse y <strong>rehacer</strong> (con los valores nuevos) las confirmadas cuyos cambios no habían llegado al disco. También se puede usar para auditoría. En MySQL, InnoDB mantiene un <em>redo log</em> y un <em>undo log</em>, y el servidor tiene además un <em>binary log</em> que se usa para la replicación y la recuperación a un momento concreto.</p>
+</section>
+<section id="propiedades-acid">
+<h3>1.5 Propiedades ACID<a class="headerlink" href="#propiedades-acid" title="Link to this heading">#</a></h3>
+<p>Las garantías que ofrece un SGBD sobre las transacciones se resumen en cuatro propiedades, que ya presentamos en el Tema 1:</p>
+<dl class="simple myst">
+<dt>Atomicidad</dt><dd><p>La transacción se ejecuta entera o no se ejecuta. La garantiza el subsistema de recuperación, con el registro.</p>
+</dd>
+<dt>Consistencia</dt><dd><p>La transacción lleva la base de datos de un estado válido a otro válido. Es responsabilidad del programador de la transacción y de las restricciones de integridad.</p>
+</dd>
+<dt>Aislamiento (<em>Isolation</em>)</dt><dd><p>El efecto de la transacción es el mismo que si se ejecutara sola, aunque haya otras a la vez. Lo garantiza el control de concurrencia.</p>
+</dd>
+<dt>Durabilidad</dt><dd><p>Una vez confirmada, sus cambios no se pierden, aunque el sistema falle justo después. La garantiza también el registro.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="problemas-del-acceso-concurrente">
+<h2>2. Problemas del acceso concurrente<a class="headerlink" href="#problemas-del-acceso-concurrente" title="Link to this heading">#</a></h2>
+<p>Ejecutar las transacciones una detrás de otra sería seguro pero muy lento. Los SGBD intercalan sus operaciones, y si lo hacen sin control aparecen problemas. Supongamos dos transacciones: T1 transfiere N € de X a Y, y T2 carga M € en X.</p>
+<section id="actualizacion-perdida">
+<h3>2.1 Actualización perdida<a class="headerlink" href="#actualizacion-perdida" title="Link to this heading">#</a></h3>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../../../_images/actualizacion-perdida.png"><img alt="T1 y T2 leen X; T1 escribe X; después T2 escribe X a partir del valor que leyó." src="../../../_images/actualizacion-perdida.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 77 </span><span class="caption-text">Plan con actualización perdida.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>T1 y T2 leen X antes de que la otra lo escriba. T2 escribe su resultado a partir del valor que leyó, que no incluye la resta de T1, así que <strong>el cargo de T1 se pierde</strong>. Es lo que pasaría si dos cajeros cargaran a la vez en la misma cuenta sin ningún control.</p>
+</section>
+<section id="lectura-sucia">
+<h3>2.2 Lectura sucia<a class="headerlink" href="#lectura-sucia" title="Link to this heading">#</a></h3>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../../../_images/lectura-sucia.png"><img alt="T1 escribe X y, antes de que confirme, T2 lee ese valor." src="../../../_images/lectura-sucia.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 78 </span><span class="caption-text">Plan con lectura sucia.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>T2 lee el valor de X que ha escrito T1 <strong>antes de que T1 confirme</strong>. Si después T1 falla y se deshace, T2 ha trabajado con un valor que nunca existió. Además, T2 ya no se puede confirmar con seguridad, porque depende de T1.</p>
+</section>
+<section id="otros-problemas">
+<h3>2.3 Otros problemas<a class="headerlink" href="#otros-problemas" title="Link to this heading">#</a></h3>
+<dl class="simple myst">
+<dt>Lectura no repetible</dt><dd><p>T lee dos veces el mismo elemento y otra transacción lo modifica y confirma entre las dos lecturas. T obtiene dos valores distintos dentro de la misma transacción.</p>
+</dd>
+<dt>Fantasmas</dt><dd><p>Una variante de la anterior: entre dos consultas de T, otra transacción <strong>inserta</strong> filas que cumplen la condición de la consulta. La segunda vez aparecen filas nuevas.</p>
+</dd>
+<dt>Resumen incorrecto</dt><dd><p>T calcula un agregado (por ejemplo, el saldo total del banco) mientras otras transacciones modifican los datos. Suma unos valores antiguos y otros nuevos, y el total no corresponde a ningún momento real.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="serializabilidad">
+<h2>3. Serializabilidad<a class="headerlink" href="#serializabilidad" title="Link to this heading">#</a></h2>
+<section id="planes-en-serie-y-serializables">
+<h3>3.1 Planes en serie y serializables<a class="headerlink" href="#planes-en-serie-y-serializables" title="Link to this heading">#</a></h3>
+<p>Un <strong>plan</strong> (<em>schedule</em>) es el orden en que se ejecutan las operaciones de varias transacciones.</p>
+<ul class="simple">
+<li><p>En un <strong>plan en serie</strong>, las transacciones se ejecutan una detrás de otra, sin intercalarse. Siempre es correcto, pero no aprovecha la concurrencia.</p></li>
+<li><p>Un <strong>plan serializable</strong> intercala las operaciones, pero su resultado es equivalente al de algún plan en serie.</p></li>
+</ul>
+<p>El objetivo del control de concurrencia es admitir solo planes serializables, con la mayor concurrencia posible.</p>
+</section>
+<section id="operaciones-en-conflicto">
+<h3>3.2 Operaciones en conflicto<a class="headerlink" href="#operaciones-en-conflicto" title="Link to this heading">#</a></h3>
+<p>Dos operaciones están <strong>en conflicto</strong> si pertenecen a transacciones distintas, acceden al mismo elemento y al menos una es una escritura. Por ejemplo, r1(X) y w2(X) están en conflicto; r1(X) y r2(X) no (son dos lecturas), ni r1(X) y w2(Y) (son elementos distintos).</p>
+<p>El orden de dos operaciones en conflicto importa: cambiarlo cambia el resultado. Por eso dos planes son <strong>equivalentes</strong> (en conflictos) si ordenan igual todos los pares de operaciones en conflicto, y un plan es serializable si es equivalente a un plan en serie.</p>
+</section>
+<section id="grafo-de-precedencia">
+<h3>3.3 Grafo de precedencia<a class="headerlink" href="#grafo-de-precedencia" title="Link to this heading">#</a></h3>
+<p>Para comprobarlo se construye el <strong>grafo de precedencia</strong> (o de serialización):</p>
+<ol class="arabic simple">
+<li><p>Un nodo por cada transacción Ti del plan.</p></li>
+<li><p>Un arco Ti → Tj si una operación de Ti está en conflicto con una operación posterior de Tj, es decir, si Tj lee X después de que Ti lo escriba, escribe X después de que Ti lo lea o escribe X después de que Ti lo escriba.</p></li>
+</ol>
+<p><strong>El plan es serializable si y solo si el grafo no tiene ciclos.</strong> En ese caso, una ordenación topológica del grafo da el plan en serie equivalente: si T1 → T2 → T3, equivale a ejecutar T1, después T2 y después T3.</p>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="../../../_images/serializacion-1.png"><img alt="Plan de la actualización perdida con su grafo: arcos T1 → T2 y T2 → T1 sobre X." src="../../../_images/serializacion-1.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 79 </span><span class="caption-text">El plan de la actualización perdida no es serializable.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>En el plan de la actualización perdida, T1 lee X antes de que T2 lo escriba (arco T1 → T2), y T2 lee X antes de que T1 lo escriba (arco T2 → T1). El grafo tiene un ciclo: el plan no es serializable, y efectivamente su resultado no coincide con ningún orden en serie.</p>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="../../../_images/serializacion-2.png"><img alt="Plan de la lectura sucia con su grafo: solo el arco T1 → T2." src="../../../_images/serializacion-2.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 80 </span><span class="caption-text">Este plan sí es serializable.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>En el segundo plan, todas las operaciones de T1 sobre X van antes que las de T2: solo hay arcos T1 → T2. No hay ciclo, así que es serializable y equivale al plan en serie T1, T2. Ojo: que sea serializable no lo libra de la lectura sucia si T1 falla después. Para eso, además, T2 no debería confirmar antes que T1 (planes <strong>recuperables</strong>).</p>
+</section>
+<section id="como-garantizan-los-sgbd-la-serializabilidad">
+<h3>3.4 Cómo garantizan los SGBD la serializabilidad<a class="headerlink" href="#como-garantizan-los-sgbd-la-serializabilidad" title="Link to this heading">#</a></h3>
+<p>Los SGBD no construyen el grafo de cada plan: usan protocolos que solo producen planes serializables.</p>
+<dl class="simple myst">
+<dt>Bloqueos</dt><dd><p>Antes de leer un elemento, la transacción obtiene un bloqueo compartido; antes de escribirlo, uno exclusivo. Con el <strong>protocolo de bloqueo en dos fases</strong> (2PL), una transacción no adquiere bloqueos nuevos después de liberar alguno, y todos los planes resultantes son serializables. En la práctica, los bloqueos se mantienen hasta el <code class="docutils literal notranslate"><span class="pre">COMMIT</span></code> o el <code class="docutils literal notranslate"><span class="pre">ROLLBACK</span></code>.</p>
+</dd>
+<dt>Multiversión (MVCC)</dt><dd><p>El SGBD guarda versiones anteriores de las filas. Las lecturas ven una <strong>instantánea</strong> (<em>snapshot</em>) coherente y no bloquean a las escrituras, ni las escrituras a las lecturas. Es lo que hacen InnoDB, PostgreSQL y Oracle.</p>
+</dd>
+</dl>
+<p>MySQL combina las dos técnicas: MVCC para las lecturas normales y bloqueos de fila para las escrituras y las lecturas con <code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span></code>.</p>
+</section>
+</section>
+<section id="transacciones-en-sql">
+<h2>4. Transacciones en SQL<a class="headerlink" href="#transacciones-en-sql" title="Link to this heading">#</a></h2>
+<section id="transacciones-en-mysql">
+<h3>4.1 Transacciones en MySQL<a class="headerlink" href="#transacciones-en-mysql" title="Link to this heading">#</a></h3>
+<p>En el estándar SQL no hay una sentencia para comenzar una transacción: empieza sola con la primera sentencia, tras el <code class="docutils literal notranslate"><span class="pre">COMMIT</span></code> o el <code class="docutils literal notranslate"><span class="pre">ROLLBACK</span></code> de la anterior. MySQL, en cambio, trabaja por defecto en modo <strong>autocommit</strong>: cada sentencia es una transacción que se confirma sola. Para agrupar varias sentencias en una transacción se usa <code class="docutils literal notranslate"><span class="pre">START</span> <span class="pre">TRANSACTION</span></code> (o <code class="docutils literal notranslate"><span class="pre">BEGIN</span></code>), que la mantiene abierta hasta <code class="docutils literal notranslate"><span class="pre">COMMIT</span></code> o <code class="docutils literal notranslate"><span class="pre">ROLLBACK</span></code>.</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">autocommit</span><span class="p">,</span><span class="w"> </span><span class="o">@@</span><span class="n">transaction_isolation</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>En MySQL 8.4 devuelve <code class="docutils literal notranslate"><span class="pre">1</span></code> y <code class="docutils literal notranslate"><span class="pre">REPEATABLE-READ</span></code>: autocommit activado y el nivel de aislamiento por defecto. Ten en cuenta que las sentencias DDL (<code class="docutils literal notranslate"><span class="pre">CREATE</span></code>, <code class="docutils literal notranslate"><span class="pre">ALTER</span></code>, <code class="docutils literal notranslate"><span class="pre">DROP</span></code>) confirman implícitamente la transacción en curso y no se pueden deshacer.</p>
+</section>
+<section id="confirmar-y-deshacer">
+<h3>4.2 Confirmar y deshacer<a class="headerlink" href="#confirmar-y-deshacer" title="Link to this heading">#</a></h3>
+<p>La transferencia de 100 € de la cuenta 1 a la 2, en la sesión A:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">Cuenta</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numeroCta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">Cuenta</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numeroCta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Tras el <code class="docutils literal notranslate"><span class="pre">COMMIT</span></code>, otra sesión B ve los nuevos saldos: 9900 en la cuenta 1 y 20100 en la 2. Antes del <code class="docutils literal notranslate"><span class="pre">COMMIT</span></code> habría visto los antiguos.</p>
+<p>Con <code class="docutils literal notranslate"><span class="pre">ROLLBACK</span></code> se deshacen todos los cambios de la transacción:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Sentencia (sesión A)</p></th>
+<th class="head"><p>Resultado</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">START</span> <span class="pre">TRANSACTION</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UPDATE</span> <span class="pre">Cuenta</span> <span class="pre">SET</span> <span class="pre">saldo</span> <span class="pre">=</span> <span class="pre">saldo</span> <span class="pre">-</span> <span class="pre">100</span> <span class="pre">WHERE</span> <span class="pre">numeroCta</span> <span class="pre">=</span> <span class="pre">1</span></code></p></td>
+<td><p>1 fila</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">numeroCta,</span> <span class="pre">saldo</span> <span class="pre">FROM</span> <span class="pre">Cuenta</span> <span class="pre">WHERE</span> <span class="pre">numeroCta</span> <span class="pre">=</span> <span class="pre">1</span></code></p></td>
+<td><p>1, 9900</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ROLLBACK</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">numeroCta,</span> <span class="pre">saldo</span> <span class="pre">FROM</span> <span class="pre">Cuenta</span> <span class="pre">WHERE</span> <span class="pre">numeroCta</span> <span class="pre">=</span> <span class="pre">1</span></code></p></td>
+<td><p>1, 10000</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Dentro de la transacción, la propia sesión ve sus cambios. Tras el <code class="docutils literal notranslate"><span class="pre">ROLLBACK</span></code>, el saldo vuelve a ser 10 000.</p>
+</section>
+<section id="puntos-de-salvaguarda">
+<h3>4.3 Puntos de salvaguarda<a class="headerlink" href="#puntos-de-salvaguarda" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">SAVEPOINT</span> <span class="pre">nombre</span></code> marca un punto dentro de la transacción, y <code class="docutils literal notranslate"><span class="pre">ROLLBACK</span> <span class="pre">TO</span> <span class="pre">SAVEPOINT</span> <span class="pre">nombre</span></code> deshace solo lo que se hizo después de él. La transacción sigue abierta:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">Cuenta</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numeroCta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">antes</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">Cuenta</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numeroCta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">antes</span><span class="p">;</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>La cuenta 1 queda con saldo 0 y la 2 conserva sus 20 000.</p>
+</section>
+<section id="modo-de-acceso-y-nivel-de-aislamiento">
+<h3>4.4 Modo de acceso y nivel de aislamiento<a class="headerlink" href="#modo-de-acceso-y-nivel-de-aislamiento" title="Link to this heading">#</a></h3>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SET</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">ONLY</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">WRITE</span><span class="p">;</span>
+<span class="k">SET</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span>
+<span class="w">    </span><span class="k">SERIALIZABLE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">REPEATABLE</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">COMMITTED</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">UNCOMMITTED</span><span class="p">;</span>
+<span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">ONLY</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Sin <code class="docutils literal notranslate"><span class="pre">SESSION</span></code> ni <code class="docutils literal notranslate"><span class="pre">GLOBAL</span></code>, <code class="docutils literal notranslate"><span class="pre">SET</span> <span class="pre">TRANSACTION</span></code> afecta solo a la siguiente transacción; <code class="docutils literal notranslate"><span class="pre">SET</span> <span class="pre">SESSION</span> <span class="pre">TRANSACTION</span> <span class="pre">…</span></code> lo cambia para toda la sesión. Por defecto, las transacciones son <code class="docutils literal notranslate"><span class="pre">READ</span> <span class="pre">WRITE</span></code> y <code class="docutils literal notranslate"><span class="pre">REPEATABLE</span> <span class="pre">READ</span></code>.</p>
+</section>
+<section id="transacciones-read-only">
+<h3>4.5 Transacciones READ ONLY<a class="headerlink" href="#transacciones-read-only" title="Link to this heading">#</a></h3>
+<p>Una transacción <code class="docutils literal notranslate"><span class="pre">READ</span> <span class="pre">ONLY</span></code> no puede modificar datos: ni <code class="docutils literal notranslate"><span class="pre">INSERT</span></code>, ni <code class="docutils literal notranslate"><span class="pre">UPDATE</span></code>, ni <code class="docutils literal notranslate"><span class="pre">DELETE</span></code>, ni <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">…</span> <span class="pre">FOR</span> <span class="pre">UPDATE</span></code>.</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">ONLY</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">Personas</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">profesion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Profesor&#39;</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">dni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;1&#39;</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1792: Cannot execute statement in a READ ONLY transaction.
+</pre></div>
+</div>
+<p>Además, ve una <strong>instantánea tomada al empezar</strong>: durante toda la transacción no ve los cambios que confirmen otras. Es la <strong>lectura consistente a nivel de transacción</strong>, útil para generar informes sobre tablas que otros están modificando, porque todas las consultas del informe ven los mismos datos.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Sesión</p></th>
+<th class="head"><p>Sentencia</p></th>
+<th class="head"><p>Resultado</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">START</span> <span class="pre">TRANSACTION</span> <span class="pre">READ</span> <span class="pre">ONLY</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">*</span> <span class="pre">FROM</span> <span class="pre">Personas</span></code></p></td>
+<td><p>1, Manolo, NULL; 2, Juan, NULL</p></td>
+</tr>
+<tr class="row-even"><td><p>B</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UPDATE</span> <span class="pre">Personas</span> <span class="pre">SET</span> <span class="pre">profesion</span> <span class="pre">=</span> <span class="pre">'Profesor'</span> <span class="pre">WHERE</span> <span class="pre">dni</span> <span class="pre">=</span> <span class="pre">'1'</span></code></p></td>
+<td><p>1 fila</p></td>
+</tr>
+<tr class="row-odd"><td><p>A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">*</span> <span class="pre">FROM</span> <span class="pre">Personas</span></code></p></td>
+<td><p>1, Manolo, NULL; 2, Juan, NULL</p></td>
+</tr>
+<tr class="row-even"><td><p>A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">COMMIT</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">*</span> <span class="pre">FROM</span> <span class="pre">Personas</span></code></p></td>
+<td><p>1, Manolo, Profesor; 2, Juan, NULL</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Con <code class="docutils literal notranslate"><span class="pre">READ</span> <span class="pre">COMMITTED</span></code>, en cambio, la instantánea se toma al comienzo de <strong>cada sentencia</strong>: la segunda consulta de A ya vería «Profesor». Es la <strong>lectura consistente a nivel de sentencia</strong>.</p>
+</section>
+<section id="niveles-de-aislamiento-y-anomalias">
+<h3>4.6 Niveles de aislamiento y anomalías<a class="headerlink" href="#niveles-de-aislamiento-y-anomalias" title="Link to this heading">#</a></h3>
+<p>Con un nivel de aislamiento inferior a <code class="docutils literal notranslate"><span class="pre">SERIALIZABLE</span></code> pueden aparecer anomalías:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Nivel</p></th>
+<th class="head"><p>Lectura sucia</p></th>
+<th class="head"><p>Lectura no repetible</p></th>
+<th class="head"><p>Fantasmas</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">READ</span> <span class="pre">UNCOMMITTED</span></code></p></td>
+<td><p>Posible</p></td>
+<td><p>Posible</p></td>
+<td><p>Posible</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">READ</span> <span class="pre">COMMITTED</span></code></p></td>
+<td><p>No</p></td>
+<td><p>Posible</p></td>
+<td><p>Posible</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">REPEATABLE</span> <span class="pre">READ</span></code></p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+<td><p>Posible en el estándar; en InnoDB, no en las lecturas</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SERIALIZABLE</span></code></p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Más aislamiento significa más bloqueos y menos concurrencia. El DBA y los programadores eligen el nivel según lo que pueda tolerar cada proceso: un informe estadístico puede aceptar pequeñas imprecisiones; un proceso de facturación, no.</p>
+<p>Veamos cada anomalía en MySQL.</p>
+<p><strong>Lectura sucia.</strong> B resta 100 € de la cuenta 1 sin confirmar, y A la consulta:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Sesión</p></th>
+<th class="head"><p>Sentencia</p></th>
+<th class="head"><p>Resultado</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>B</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">START</span> <span class="pre">TRANSACTION</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>B</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UPDATE</span> <span class="pre">Cuenta</span> <span class="pre">SET</span> <span class="pre">saldo</span> <span class="pre">=</span> <span class="pre">saldo</span> <span class="pre">-</span> <span class="pre">100</span> <span class="pre">WHERE</span> <span class="pre">numeroCta</span> <span class="pre">=</span> <span class="pre">1</span></code></p></td>
+<td><p>1 fila</p></td>
+</tr>
+<tr class="row-even"><td><p>A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SET</span> <span class="pre">TRANSACTION</span> <span class="pre">ISOLATION</span> <span class="pre">LEVEL</span> <span class="pre">READ</span> <span class="pre">UNCOMMITTED</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">START</span> <span class="pre">TRANSACTION</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">saldo</span> <span class="pre">FROM</span> <span class="pre">Cuenta</span> <span class="pre">WHERE</span> <span class="pre">numeroCta</span> <span class="pre">=</span> <span class="pre">1</span></code></p></td>
+<td><p>9900</p></td>
+</tr>
+<tr class="row-odd"><td><p>B</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ROLLBACK</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">saldo</span> <span class="pre">FROM</span> <span class="pre">Cuenta</span> <span class="pre">WHERE</span> <span class="pre">numeroCta</span> <span class="pre">=</span> <span class="pre">1</span></code></p></td>
+<td><p>10000</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Con <code class="docutils literal notranslate"><span class="pre">READ</span> <span class="pre">UNCOMMITTED</span></code>, A lee 9900, un saldo que nunca llegó a confirmarse. En la misma situación con <code class="docutils literal notranslate"><span class="pre">READ</span> <span class="pre">COMMITTED</span></code>, A lee 10 000, el último valor confirmado.</p>
+<p><strong>Lectura no repetible y fantasmas.</strong> A lee dos veces dentro de la misma transacción mientras B modifica (resta 100 € de la cuenta 1) o inserta (una cuenta nueva en Downtown) y confirma entre las dos lecturas:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Nivel de A</p></th>
+<th class="head"><p>Saldo de la cuenta 1 (1.ª / 2.ª lectura)</p></th>
+<th class="head"><p>Cuentas de Downtown (1.ª / 2.ª lectura)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">READ</span> <span class="pre">COMMITTED</span></code></p></td>
+<td><p>10000 / 9900</p></td>
+<td><p>2 / 3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">REPEATABLE</span> <span class="pre">READ</span></code></p></td>
+<td><p>10000 / 10000</p></td>
+<td><p>2 / 2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>En <code class="docutils literal notranslate"><span class="pre">REPEATABLE</span> <span class="pre">READ</span></code>, InnoDB lee siempre la instantánea tomada en la primera lectura de la transacción, así que tampoco aparecen fantasmas en los <code class="docutils literal notranslate"><span class="pre">SELECT</span></code> normales. Las escrituras y las lecturas con <code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span></code> sí trabajan con los datos actuales, y para ellas InnoDB usa bloqueos de rango (<em>next-key locks</em>) que impiden insertar en el rango leído.</p>
+</section>
+<section id="bloqueos">
+<h3>4.7 Bloqueos<a class="headerlink" href="#bloqueos" title="Link to this heading">#</a></h3>
+<p>¿Qué impide la actualización perdida en MySQL? Un <code class="docutils literal notranslate"><span class="pre">UPDATE</span></code> bloquea las filas que modifica hasta el final de la transacción. Si otra transacción intenta modificar la misma fila, <strong>espera</strong>:</p>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="../../../_images/bloqueo.png"><img alt="A modifica la fila 1; B intenta modificarla y espera; cuando A confirma, la modificación de B se completa." src="../../../_images/bloqueo.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 81 </span><span class="caption-text">B espera a que A libere el bloqueo.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>B queda esperando hasta que A confirma y libera el bloqueo; entonces su <code class="docutils literal notranslate"><span class="pre">UPDATE</span></code> se completa. El resultado final contiene los dos cambios: Manuel, Profesor. Si la espera dura más de <code class="docutils literal notranslate"><span class="pre">innodb_lock_wait_timeout</span></code> segundos (50 por defecto), B recibe un error y debe reintentar:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1205: Lock wait timeout exceeded; try restarting transaction
+</pre></div>
+</div>
+<p>Un <code class="docutils literal notranslate"><span class="pre">SELECT</span></code> normal no bloquea: lee la instantánea. Si se va a modificar lo leído, por ejemplo cuando el nuevo saldo se calcula en la aplicación, hay que bloquear las filas al leerlas con <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">…</span> <span class="pre">FOR</span> <span class="pre">UPDATE</span></code>:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Cuenta</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numeroCta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+<span class="c1">-- la aplicación calcula el nuevo saldo</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">Cuenta</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numeroCta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Mientras A tiene la fila bloqueada, cualquier otra transacción que intente modificarla espera. <code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">SHARE</span></code> pone un bloqueo compartido: otras transacciones pueden leer la fila, pero no modificarla.</p>
+</section>
+<section id="interbloqueos">
+<h3>4.8 Interbloqueos<a class="headerlink" href="#interbloqueos" title="Link to this heading">#</a></h3>
+<p>Un <strong>interbloqueo</strong> (<em>deadlock</em>) se produce cuando dos transacciones se esperan mutuamente:</p>
+<figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="../../../_images/interbloqueo.png"><img alt="A bloquea la fila 1 y B la fila 2; B espera la fila 1 y A pide la fila 2; A recibe el error 1213 y B continúa." src="../../../_images/interbloqueo.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 82 </span><span class="caption-text">Interbloqueo entre dos transacciones.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>A ha bloqueado la fila 1 y B la fila 2. Después B pide la fila 1 (y espera a A) y A pide la fila 2 (y esperaría a B). Ninguna puede seguir. InnoDB detecta el ciclo en el grafo de esperas, elige una <strong>víctima</strong> (aquí A), la deshace entera y devuelve un error:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1213: Deadlock found when trying to get lock; try restarting transaction
+</pre></div>
+</div>
+<p>B continúa y confirma. En el resultado final está el cambio de B en la fila 2 (Juan, Profesor) y el de B en la fila 1 (Manuel), pero no los de A, que se deshicieron. La aplicación debe capturar el error 1213 y <strong>repetir la transacción</strong>. Para reducir los interbloqueos conviene que las transacciones sean cortas y que accedan a las filas siempre en el mismo orden.</p>
+</section>
+</section>
+<section id="seguridad">
+<h2>5. Seguridad<a class="headerlink" href="#seguridad" title="Link to this heading">#</a></h2>
+<section id="mecanismos-de-seguridad">
+<h3>5.1 Mecanismos de seguridad<a class="headerlink" href="#mecanismos-de-seguridad" title="Link to this heading">#</a></h3>
+<p>El DBA debe restringir qué partes de la base de datos puede ver o modificar cada usuario (Tema 1). Hay varios tipos de mecanismos:</p>
+<dl class="simple myst">
+<dt>Discrecional</dt><dd><p>El DBA o el propietario de cada objeto concede y retira <strong>privilegios</strong> a los usuarios. Es el que ofrece SQL.</p>
+</dd>
+<dt>Obligatorio</dt><dd><p>Objetos y usuarios tienen <strong>niveles de seguridad</strong> (público, confidencial, secreto…), y un usuario solo accede a objetos de su nivel o inferior. Se usa en entornos militares o gubernamentales.</p>
+</dd>
+<dt>Basado en roles</dt><dd><p>Los privilegios se asignan a <strong>roles</strong>, que representan funciones en la organización (cajero, auditor), y los roles se asignan a los usuarios.</p>
+</dd>
+</dl>
+</section>
+<section id="control-de-acceso-basado-en-privilegios">
+<h3>5.2 Control de acceso basado en privilegios<a class="headerlink" href="#control-de-acceso-basado-en-privilegios" title="Link to this heading">#</a></h3>
+<p>Los privilegios permiten hacer operaciones concretas: crear tablas, consultar, insertar, modificar, borrar… sobre objetos de distinta granularidad: toda la base de datos, una tabla o una columna. El conjunto de privilegios se puede ver como una <strong>matriz de usuarios × objetos</strong>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Cuenta</p></th>
+<th class="head"><p>Cliente</p></th>
+<th class="head"><p>Sucursal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>dba</p></td>
+<td><p>Todos</p></td>
+<td><p>Todos</p></td>
+<td><p>Todos</p></td>
+</tr>
+<tr class="row-odd"><td><p>cajero</p></td>
+<td><p>SELECT, UPDATE</p></td>
+<td><p>SELECT</p></td>
+<td><p>SELECT</p></td>
+</tr>
+<tr class="row-even"><td><p>auditor</p></td>
+<td><p>SELECT</p></td>
+<td><p>SELECT</p></td>
+<td><p>SELECT</p></td>
+</tr>
+<tr class="row-odd"><td><p>web</p></td>
+<td><p>SELECT (saldo)</p></td>
+<td><p>—</p></td>
+<td><p>SELECT</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="usuarios-en-mysql">
+<h3>5.3 Usuarios en MySQL<a class="headerlink" href="#usuarios-en-mysql" title="Link to this heading">#</a></h3>
+<p>En MySQL un usuario es un nombre más el equipo desde el que se conecta: <code class="docutils literal notranslate"><span class="pre">'ana'&#64;'%'</span></code> puede conectarse desde cualquier equipo y <code class="docutils literal notranslate"><span class="pre">'ana'&#64;'localhost'</span></code>, solo desde el propio servidor.</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;ana&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;Secreta1!&#39;</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="n">EXPIRE</span><span class="p">;</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;ana&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;Nueva2!&#39;</span><span class="p">;</span><span class="w">   </span><span class="c1">-- cambiar la contraseña</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;ana&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="w"> </span><span class="n">ACCOUNT</span><span class="w"> </span><span class="k">LOCK</span><span class="p">;</span><span class="w">              </span><span class="c1">-- bloquear la cuenta</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;ana&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="w"> </span><span class="n">ACCOUNT</span><span class="w"> </span><span class="n">UNLOCK</span><span class="p">;</span><span class="w">            </span><span class="c1">-- desbloquearla</span>
+<span class="k">DROP</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;ana&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">PASSWORD</span> <span class="pre">EXPIRE</span></code> obliga al usuario a cambiar la contraseña en su primera conexión. Si la cuenta está bloqueada, al conectarse recibe <code class="docutils literal notranslate"><span class="pre">3118:</span> <span class="pre">Access</span> <span class="pre">denied</span> <span class="pre">for</span> <span class="pre">user</span> <span class="pre">'ana'…</span> <span class="pre">Account</span> <span class="pre">is</span> <span class="pre">locked.</span></code> Los usuarios se guardan en la tabla <code class="docutils literal notranslate"><span class="pre">mysql.user</span></code>. En Oracle la sintaxis es parecida (<code class="docutils literal notranslate"><span class="pre">CREATE</span> <span class="pre">USER</span> <span class="pre">u</span> <span class="pre">IDENTIFIED</span> <span class="pre">BY</span> <span class="pre">p</span></code>) y los usuarios se consultan en la vista <code class="docutils literal notranslate"><span class="pre">ALL_USERS</span></code>.</p>
+</section>
+<section id="privilegios-en-mysql">
+<h3>5.4 Privilegios en MySQL<a class="headerlink" href="#privilegios-en-mysql" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Nivel</p></th>
+<th class="head"><p>Se escribe</p></th>
+<th class="head"><p>Ejemplos de privilegios</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Global</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ON</span> <span class="pre">*.*</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CREATE</span> <span class="pre">USER</span></code>, <code class="docutils literal notranslate"><span class="pre">RELOAD</span></code>, <code class="docutils literal notranslate"><span class="pre">SHUTDOWN</span></code> y todos los demás</p></td>
+</tr>
+<tr class="row-odd"><td><p>Base de datos</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ON</span> <span class="pre">Banco.*</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CREATE</span></code>, <code class="docutils literal notranslate"><span class="pre">DROP</span></code>, <code class="docutils literal notranslate"><span class="pre">CREATE</span> <span class="pre">VIEW</span></code>, <code class="docutils literal notranslate"><span class="pre">CREATE</span> <span class="pre">ROUTINE</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Tabla o vista</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ON</span> <span class="pre">Banco.Cuenta</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SELECT</span></code>, <code class="docutils literal notranslate"><span class="pre">INSERT</span></code>, <code class="docutils literal notranslate"><span class="pre">UPDATE</span></code>, <code class="docutils literal notranslate"><span class="pre">DELETE</span></code>, <code class="docutils literal notranslate"><span class="pre">REFERENCES</span></code>, <code class="docutils literal notranslate"><span class="pre">INDEX</span></code>, <code class="docutils literal notranslate"><span class="pre">TRIGGER</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Columna</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">(saldo)</span> <span class="pre">ON</span> <span class="pre">…</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SELECT</span></code>, <code class="docutils literal notranslate"><span class="pre">INSERT</span></code>, <code class="docutils literal notranslate"><span class="pre">UPDATE</span></code>, <code class="docutils literal notranslate"><span class="pre">REFERENCES</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Rutina</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ON</span> <span class="pre">PROCEDURE</span> <span class="pre">Banco.p</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EXECUTE</span></code>, <code class="docutils literal notranslate"><span class="pre">ALTER</span> <span class="pre">ROUTINE</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">REFERENCES</span></code> permite crear claves ajenas que apunten a la tabla. <code class="docutils literal notranslate"><span class="pre">ALL</span> <span class="pre">PRIVILEGES</span></code> concede todos los privilegios del nivel. En el estándar y en Oracle, el creador de un objeto tiene todos los privilegios sobre él; en MySQL los privilegios no dependen de quién creó el objeto.</p>
+</section>
+<section id="conceder-privilegios-grant">
+<h3>5.5 Conceder privilegios: GRANT<a class="headerlink" href="#conceder-privilegios-grant" title="Link to this heading">#</a></h3>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">GRANT</span><span class="w"> </span><span class="n">privilegios</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">objeto</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">usuarios</span><span class="w"> </span><span class="p">[</span><span class="k">WITH</span><span class="w"> </span><span class="k">GRANT</span><span class="w"> </span><span class="k">OPTION</span><span class="p">];</span>
+
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Transacciones</span><span class="p">.</span><span class="n">Cuenta</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;ana&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">SHOW</span> <span class="pre">GRANTS</span> <span class="pre">FOR</span> <span class="pre">'ana'&#64;'%'</span></code> muestra lo que tiene concedido:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>GRANT USAGE ON *.* TO `ana`@`%`
+GRANT SELECT ON `Transacciones`.`Cuenta` TO `ana`@`%`
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">USAGE</span></code> significa «ningún privilegio»: es la línea que tiene todo usuario. Con estos permisos, ana puede consultar las cuentas, pero no modificarlas ni consultar otras tablas:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>UPDATE Cuenta SET saldo = 0 WHERE numeroCta = 1;
+1142: UPDATE command denied to user &#39;ana&#39;@&#39;…&#39; for table &#39;Cuenta&#39;
+
+SELECT * FROM Personas;
+1142: SELECT command denied to user &#39;ana&#39;@&#39;…&#39; for table &#39;Personas&#39;
+</pre></div>
+</div>
+</section>
+<section id="privilegios-de-columna-y-vistas">
+<h3>5.6 Privilegios de columna y vistas<a class="headerlink" href="#privilegios-de-columna-y-vistas" title="Link to this heading">#</a></h3>
+<p>Los privilegios se pueden conceder solo sobre algunas columnas:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="p">(</span><span class="n">numeroCta</span><span class="p">,</span><span class="w"> </span><span class="n">nombreSuc</span><span class="p">),</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="p">(</span><span class="n">nombreSuc</span><span class="p">)</span>
+<span class="k">ON</span><span class="w"> </span><span class="n">Transacciones</span><span class="p">.</span><span class="n">Cuenta</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;ana&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>ana puede consultar el número y la sucursal de las cuentas, pero no el saldo: <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">saldo</span> <span class="pre">FROM</span> <span class="pre">Cuenta</span></code> da el error <code class="docutils literal notranslate"><span class="pre">1143:</span> <span class="pre">SELECT</span> <span class="pre">command</span> <span class="pre">denied</span> <span class="pre">to</span> <span class="pre">user</span> <span class="pre">'ana'&#64;'…'</span> <span class="pre">for</span> <span class="pre">column</span> <span class="pre">'saldo'</span> <span class="pre">in</span> <span class="pre">table</span> <span class="pre">'Cuenta'</span></code>.</p>
+<p>Para restringir también las <strong>filas</strong> se usan las <strong>vistas</strong>: se da permiso sobre la vista y no sobre la tabla. Es el nivel externo de la arquitectura ANSI/SPARC (Tema 1) usado como mecanismo de seguridad:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">CREATE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">CuentasDowntown</span><span class="w"> </span><span class="k">AS</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numeroCta</span><span class="p">,</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Cuenta</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nombreSuc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Downtown&#39;</span><span class="p">;</span>
+
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">CuentasDowntown</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;ana&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>ana ve las cuentas 1 y 2 a través de la vista, pero no puede consultar la tabla <code class="docutils literal notranslate"><span class="pre">Cuenta</span></code>.</p>
+</section>
+<section id="delegar-y-retirar-privilegios">
+<h3>5.7 Delegar y retirar privilegios<a class="headerlink" href="#delegar-y-retirar-privilegios" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">WITH</span> <span class="pre">GRANT</span> <span class="pre">OPTION</span></code> permite al usuario conceder ese mismo privilegio a otros. <code class="docutils literal notranslate"><span class="pre">REVOKE</span></code> lo retira:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">REVOKE</span><span class="w"> </span><span class="n">privilegios</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">objeto</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">usuarios</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>En el estándar, <code class="docutils literal notranslate"><span class="pre">REVOKE</span> <span class="pre">…</span> <span class="pre">CASCADE</span></code> retira también los privilegios que el usuario concedió a otros a partir del suyo. Para eso el SGBD necesita un <strong>grafo de concesión</strong> que recuerde quién concedió cada privilegio. <strong>MySQL no lo hace</strong>: los privilegios no recuerdan quién los concedió.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Usuario</p></th>
+<th class="head"><p>Sentencia</p></th>
+<th class="head"><p>Resultado</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>root</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GRANT</span> <span class="pre">SELECT</span> <span class="pre">ON</span> <span class="pre">Transacciones.Cuenta</span> <span class="pre">TO</span> <span class="pre">'ana'&#64;'%'</span> <span class="pre">WITH</span> <span class="pre">GRANT</span> <span class="pre">OPTION</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>ana</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GRANT</span> <span class="pre">SELECT</span> <span class="pre">ON</span> <span class="pre">Transacciones.Cuenta</span> <span class="pre">TO</span> <span class="pre">'luis'&#64;'%'</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>luis</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">COUNT(*)</span> <span class="pre">AS</span> <span class="pre">cuentas</span> <span class="pre">FROM</span> <span class="pre">Transacciones.Cuenta</span></code></p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>root</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">REVOKE</span> <span class="pre">SELECT</span> <span class="pre">ON</span> <span class="pre">Transacciones.Cuenta</span> <span class="pre">FROM</span> <span class="pre">'ana'&#64;'%'</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>luis</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">COUNT(*)</span> <span class="pre">AS</span> <span class="pre">cuentas</span> <span class="pre">FROM</span> <span class="pre">Transacciones.Cuenta</span></code></p></td>
+<td><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Tras retirar el privilegio a ana, luis lo conserva. Hay que retirárselo expresamente. Por eso conviene usar <code class="docutils literal notranslate"><span class="pre">WITH</span> <span class="pre">GRANT</span> <span class="pre">OPTION</span></code> con prudencia.</p>
+</section>
+<section id="roles">
+<h3>5.8 Roles<a class="headerlink" href="#roles" title="Link to this heading">#</a></h3>
+<p>Un <strong>rol</strong> es un grupo de privilegios (y de otros roles) con nombre. Se concede a los usuarios como si fuera un privilegio, y simplifica mucho la gestión: cuando cambian las funciones de un puesto, se cambia el rol y no cada usuario. MySQL admite roles desde la versión 8.0; Oracle trae roles predefinidos como <code class="docutils literal notranslate"><span class="pre">CONNECT</span></code>, <code class="docutils literal notranslate"><span class="pre">RESOURCE</span></code> y <code class="docutils literal notranslate"><span class="pre">DBA</span></code>.</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="s1">&#39;consulta&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;gestion&#39;</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Transacciones</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;consulta&#39;</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">INSERT</span><span class="p">,</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">,</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Transacciones</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;gestion&#39;</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="s1">&#39;consulta&#39;</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;gestion&#39;</span><span class="p">;</span><span class="w">       </span><span class="c1">-- un rol puede incluir otro</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;ana&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;Secreta1!&#39;</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="s1">&#39;gestion&#39;</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>ana se conecta con el rol <code class="docutils literal notranslate"><span class="pre">gestion</span></code> activo (<code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">CURRENT_ROLE()</span></code> devuelve <code class="docutils literal notranslate"><span class="pre">gestion</span></code>) y, como incluye <code class="docutils literal notranslate"><span class="pre">consulta</span></code>, puede consultar y modificar. En MySQL, los roles concedidos con <code class="docutils literal notranslate"><span class="pre">GRANT</span> <span class="pre">rol</span> <span class="pre">TO</span> <span class="pre">usuario</span></code> no están activos hasta que el usuario ejecuta <code class="docutils literal notranslate"><span class="pre">SET</span> <span class="pre">ROLE</span></code> o se fijan como roles por defecto con <code class="docutils literal notranslate"><span class="pre">DEFAULT</span> <span class="pre">ROLE</span></code> o <code class="docutils literal notranslate"><span class="pre">SET</span> <span class="pre">DEFAULT</span> <span class="pre">ROLE</span></code>.</p>
+</section>
+<section id="consultar-usuarios-y-privilegios">
+<h3>5.9 Consultar usuarios y privilegios<a class="headerlink" href="#consultar-usuarios-y-privilegios" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Qué</p></th>
+<th class="head"><p>MySQL</p></th>
+<th class="head"><p>Oracle</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Privilegios de un usuario</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SHOW</span> <span class="pre">GRANTS</span> <span class="pre">FOR</span> <span class="pre">usuario</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DBA_SYS_PRIVS</span></code>, <code class="docutils literal notranslate"><span class="pre">USER_SYS_PRIVS</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Privilegios propios</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SHOW</span> <span class="pre">GRANTS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">USER_SYS_PRIVS</span></code>, <code class="docutils literal notranslate"><span class="pre">USER_TAB_PRIVS</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Usuarios</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mysql.user</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ALL_USERS</span></code>, <code class="docutils literal notranslate"><span class="pre">DBA_USERS</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Roles de un usuario</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mysql.role_edges</span></code>, <code class="docutils literal notranslate"><span class="pre">CURRENT_ROLE()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DBA_ROLE_PRIVS</span></code>, <code class="docutils literal notranslate"><span class="pre">USER_ROLE_PRIVS</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Privilegios por tabla</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">INFORMATION_SCHEMA.TABLE_PRIVILEGES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DBA_TAB_PRIVS</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="resumen">
+<h2>Resumen<a class="headerlink" href="#resumen" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Una <strong>transacción</strong> es una unidad lógica de trabajo que pasa por los estados activa, parcialmente confirmada, confirmada o fallida, y terminada. El <strong>registro</strong> permite deshacer y rehacer tras un fallo.</p></li>
+<li><p>Las propiedades <strong>ACID</strong> (atomicidad, consistencia, aislamiento y durabilidad) son las garantías del SGBD.</p></li>
+<li><p>Intercalar transacciones sin control produce <strong>actualizaciones perdidas</strong>, <strong>lecturas sucias</strong>, <strong>lecturas no repetibles</strong>, <strong>fantasmas</strong> y <strong>resúmenes incorrectos</strong>.</p></li>
+<li><p>Un plan es <strong>serializable</strong> si equivale a un plan en serie; lo es si su <strong>grafo de precedencia</strong> no tiene ciclos. Los SGBD lo garantizan con <strong>bloqueos</strong> (2PL) y <strong>multiversión</strong> (MVCC).</p></li>
+<li><p>En MySQL: <strong>autocommit</strong> por defecto; <code class="docutils literal notranslate"><span class="pre">START</span> <span class="pre">TRANSACTION</span></code>, <code class="docutils literal notranslate"><span class="pre">COMMIT</span></code>, <code class="docutils literal notranslate"><span class="pre">ROLLBACK</span></code> y <code class="docutils literal notranslate"><span class="pre">SAVEPOINT</span></code>; nivel por defecto <strong><code class="docutils literal notranslate"><span class="pre">REPEATABLE</span> <span class="pre">READ</span></code></strong>; <code class="docutils literal notranslate"><span class="pre">READ</span> <span class="pre">ONLY</span></code> da una instantánea de toda la transacción.</p></li>
+<li><p>Las escrituras <strong>bloquean</strong> filas; <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">…</span> <span class="pre">FOR</span> <span class="pre">UPDATE</span></code> bloquea al leer. InnoDB detecta los <strong>interbloqueos</strong> y deshace una transacción víctima (error 1213).</p></li>
+<li><p>La seguridad <strong>discrecional</strong> se basa en <strong>privilegios</strong> que se conceden con <code class="docutils literal notranslate"><span class="pre">GRANT</span></code> y se retiran con <code class="docutils literal notranslate"><span class="pre">REVOKE</span></code>, a nivel global, de base de datos, de tabla o de columna. Las <strong>vistas</strong> restringen filas y los <strong>roles</strong> agrupan privilegios.</p></li>
+</ul>
+</section>
+<section id="ejercicios-de-autoevaluacion">
+<h2>Ejercicios de autoevaluación<a class="headerlink" href="#ejercicios-de-autoevaluacion" title="Link to this heading">#</a></h2>
+<p><strong>Ejercicio 1.</strong> Dibuja el grafo de precedencia del plan r1(X), r2(Y), w1(Y), w2(X), c1, c2 y di si es serializable.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Conflictos: r1(X) antes de w2(X) da T1 → T2; r2(Y) antes de w1(Y) da T2 → T1. El grafo tiene un ciclo, así que el plan <strong>no es serializable</strong>. Es el mismo patrón que la actualización perdida: cada transacción lee algo que la otra va a escribir.</p>
+</div>
+</details><p><strong>Ejercicio 2.</strong> Y del plan r1(X), w1(X), r2(X), r1(Y), w1(Y), w2(X)?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Conflictos sobre X: w1(X) antes de r2(X) y de w2(X), y r1(X) antes de w2(X): todos dan T1 → T2. Sobre Y solo actúa T1. Solo hay arcos T1 → T2, así que es <strong>serializable</strong> y equivale al plan en serie T1, T2.</p>
+</div>
+</details><p><strong>Ejercicio 3.</strong> Un proceso calcula el saldo total del banco con <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">SUM(saldo)</span> <span class="pre">FROM</span> <span class="pre">Cuenta</span></code> y, en la misma transacción, lista las cuentas con más de 50 000 €. Mientras tanto se hacen transferencias. ¿Qué nivel de aislamiento elegirías en MySQL para que el total y el listado sean coherentes?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Basta con <code class="docutils literal notranslate"><span class="pre">REPEATABLE</span> <span class="pre">READ</span></code> (el valor por defecto) o, mejor aún, <code class="docutils literal notranslate"><span class="pre">START</span> <span class="pre">TRANSACTION</span> <span class="pre">READ</span> <span class="pre">ONLY</span></code>: las dos consultas ven la misma instantánea, tomada en la primera lectura, así que el total y el listado corresponden al mismo momento. Con <code class="docutils literal notranslate"><span class="pre">READ</span> <span class="pre">COMMITTED</span></code> cada consulta tomaría su propia instantánea y podría haber transferencias confirmadas entre ellas. No hace falta <code class="docutils literal notranslate"><span class="pre">SERIALIZABLE</span></code>, que además bloquearía las filas leídas.</p>
+</div>
+</details><p><strong>Ejercicio 4.</strong> Una aplicación de reservas lee las plazas libres de un vuelo, comprueba que queda alguna y, en ese caso, resta una. ¿Qué problema puede aparecer con dos reservas simultáneas y cómo lo evitarías en MySQL?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Una <strong>actualización perdida</strong>: las dos transacciones leen, por ejemplo, 1 plaza libre, las dos comprueban que hay plaza y las dos reservan, así que se vende una plaza de más. Se evita leyendo con bloqueo: <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">plazasLibres</span> <span class="pre">FROM</span> <span class="pre">Vuelo</span> <span class="pre">WHERE</span> <span class="pre">id</span> <span class="pre">=</span> <span class="pre">?</span> <span class="pre">FOR</span> <span class="pre">UPDATE</span></code>. La segunda transacción espera a que la primera confirme y entonces lee 0. Otra opción es hacerlo en una sola sentencia: <code class="docutils literal notranslate"><span class="pre">UPDATE</span> <span class="pre">Vuelo</span> <span class="pre">SET</span> <span class="pre">plazasLibres</span> <span class="pre">=</span> <span class="pre">plazasLibres</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">WHERE</span> <span class="pre">id</span> <span class="pre">=</span> <span class="pre">?</span> <span class="pre">AND</span> <span class="pre">plazasLibres</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> y comprobar el número de filas afectadas.</p>
+</div>
+</details><p><strong>Ejercicio 5.</strong> Dos transacciones transfieren dinero: T1 de la cuenta 1 a la 2 y T2 de la cuenta 2 a la 1. Cada una modifica primero la cuenta de origen. ¿Qué puede ocurrir? ¿Cómo se evita?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Un <strong>interbloqueo</strong>: T1 bloquea la cuenta 1 y T2 la 2; después T1 pide la 2 y T2 la 1, y se esperan mutuamente. InnoDB lo detecta y deshace una de las dos con el error 1213; la aplicación debe repetirla. Se evita en gran medida accediendo a las filas siempre en el mismo orden, por ejemplo modificando primero la cuenta de número menor.</p>
+</div>
+</details><p><strong>Ejercicio 6.</strong> Escribe las sentencias para que el usuario <code class="docutils literal notranslate"><span class="pre">auditor</span></code> pueda consultar todas las tablas de la base de datos Banco pero no modificarlas, y para que el usuario <code class="docutils literal notranslate"><span class="pre">web</span></code> solo pueda consultar el número y el saldo de las cuentas de la sucursal Downtown.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;auditor&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;...&#39;</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Banco</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;auditor&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="p">;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">Banco</span><span class="p">.</span><span class="n">CuentasDowntown</span><span class="w"> </span><span class="k">AS</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numeroCta</span><span class="p">,</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Banco</span><span class="p">.</span><span class="n">Cuenta</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nombreSuc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Downtown&#39;</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;web&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;...&#39;</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Banco</span><span class="p">.</span><span class="n">CuentasDowntown</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;web&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="p">;</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Para <code class="docutils literal notranslate"><span class="pre">web</span></code> hace falta una vista, porque los privilegios de columna restringen columnas pero no filas.</p>
+</div>
+</details><p><strong>Ejercicio 7.</strong> El DBA concede <code class="docutils literal notranslate"><span class="pre">SELECT</span></code> sobre <code class="docutils literal notranslate"><span class="pre">Cuenta</span></code> a ana con <code class="docutils literal notranslate"><span class="pre">WITH</span> <span class="pre">GRANT</span> <span class="pre">OPTION</span></code>, ana se lo concede a luis y el DBA lo retira a ana. ¿Puede luis seguir consultando? ¿Y en un SGBD que siga el estándar con <code class="docutils literal notranslate"><span class="pre">REVOKE</span> <span class="pre">…</span> <span class="pre">CASCADE</span></code>?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">En MySQL <strong>sí</strong>: los privilegios no recuerdan quién los concedió, así que el de luis no depende del de ana (lo hemos comprobado en el apartado 5.7). Con <code class="docutils literal notranslate"><span class="pre">REVOKE</span> <span class="pre">…</span> <span class="pre">CASCADE</span></code> del estándar, el SGBD seguiría el grafo de concesión y retiraría también el privilegio de luis, porque solo lo tenía gracias a ana.</p>
+</div>
+</details></section>
+<section id="bibliografia">
+<h2>Bibliografía<a class="headerlink" href="#bibliografia" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>R. Elmasri, S. B. Navathe. <em>Fundamentals of Database Systems</em>, 7.ª ed. Pearson, 2016. Capítulos 20, 21 y 30.</p></li>
+<li><p>A. Silberschatz, H. F. Korth, S. Sudarshan. <em>Database System Concepts</em>, 7.ª ed. McGraw-Hill, 2020. Capítulos 17 y 18.</p></li>
+<li><p><a class="reference external" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-transaction-model.html">Manual de MySQL 8.4: InnoDB Locking and Transaction Model</a>.</p></li>
+<li><p><a class="reference external" href="https://dev.mysql.com/doc/refman/8.4/en/access-control.html">Manual de MySQL 8.4: Access Control and Account Management</a>.</p></li>
+</ul>
+</section>
+<section id="recursos">
+<h2>Recursos<a class="headerlink" href="#recursos" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="../../../_downloads/0920754546bf0851dcabbc672b7830cf/tema6-presentacion.pdf"><span class="xref download myst">Presentación del tema (PDF)</span></a></p></li>
+<li><p><a class="reference internal" href="../Tema4/tema4.html"><span class="std std-doc">Tema 4. Lenguajes de consulta: SQL</span></a>: procedimientos almacenados y disparadores, que se ejecutan dentro de las transacciones.</p></li>
+<li><p><a class="reference internal" href="../../Labs/Lab00/entorno.html"><span class="std std-doc">Lab 00. Entorno de trabajo</span></a>: MySQL para probar los ejemplos con dos sesiones.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/Docs/Tema6"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../Tema5/tema5.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">Tema 5. Diseño de bases de datos relacionales mediante normalización</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../Labs/Lab01/lab01.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Lab 01. Desarrollo de bases de datos con Microsoft Access</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transacciones">1. Transacciones</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#que-es-una-transaccion">1.1 Qué es una transacción</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-de-transaccion">1.2 Modelo de transacción</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estados-de-una-transaccion">1.3 Estados de una transacción</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#registro-del-sistema-log">1.4 Registro del sistema (log)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#propiedades-acid">1.5 Propiedades ACID</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problemas-del-acceso-concurrente">2. Problemas del acceso concurrente</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#actualizacion-perdida">2.1 Actualización perdida</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lectura-sucia">2.2 Lectura sucia</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otros-problemas">2.3 Otros problemas</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#serializabilidad">3. Serializabilidad</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#planes-en-serie-y-serializables">3.1 Planes en serie y serializables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operaciones-en-conflicto">3.2 Operaciones en conflicto</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grafo-de-precedencia">3.3 Grafo de precedencia</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#como-garantizan-los-sgbd-la-serializabilidad">3.4 Cómo garantizan los SGBD la serializabilidad</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transacciones-en-sql">4. Transacciones en SQL</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transacciones-en-mysql">4.1 Transacciones en MySQL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#confirmar-y-deshacer">4.2 Confirmar y deshacer</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#puntos-de-salvaguarda">4.3 Puntos de salvaguarda</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modo-de-acceso-y-nivel-de-aislamiento">4.4 Modo de acceso y nivel de aislamiento</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transacciones-read-only">4.5 Transacciones READ ONLY</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#niveles-de-aislamiento-y-anomalias">4.6 Niveles de aislamiento y anomalías</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bloqueos">4.7 Bloqueos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interbloqueos">4.8 Interbloqueos</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seguridad">5. Seguridad</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mecanismos-de-seguridad">5.1 Mecanismos de seguridad</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#control-de-acceso-basado-en-privilegios">5.2 Control de acceso basado en privilegios</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#usuarios-en-mysql">5.3 Usuarios en MySQL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#privilegios-en-mysql">5.4 Privilegios en MySQL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceder-privilegios-grant">5.5 Conceder privilegios: GRANT</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#privilegios-de-columna-y-vistas">5.6 Privilegios de columna y vistas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delegar-y-retirar-privilegios">5.7 Delegar y retirar privilegios</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#roles">5.8 Roles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#consultar-usuarios-y-privilegios">5.9 Consultar usuarios y privilegios</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen">Resumen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicios-de-autoevaluacion">Ejercicios de autoevaluación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bibliografia">Bibliografía</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursos">Recursos</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

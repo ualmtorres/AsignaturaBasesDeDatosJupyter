@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Bases de datos &#8212; Bases de datos</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=3b0a4402" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/intro';</script>
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../search.html" />
+    <link rel="next" title="Lab 00. Configuración del entorno de trabajo" href="Labs/Lab00/entorno.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/di.png" class="logo__image only-light" alt="Bases de datos - Home"/>
+    <script>document.write(`<img src="../_static/di.png" class="logo__image only-dark" alt="Bases de datos - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Búsqueda</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1 current active">
+                <a class="reference internal" href="#">
+                    Bases de datos
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Antes de comenzar</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Labs/Lab00/entorno.html">Lab 00. Configuración del entorno de trabajo</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo docente</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Docs/Tema1/tema1.html">Tema 1. Introducción a las bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Docs/Tema2/tema2.html">Tema 2. Modelado conceptual de bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Docs/Tema3/tema3.html">Tema 3. Modelo relacional</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Docs/Tema4/tema4.html">Tema 4. Lenguajes de consulta: SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Docs/Tema4/sql-tutorial.html">Tutorial interactivo de SQL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="Docs/Tema5/tema5.html">Tema 5. Diseño de bases de datos relacionales mediante normalización</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Docs/Tema6/tema6.html">Tema 6. Transacciones y seguridad</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo de trabajo</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="Labs/Lab01/lab01.html">Lab 01. Desarrollo de bases de datos con Microsoft Access</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Labs/Lab01/actividad.html">Lab 01. Actividad. Aplicación de gestión de una biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Labs/Lab02/lab02.html">Lab 02. Diseño de bases de datos con MySQL Workbench</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Labs/Lab02/actividad.html">Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Labs/Lab03/lab03.html">Lab 03. SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Labs/Lab03/sql-consultas.html">Lab 03. Actividad. Consultas SQL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Labs/Lab03/sql-procedures-triggers.html">Lab 03. Actividad. Procedimientos almacenados y triggers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="Labs/Lab04/lab04.html">Lab 04. Creación de una API REST para MySQL con FastAPI</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Licencia</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">Licencia</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/ualmtorres/AsignaturaBasesDeDatosJupyter" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Repositorio de origen"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notebooks/intro.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Bases de datos</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduccion">Introducción</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sobre-la-guia-docente">Sobre la Guía docente</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#materias-con-las-que-se-relaciona-en-el-plan-de-estudios">Materias con las que se relaciona en el Plan de estudios</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conocimientos-recomendables">Conocimientos recomendables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contenidos">Contenidos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#como-seguir-la-asignatura">Cómo seguir la asignatura</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#como-usar-este-libro">Cómo usar este libro</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grupo-de-trabajo">Grupo de trabajo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursos-de-interes">Recursos de interés</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#licencia">Licencia</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="bases-de-datos">
+<h1>Bases de datos<a class="headerlink" href="#bases-de-datos" title="Link to this heading">#</a></h1>
+<p>Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería</p>
+<p>Grado en Ingeniería Informática. Universidad de Almería</p>
+<hr class="docutils" />
+<p>La asignatura Bases de datos es una asignatura obligatoria del <a class="reference external" href="https://www.ual.es/estudios/grados/presentacion/4015">Grado en Ingeniería Informática</a> de la UAL. En la asignatura se estudian los aspectos fundamentales de las bases de datos, introduciendo una serie de conceptos teóricos para pasar después a tratar metodologías de diseño de bases de datos y lenguajes de consulta. Concretamente, en esta asignatura se estudia el modelo Entidad-Relación así como UML para el modelado conceptual de bases de datos, se estudia el modelo relacional y sus lenguajes de consulta formales asociados, y se estudia SQL como ejemplo de lenguaje de consulta comercial. Además, también se estudia el diseño de bases de datos relacionales mediante normalización, para finalizar con una breve introducción al procesamiento de transacciones y al control de acceso discrecional como mecanismo de seguridad.</p>
+<p><strong>Objetivos</strong></p>
+<ul class="simple">
+<li><p>Establecer las diferencias entre el enfoque de bases de datos y el de gestión de archivos.</p></li>
+<li><p>Conocer los modelos de datos más frecuentes en bases de datos.</p></li>
+<li><p>Analizar la arquitectura de un Sistema de Gestión de Bases de Datos.</p></li>
+<li><p>Crear modelos conceptuales usando modelado Entidad-Relación y UML.</p></li>
+<li><p>Estudiar el modelo relacional y los lenguajes de consulta formales definidos para este modelo.</p></li>
+<li><p>Saber definir, consultar y manipular una base de datos relacional con SQL.</p></li>
+<li><p>Estudiar el proceso de normalización para el diseño de bases de datos relacionales.</p></li>
+<li><p>Conocer los problemas que originan la ejecución concurrente de transacciones.</p></li>
+<li><p>Aprender las órdenes SQL para la definición de transacciones.</p></li>
+<li><p>Estudiar la concesión y revocación de privilegios como mecanismo de seguridad en bases de datos y su aplicación en SQL.</p></li>
+</ul>
+<section id="introduccion">
+<h2>Introducción<a class="headerlink" href="#introduccion" title="Link to this heading">#</a></h2>
+<p>Las bases de datos son fundamentales en el mundo actual, ya que permiten almacenar, organizar y gestionar grandes volúmenes de datos de manera eficiente. Son esenciales en los sistemas de información, facilitando la toma de decisiones, el análisis de datos y la automatización de procesos. En esta asignatura, se abordarán los conceptos clave y las técnicas necesarias para diseñar, implementar y gestionar bases de datos.</p>
+<p>La asignatura está estructurada en varios temas que cubren desde la introducción a las bases de datos y su arquitectura, hasta el modelado conceptual y relacional, lenguajes de consulta como SQL, y el diseño de bases de datos mediante normalización. Además, se explorarán aspectos avanzados como el procesamiento de transacciones y la seguridad en bases de datos.</p>
+<p>En el grupo docente, se proporcionarán presentaciones y enlaces de interés para cada tema, mientras que en el grupo de trabajo se realizarán actividades prácticas en laboratorios, utilizando herramientas como Microsoft Access, MySQL Workbench, SQL y la creación de APIs REST para bases de datos MySQL. Estos recursos y actividades están diseñados para proporcionar una comprensión profunda y práctica de los conceptos estudiados.</p>
+</section>
+<section id="sobre-la-guia-docente">
+<h2>Sobre la Guía docente<a class="headerlink" href="#sobre-la-guia-docente" title="Link to this heading">#</a></h2>
+<section id="materias-con-las-que-se-relaciona-en-el-plan-de-estudios">
+<h3>Materias con las que se relaciona en el Plan de estudios<a class="headerlink" href="#materias-con-las-que-se-relaciona-en-el-plan-de-estudios" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Ingeniería del software</p></li>
+<li><p>Sistemas de información</p></li>
+<li><p>Sistemas inteligentes</p></li>
+</ul>
+</section>
+<section id="conocimientos-recomendables">
+<h3>Conocimientos recomendables<a class="headerlink" href="#conocimientos-recomendables" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Lenguajes de programación</p></li>
+<li><p>Estructuras de datos</p></li>
+</ul>
+</section>
+</section>
+<section id="contenidos">
+<h2>Contenidos<a class="headerlink" href="#contenidos" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="Docs/Tema1/tema1.html"><span class="doc std std-doc">Tema 1. Introducción a las bases de datos</span></a> (3 horas)</p></li>
+<li><p><a class="reference internal" href="Docs/Tema2/tema2.html"><span class="doc std std-doc">Tema 2. Modelado conceptual de bases de datos</span></a> (9 horas)</p></li>
+<li><p><a class="reference internal" href="Docs/Tema3/tema3.html"><span class="doc std std-doc">Tema 3. Modelo relacional</span></a> (6 horas)</p></li>
+<li><p><a class="reference internal" href="Docs/Tema4/tema4.html"><span class="doc std std-doc">Tema 4. Lenguajes de consulta</span></a> (8 horas)</p></li>
+<li><p><a class="reference internal" href="Docs/Tema5/tema5.html"><span class="doc std std-doc">Tema 5. Diseño de bases de datos relacionales mediante normalización</span></a> (9 horas)</p></li>
+<li><p><a class="reference internal" href="Docs/Tema6/tema6.html"><span class="doc std std-doc">Tema 6. Transacciones y seguridad</span></a> (6 horas)</p></li>
+</ul>
+</section>
+<section id="como-seguir-la-asignatura">
+<h2>Cómo seguir la asignatura<a class="headerlink" href="#como-seguir-la-asignatura" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Material disponible en</p>
+<ul>
+<li><p>Aula Virtual UAL</p></li>
+<li><p><a class="reference external" href="https://ualmtorres.github.io/AsignaturaBasesDeDatos/">Repositorio GitHub</a></p></li>
+</ul>
+</li>
+<li><p>Metodología docente</p>
+<ul>
+<li><p>Clases participativas</p></li>
+<li><p>Contenido práctico</p></li>
+<li><p>Elaboración de trabajos prácticos</p></li>
+<li><p>Tutorías</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="como-usar-este-libro">
+<h2>Cómo usar este libro<a class="headerlink" href="#como-usar-este-libro" title="Link to this heading">#</a></h2>
+<p>Los laboratorios con SQL son notebooks de Jupyter que se pueden ejecutar: cada ejemplo y cada ejercicio es una celda que se envía directamente a un servidor MySQL. Para ello, antes de comenzar hay que poner en marcha el entorno de la asignatura con Docker, como se explica en <a class="reference internal" href="Labs/Lab00/entorno.html"><span class="std std-doc">Lab 00. Configuración del entorno de trabajo</span></a>.</p>
+</section>
+<section id="grupo-de-trabajo">
+<h2>Grupo de trabajo<a class="headerlink" href="#grupo-de-trabajo" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="Labs/Lab00/entorno.html"><span class="std std-doc">Lab 00. Configuración del entorno de trabajo</span></a></p></li>
+<li><p><a class="reference internal" href="Labs/Lab01/lab01.html"><span class="doc std std-doc">Lab 01. Desarrollo de bases de datos con Microsoft Access</span></a></p></li>
+<li><p><a class="reference internal" href="Labs/Lab02/lab02.html"><span class="doc std std-doc">Lab 02. Diseño de bases de datos con MySQL Workbench</span></a></p></li>
+<li><p><a class="reference internal" href="Labs/Lab03/lab03.html"><span class="doc std std-doc">Lab 03. SQL</span></a></p></li>
+<li><p><a class="reference internal" href="Labs/Lab04/lab04.html"><span class="doc std std-doc">Lab 04. Creación de una API REST para MySQL con FastAPI</span></a></p></li>
+</ul>
+</section>
+<section id="recursos-de-interes">
+<h2>Recursos de interés<a class="headerlink" href="#recursos-de-interes" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ualmtorres/SampleDatabases">Bases de datos de ejemplo</a></p></li>
+<li><p><a class="reference external" href="https://ualmtorres.github.io/ConversacionesConChatGPTBD/">Conversaciones con ChatGPT - Bases de Datos</a></p></li>
+<li><p><a class="reference external" href="https://uales-my.sharepoint.com/:wb:/g/personal/mtorres_ual_es/EariNhJWihdGue2aNz0rfCQB68b8nm2RPVvWY3SAeeEKUQ?e=eB620Q">Whiteboard Grupo A</a></p></li>
+<li><p><a class="reference external" href="https://uales-my.sharepoint.com/:wb:/g/personal/mtorres_ual_es/Ea_TEtmwBoZOsrRldHIHWt8B7XL_7jMeT2LEzkxhmwEWpA?e=cs7Evw">Whiteboard Grupo B</a></p></li>
+</ul>
+</section>
+<section id="licencia">
+<h2>Licencia<a class="headerlink" href="#licencia" title="Link to this heading">#</a></h2>
+<p>Licencia CC BY-NC-ND 4.0</p>
+<p>Copyright (c) 2026 [Manuel Torres - Departamento de Informática - Universidad de Almería]</p>
+<p>Este proyecto está licenciado bajo la Licencia CC BY-NC-ND 4.0. Esto significa que puedes compartir el proyecto siempre que cites al autor, no lo uses para fines comerciales y no realices obras derivadas.</p>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="Labs/Lab00/entorno.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Lab 00. Configuración del entorno de trabajo</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduccion">Introducción</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sobre-la-guia-docente">Sobre la Guía docente</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#materias-con-las-que-se-relaciona-en-el-plan-de-estudios">Materias con las que se relaciona en el Plan de estudios</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conocimientos-recomendables">Conocimientos recomendables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contenidos">Contenidos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#como-seguir-la-asignatura">Cómo seguir la asignatura</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#como-usar-este-libro">Cómo usar este libro</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grupo-de-trabajo">Grupo de trabajo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursos-de-interes">Recursos de interés</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#licencia">Licencia</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

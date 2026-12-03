@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca &#8212; Bases de datos</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=3b0a4402" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/Labs/Lab02/actividad';</script>
+    <link rel="index" title="Índice" href="../../../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../../../search.html" />
+    <link rel="next" title="Lab 03. SQL" href="../Lab03/lab03.html" />
+    <link rel="prev" title="Lab 02. Diseño de bases de datos con MySQL Workbench" href="lab02.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/di.png" class="logo__image only-light" alt="Bases de datos - Home"/>
+    <script>document.write(`<img src="../../../_static/di.png" class="logo__image only-dark" alt="Bases de datos - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Búsqueda</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Bases de datos
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Antes de comenzar</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Lab00/entorno.html">Lab 00. Configuración del entorno de trabajo</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo docente</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema1/tema1.html">Tema 1. Introducción a las bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema2/tema2.html">Tema 2. Modelado conceptual de bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema3/tema3.html">Tema 3. Modelo relacional</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Docs/Tema4/tema4.html">Tema 4. Lenguajes de consulta: SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Docs/Tema4/sql-tutorial.html">Tutorial interactivo de SQL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema5/tema5.html">Tema 5. Diseño de bases de datos relacionales mediante normalización</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema6/tema6.html">Tema 6. Transacciones y seguridad</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo de trabajo</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab01/lab01.html">Lab 01. Desarrollo de bases de datos con Microsoft Access</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab01/actividad.html">Lab 01. Actividad. Aplicación de gestión de una biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="lab02.html">Lab 02. Diseño de bases de datos con MySQL Workbench</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab03/lab03.html">Lab 03. SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab03/sql-consultas.html">Lab 03. Actividad. Consultas SQL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Lab03/sql-procedures-triggers.html">Lab 03. Actividad. Procedimientos almacenados y triggers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../Lab04/lab04.html">Lab 04. Creación de una API REST para MySQL con FastAPI</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Licencia</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../LICENSE.html">Licencia</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/ualmtorres/AsignaturaBasesDeDatosJupyter" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Repositorio de origen"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/notebooks/Labs/Lab02/actividad.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-del-problema">Descripción del problema</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tareas-a-realizar">Tareas a realizar</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entrega-de-la-practica">Entrega de la práctica</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab-02-actividad-migracion-a-mysql-y-ampliacion-de-la-base-de-datos-de-la-biblioteca">
+<h1>Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca<a class="headerlink" href="#lab-02-actividad-migracion-a-mysql-y-ampliacion-de-la-base-de-datos-de-la-biblioteca" title="Link to this heading">#</a></h1>
+<p>Manuel Torres</p>
+<p>Bases de datos. Grado en Ingeniería Informática. Universidad de Almería</p>
+<hr class="docutils" />
+<p>En esta actividad se realizará una migración completa desde Microsoft Access a MySQL. Además, se llevará a cabo la ampliación del esquema de la base de datos para incorporar nuevas funcionalidades, como la gestión de reseñas y valoraciones de libros, reservas de libros y sanciones a usuarios. Esta actividad no solo reforzará las habilidades técnicas en el uso de MySQL Workbench, sino que también permitirá desarrollar competencias en la resolución de problemas y en la adaptación de esquemas de bases de datos a nuevos requerimientos. Al finalizar, se habrá adquirido una experiencia valiosa en la migración y ampliación de bases de datos, ofreciendo una preparación para enfrentar desafíos similares en el futuro.</p>
+<p><strong>Objetivos</strong></p>
+<ul class="simple">
+<li><p>Migrar una base de datos de Microsoft Access a MySQL utilizando MySQL Workbench.</p></li>
+<li><p>Corregir posibles errores de migración relacionados con discrepancias entre la base de datos de origen y la de destino.</p></li>
+<li><p>Realizar ingeniería inversa para crear el modelo correspondiente en MySQL Workbench de la base de datos migrada.</p></li>
+<li><p>Sincronizar modelos y bases de datos en MySQL Workbench.</p></li>
+<li><p>Verificar que los procesos de migración y sincronización se han realizado correctamente.</p></li>
+<li><p>Ampliar esquemas de bases de datos para incorporar nuevas funcionalidades.</p></li>
+</ul>
+<section id="descripcion-del-problema">
+<h2>Descripción del problema<a class="headerlink" href="#descripcion-del-problema" title="Link to this heading">#</a></h2>
+<p>Se desea realizar la migración a MySQL de la base de datos de gestión de Microsoft Access de libros y préstamos en una biblioteca realizada en una actividad anterior. Una vez que se migre la base de datos, se desea ampliar el esquema de la base de datos para dar soporte a nuevas funcionalidades. En concreto, se desea incorporar la posibilidad de añadir reseñas de los libros y valoraciones de los usuarios. Asimismo, se desea incorporar la posibilidad de que los usuarios puedan realizar reservas de libros. Por último, se desea incorporar la posibilidad de que los usuarios puedan ser sancionados si no devuelven los libros en el plazo establecido. A continuación se detallan los nuevos requerimientos de la base de datos:</p>
+<ul class="simple">
+<li><p>Cada reseña realizada por un usuario de un libro debe tener un texto de opinión y una valoración (de 1 a 5 estrellas). Las reseñas se realizan sobre los libros, no sobre los ejemplares.</p></li>
+<li><p>Cada usuario puede realizar una única reseña de un libro.</p></li>
+<li><p>Cada usuario puede reservar libros. Cada usuario sólo puede tener una reserva del mismo libro. De cada reserva se debe almacenar la fecha de realización de la reserva. Las reservas van solicitadas a los libros, no a los ejemplares.</p></li>
+<li><p>Si un usuario no devuelve un ejemplar en el plazo establecido, recibirá una sanción. De cada sanción se debe almacenar un identificador de sanción, que es único en toda la base de datos, la fecha de inicio de la sanción, la fecha de fin de la sanción y el ejemplar al que corresponde la sanción. Además, la fecha de la sanción será copiada al usuario en caso de recibir una sanción, que ahora incluirá un nuevo campo con la fecha de fin de la sanción.</p></li>
+</ul>
+</section>
+<section id="tareas-a-realizar">
+<h2>Tareas a realizar<a class="headerlink" href="#tareas-a-realizar" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Realizar la migración de la base de datos de Microsoft Access a MySQL. Para ello, se debe utilizar MySQL Workbench. Se debe entregar un documento en formato PDF con la captura de pantalla de la finalización del proceso de la migración de la base de datos migrada a MySQL. Durante el proceso de migración puede que se produzcan errores (p.e. en los tipos de datos). En ese caso, se deben corregir los errores y aplicar los cambios para poder continuar con la migración.</p>
+<p><strong>Nota.</strong> Para corregir los posibles errores debido a las discrepancias entre los tipos de datos manejados en la base de origen y en la de destino, seguir los siguientes pasos:</p>
+<ol class="arabic">
+<li><p>Seleccionar el error indicado en el cuadro de objetos a migrar (cada uno corresponde a un script de migración del objeto correspondiente).</p></li>
+<li><p>Ver la salida del error en la parte inferior, que muestra el mensaje de error. En la figura siguiente se muestra un ejemplo en que la precisión del tipo de datos fecha original es de 19 cuando en MySQL es de 6.</p>
+<p><img alt="" src="../../../_images/errorMigracion.png" /></p>
+</li>
+<li><p>Editar el código SQL que se muestra en parte superior derecha para corregir el error (p.e. cambiar la precisión de la fecha de 19 a 6).</p></li>
+<li><p>Hacer clic en el botón <code class="docutils literal notranslate"><span class="pre">Apply</span></code> para aplicar los cambios.</p></li>
+<li><p>Volver a intentar la migración pulsando sobre el botón <code class="docutils literal notranslate"><span class="pre">Recreate</span> <span class="pre">Objects</span></code>.</p></li>
+<li><p>Aparecerá un cuadro de diálogo que indica que existe la posibilidad de eliminar el esquema existente en MySQL. Continuar adelante, ya que se va a crear un nuevo esquema.</p></li>
+</ol>
+</li>
+<li><p>Hacer ingeniería inversa de la base de datos migrada para generar el modelo correspondiente en MySQL Workbench. Hacer los cambios necesarios para que el modelo incluya todas las relaciones y restricciones que deben tener en el problema original de la biblioteca, ya que es posible que el proceso de ingeniería inversa no haya sido perfecto. Se debe entregar un documento en formato PDF con la captura de pantalla de las tablas resultantes de la migración mostrando las relaciones de clave ajena correctamente establecidas.</p></li>
+<li><p>Realizar la sincronización con el servidor MySQL y capturar la pantalla en el paso en el que se muestran las diferencias entre el modelo y la base de datos y cómo se va a realizar la sincronización. Se debe entregar en formato PDF.</p>
+<p><strong>Nota.</strong> Véase cómo antes de materializar la sincronización, se muestra el código SQL que se va a ejecutar en el servidor MySQL para llevar a cabo la sincronización. Se debe revisar el código SQL antes de ejecutarlo para asegurarse de que se va a realizar la sincronización correctamente. Si todo ha ido bien, se observarán instrucciones de <code class="docutils literal notranslate"><span class="pre">ALTER</span> <span class="pre">TABLE</span></code> para añadir las claves ajenas que faltan en la base de datos.</p>
+</li>
+<li><p>Comprobar que la sincronización se ha realizado correctamente y que las propiedades de clave ajena están correctamente establecidas. Se debe entregar un documento en formato PDF mostrando las claves ajenas de alguna de las tablas sincronizadas.</p></li>
+<li><p>Realizar los cambios necesarios en el modelo para incorporar las nuevas funcionalidades de reseñas, valoraciones, reservas y sanciones. Trasladar los cambios a la base de datos. Se debe entregar el archivo de MySQL Workbench con el nuevo esquema de la base de datos.</p></li>
+</ol>
+</section>
+<section id="entrega-de-la-practica">
+<h2>Entrega de la práctica<a class="headerlink" href="#entrega-de-la-practica" title="Link to this heading">#</a></h2>
+<p>La práctica se entregará en un archivo ZIP con el siguiente esquema de nombre <code class="docutils literal notranslate"><span class="pre">&lt;apellido1&gt;&lt;apellido2&gt;&lt;nombre&gt;_biblioteca_workbench.zip</span></code>. El archivo ZIP contendrá los siguientes archivos:</p>
+<ol class="arabic simple">
+<li><p>Un documento en formato PDF con la captura de pantalla de la finalización del proceso de la migración de la base de datos migrada a MySQL en MySQL Workbench. Capturar el paso <code class="docutils literal notranslate"><span class="pre">Migration</span> <span class="pre">report</span></code> del proceso de migración.</p></li>
+<li><p>El archivo de MySQL Workbench con el esquema de la base de datos tras importarlo de MySQL y con las claves ajenas corregidas.</p></li>
+<li><p>Un documento en formato PDF con el informe de la sincronización con el servidor MySQL. Capturar el paso en el que se muestran las diferencias entre el modelo y la base de datos y cómo se va a realizar la sincronización.</p></li>
+<li><p>Un documento en formato PDF con el resultado de la sincronización del nuevo esquema de la base de datos con el servidor MySQL mostrando las claves ajenas de alguna de las tablas sincronizadas (p.e. la tabla de préstamos).</p></li>
+<li><p>Un documento en formato PDF con la captura de pantalla del modelo ampliado con las nuevas funcionalidades de reseñas, valoraciones, reservas y sanciones.</p></li>
+<li><p>Un documento en formato PDF con la captura de pantalla de todas las tablas en MySQL tras la sincronización con los cambios realizados para incorporar las nuevas funcionalidades.</p></li>
+<li><p>El archivo de MySQL Workbench con el nuevo esquema de la base de datos.</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/Labs/Lab02"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="lab02.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">Lab 02. Diseño de bases de datos con MySQL Workbench</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../Lab03/lab03.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Lab 03. SQL</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-del-problema">Descripción del problema</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tareas-a-realizar">Tareas a realizar</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entrega-de-la-practica">Entrega de la práctica</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

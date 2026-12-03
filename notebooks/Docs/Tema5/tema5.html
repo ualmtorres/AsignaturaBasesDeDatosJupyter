@@ -1,0 +1,1209 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Tema 5. Diseño de bases de datos relacionales mediante normalización &#8212; Bases de datos</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=3b0a4402" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/Docs/Tema5/tema5';</script>
+    <link rel="index" title="Índice" href="../../../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../../../search.html" />
+    <link rel="next" title="Tema 6. Transacciones y seguridad" href="../Tema6/tema6.html" />
+    <link rel="prev" title="Tutorial interactivo de SQL" href="../Tema4/sql-tutorial.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/di.png" class="logo__image only-light" alt="Bases de datos - Home"/>
+    <script>document.write(`<img src="../../../_static/di.png" class="logo__image only-dark" alt="Bases de datos - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Búsqueda</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Bases de datos
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Antes de comenzar</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Labs/Lab00/entorno.html">Lab 00. Configuración del entorno de trabajo</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo docente</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Tema1/tema1.html">Tema 1. Introducción a las bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tema2/tema2.html">Tema 2. Modelado conceptual de bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tema3/tema3.html">Tema 3. Modelo relacional</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Tema4/tema4.html">Tema 4. Lenguajes de consulta: SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Tema4/sql-tutorial.html">Tutorial interactivo de SQL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Tema 5. Diseño de bases de datos relacionales mediante normalización</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tema6/tema6.html">Tema 6. Transacciones y seguridad</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo de trabajo</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Labs/Lab01/lab01.html">Lab 01. Desarrollo de bases de datos con Microsoft Access</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Labs/Lab01/actividad.html">Lab 01. Actividad. Aplicación de gestión de una biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Labs/Lab02/lab02.html">Lab 02. Diseño de bases de datos con MySQL Workbench</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Labs/Lab02/actividad.html">Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Labs/Lab03/lab03.html">Lab 03. SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Labs/Lab03/sql-consultas.html">Lab 03. Actividad. Consultas SQL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Labs/Lab03/sql-procedures-triggers.html">Lab 03. Actividad. Procedimientos almacenados y triggers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Labs/Lab04/lab04.html">Lab 04. Creación de una API REST para MySQL con FastAPI</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Licencia</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../LICENSE.html">Licencia</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/ualmtorres/AsignaturaBasesDeDatosJupyter" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Repositorio de origen"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/notebooks/Docs/Tema5/tema5.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Tema 5. Diseño de bases de datos relacionales mediante normalización</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-y-anomalias">1. Diseño y anomalías</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dos-formas-de-disenar">1.1 Dos formas de diseñar</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#informacion-redundante-y-anomalias">1.2 Información redundante y anomalías</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencias-funcionales">2. Dependencias funcionales</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#definicion">2.1 Definición</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#propiedades">2.2 Propiedades</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#claves-y-dependencias-funcionales">2.3 Claves y dependencias funcionales</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#razonamiento-con-dependencias-funcionales">3. Razonamiento con dependencias funcionales</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clausura-de-un-conjunto-de-dependencias">3.1 Clausura de un conjunto de dependencias</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#axiomas-de-armstrong">3.2 Axiomas de Armstrong</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clausura-de-un-conjunto-de-atributos-x">3.3 Clausura de un conjunto de atributos (X+)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#equivalencia-de-conjuntos-de-dependencias">3.4 Equivalencia de conjuntos de dependencias</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#atributos-raros">3.5 Atributos raros</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recubrimiento-canonico-y-cobertura-minima">3.6 Recubrimiento canónico y cobertura mínima</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proyeccion-de-dependencias-funcionales">3.7 Proyección de dependencias funcionales</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descomposicion-de-relaciones">4. Descomposición de relaciones</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#propiedades-de-una-descomposicion">4.1 Propiedades de una descomposición</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#descomposicion-sin-perdida">4.2 Descomposición sin pérdida</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prueba-de-reunion-sin-perdida">4.3 Prueba de reunión sin pérdida</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formas-normales">5. Formas normales</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#normalizacion">5.1 Normalización</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#primera-forma-normal-1fn">5.2 Primera forma normal (1FN)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segunda-forma-normal-2fn">5.3 Segunda forma normal (2FN)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tercera-forma-normal-3fn">5.4 Tercera forma normal (3FN)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forma-normal-de-boyce-codd-fnbc">5.5 Forma normal de Boyce-Codd (FNBC)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fn-frente-a-fnbc">5.6 3FN frente a FNBC</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#algoritmos-de-diseno">6. Algoritmos de diseño</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sintesis-en-3fn">6.1 Síntesis en 3FN</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#descomposicion-en-fnbc">6.2 Descomposición en FNBC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#normalizacion-en-la-practica">6.3 Normalización en la práctica</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen">Resumen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicios-de-autoevaluacion">Ejercicios de autoevaluación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bibliografia">Bibliografía</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursos">Recursos</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="tema-5-diseno-de-bases-de-datos-relacionales-mediante-normalizacion">
+<h1>Tema 5. Diseño de bases de datos relacionales mediante normalización<a class="headerlink" href="#tema-5-diseno-de-bases-de-datos-relacionales-mediante-normalizacion" title="Link to this heading">#</a></h1>
+<p>Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería</p>
+<p>Bases de datos. Grado en Ingeniería Informática. Universidad de Almería</p>
+<hr class="docutils" />
+<p>En el Tema 2 obtuvimos las tablas de una base de datos a partir de un diagrama Entidad-Relación. Pero ¿cómo sabemos si esas tablas están bien diseñadas? Una tabla mal diseñada repite información y provoca errores al insertar, modificar o borrar datos. Este tema da la respuesta formal: las <strong>dependencias funcionales</strong> describen qué atributos determinan a otros, y las <strong>formas normales</strong> dicen cuándo una tabla está libre de esos problemas y cómo descomponerla si no lo está.</p>
+<p><strong>Objetivos del tema.</strong> Al terminar este tema deberías ser capaz de:</p>
+<ul class="simple">
+<li><p>Reconocer la redundancia y las anomalías de inserción, eliminación y modificación de un esquema.</p></li>
+<li><p>Identificar las dependencias funcionales de un problema y razonar con ellas usando los axiomas de Armstrong.</p></li>
+<li><p>Calcular la clausura de un conjunto de atributos y usarla para encontrar claves y comprobar dependencias.</p></li>
+<li><p>Obtener recubrimientos canónicos y coberturas mínimas, y proyectar dependencias sobre una relación.</p></li>
+<li><p>Comprobar si una descomposición es sin pérdida y si conserva las dependencias.</p></li>
+<li><p>Determinar en qué forma normal (1FN, 2FN, 3FN, FNBC) está una relación y normalizarla.</p></li>
+</ul>
+<p><strong>Duración estimada:</strong> 9 horas.</p>
+<p><strong>Presentación del tema:</strong> <a class="reference download internal" download="" href="../../../_downloads/99c49f1630b4f1b0cd8f4638543b17cd/tema5-presentacion.pdf"><span class="xref download myst">Tema 5. Diseño de bases de datos relacionales mediante normalización (PDF)</span></a></p>
+<section id="diseno-y-anomalias">
+<h2>1. Diseño y anomalías<a class="headerlink" href="#diseno-y-anomalias" title="Link to this heading">#</a></h2>
+<section id="dos-formas-de-disenar">
+<h3>1.1 Dos formas de diseñar<a class="headerlink" href="#dos-formas-de-disenar" title="Link to this heading">#</a></h3>
+<p>Hay dos caminos para llegar a un esquema relacional:</p>
+<dl class="simple myst">
+<dt>Diseño por análisis (descendente)</dt><dd><p>Se crea un esquema conceptual (E-R o UML), se transforma en tablas con las reglas del Tema 2 y, después, se comprueba que las tablas obtenidas están normalizadas, corrigiéndolas si hace falta.</p>
+</dd>
+<dt>Diseño por síntesis (ascendente)</dt><dd><p>Se parte de una lista de atributos y de las dependencias funcionales entre ellos, y un algoritmo construye las tablas directamente (apartado 6).</p>
+</dd>
+</dl>
+<p>En los dos casos hace falta una teoría que diga cuándo un esquema es bueno y cómo mejorarlo. Esa teoría es la normalización.</p>
+</section>
+<section id="informacion-redundante-y-anomalias">
+<h3>1.2 Información redundante y anomalías<a class="headerlink" href="#informacion-redundante-y-anomalias" title="Link to this heading">#</a></h3>
+<p>Observa esta tabla, que guarda los empleados junto con los datos de su departamento:</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../../_images/empleado-departamento.png"><img alt="Tabla con empleados y los datos de su departamento; los datos del departamento 010 Ventas se repiten en tres filas." src="../../../_images/empleado-departamento.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 63 </span><span class="caption-text">Una tabla con empleados y departamentos.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Los datos de cada departamento se repiten en todos sus empleados: es <strong>redundancia</strong>. Además, la tabla mezcla dos conceptos distintos, lo que hace confusa su semántica. Esta redundancia provoca tres tipos de <strong>anomalías de actualización</strong>:</p>
+<dl class="simple myst">
+<dt>Anomalía de inserción</dt><dd><p>Para dar de alta un empleado hay que repetir los datos de su departamento, y tienen que coincidir con los que ya hay en otras filas. Y no se puede dar de alta un departamento que todavía no tiene empleados, salvo rellenando con nulos los datos del empleado.</p>
+</dd>
+<dt>Anomalía de eliminación</dt><dd><p>Si se borra el último empleado de un departamento (Jose Leal), se pierden también los datos del departamento (Compras).</p>
+</dd>
+<dt>Anomalía de modificación</dt><dd><p>Si cambia el nombre de un departamento hay que modificarlo en todas sus filas. Si se olvida alguna, la base de datos queda inconsistente: el mismo departamento tendría dos nombres.</p>
+</dd>
+</dl>
+<p>La causa de todas ellas es la misma: la tabla guarda información de dos conceptos. La solución es separarlos:</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../../../_images/diseno-alternativo.png"><img alt="La tabla de empleados con NumDep y una tabla aparte de departamentos." src="../../../_images/diseno-alternativo.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 64 </span><span class="caption-text">Diseño alternativo: cada departamento se guarda una sola vez.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>La normalización hace esta descomposición de forma sistemática, guiada por las dependencias funcionales.</p>
+</section>
+</section>
+<section id="dependencias-funcionales">
+<h2>2. Dependencias funcionales<a class="headerlink" href="#dependencias-funcionales" title="Link to this heading">#</a></h2>
+<section id="definicion">
+<h3>2.1 Definición<a class="headerlink" href="#definicion" title="Link to this heading">#</a></h3>
+<p>Una <strong>dependencia funcional</strong> (DF) es una restricción entre dos conjuntos de atributos X e Y de una relación R. Decimos que Y depende funcionalmente de X, y lo escribimos X → Y, si dos tuplas que coinciden en X coinciden también en Y:</p>
+<div class="math notranslate nohighlight">
+\[\forall t_1, t_2 \in r(R):\; t_1[X] = t_2[X] \Rightarrow t_1[Y] = t_2[Y]\]</div>
+<p>X es la <strong>parte izquierda</strong> o <strong>determinante</strong> e Y la <strong>parte derecha</strong>. Dicho de otro modo: conocido el valor de X, el valor de Y es único.</p>
+<p>Volvamos al banco de los temas 3 y 4. Si reunimos Cliente, CtaCli, Cuenta y Sucursal en una sola tabla, aparecen claramente estas dependencias:</p>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../../../_images/banco-df.png"><img alt="Tabla del banco con cliente, cuenta y sucursal; Johnson aparece tres veces con el mismo domicilio y las cuentas de Perrydge repiten ciudad y activo." src="../../../_images/banco-df.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 65 </span><span class="caption-text">Las DF se ven como valores que se repiten juntos.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>{dniCli} → {nombreCli, domicilio}: Johnson aparece tres veces, una por cuenta, siempre con el mismo domicilio.</p></li>
+<li><p>{numeroCta} → {saldo, nombreSuc}: cada cuenta tiene un saldo y pertenece a una sucursal.</p></li>
+<li><p>{nombreSuc} → {ciudadSuc, activo}: las dos cuentas de Perrydge repiten su ciudad y su activo.</p></li>
+</ul>
+<p>Cada una de estas repeticiones es redundancia, y cada DF señala por dónde habría que dividir la tabla.</p>
+</section>
+<section id="propiedades">
+<h3>2.2 Propiedades<a class="headerlink" href="#propiedades" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>No son simétricas.</strong> X → Y no implica Y → X. Cada cuenta es de una sucursal, pero una sucursal tiene varias cuentas.</p></li>
+<li><p><strong>Dependen del esquema, no de los datos.</strong> Una DF es una afirmación sobre el mundo real que debe cumplirse en todas las instancias posibles. Unos datos concretos pueden demostrar que una DF no se cumple (basta un contraejemplo), pero nunca que se cumple. En la tabla del banco no hay dos clientes con el mismo nombre, pero nombreCli → domicilio no es una DF: mañana puede abrir una cuenta otro Smith.</p></li>
+<li><p>Una instancia es <strong>legal</strong> si satisface todas las DF de R. El SGBD debería rechazar cualquier modificación que lleve a una instancia no legal.</p></li>
+</ul>
+</section>
+<section id="claves-y-dependencias-funcionales">
+<h3>2.3 Claves y dependencias funcionales<a class="headerlink" href="#claves-y-dependencias-funcionales" title="Link to this heading">#</a></h3>
+<p>Las claves se pueden definir con dependencias funcionales. Un conjunto de atributos K es <strong>clave</strong> de R si:</p>
+<ol class="arabic simple">
+<li><p>K determina funcionalmente todos los atributos de R (K → R), y</p></li>
+<li><p>ningún subconjunto propio de K lo hace (es mínimo).</p></li>
+</ol>
+<p>Por ejemplo, en una tabla de productos {idProducto} → {codigoBarras, nombre, precioActual}, y en las líneas de pedido {idProducto, idPedido} → {cantidad, precioCobro}. Recuerda la terminología del Tema 2:</p>
+<ul class="simple">
+<li><p><strong>Superclave:</strong> cualquier conjunto que cumple la condición 1, como {idProducto, nombre}.</p></li>
+<li><p><strong>Clave candidata:</strong> cualquier superclave mínima. Si el código de barras también identifica al producto, {codigoBarras} es otra clave candidata.</p></li>
+<li><p><strong>Clave primaria:</strong> la clave candidata elegida.</p></li>
+<li><p><strong>Atributo primo:</strong> el que forma parte de alguna clave candidata. Lo necesitaremos para las formas normales.</p></li>
+</ul>
+</section>
+</section>
+<section id="razonamiento-con-dependencias-funcionales">
+<h2>3. Razonamiento con dependencias funcionales<a class="headerlink" href="#razonamiento-con-dependencias-funcionales" title="Link to this heading">#</a></h2>
+<section id="clausura-de-un-conjunto-de-dependencias">
+<h3>3.1 Clausura de un conjunto de dependencias<a class="headerlink" href="#clausura-de-un-conjunto-de-dependencias" title="Link to this heading">#</a></h3>
+<p>Normalmente conocemos las dependencias obvias de un problema, pero de ellas se deducen otras. Si {NumSS} → {NumDep} y {NumDep} → {NombreDep}, también se cumple {NumSS} → {NombreDep}, aunque nadie la haya escrito.</p>
+<p>Dado un conjunto F de dependencias, su <strong>clausura F+</strong> es el conjunto de todas las dependencias que se pueden inferir de F, incluidas las de F. Para obtenerlas necesitamos reglas de inferencia.</p>
+</section>
+<section id="axiomas-de-armstrong">
+<h3>3.2 Axiomas de Armstrong<a class="headerlink" href="#axiomas-de-armstrong" title="Link to this heading">#</a></h3>
+<p>Los tres <strong>axiomas de Armstrong</strong> permiten inferir todas las dependencias de F+:</p>
+<dl class="simple myst">
+<dt>A1. Reflexividad</dt><dd><p>Si Y ⊆ X, entonces X → Y. Por ejemplo, {numeroCta, numeroTrans} → {numeroCta}. Son las dependencias <strong>triviales</strong>.</p>
+</dd>
+<dt>A2. Aumento</dt><dd><p>Si X → Y, entonces XZ → YZ. De {numeroCta} → {saldo} se deduce {numeroCta, nombreSuc} → {saldo, nombreSuc}.</p>
+</dd>
+<dt>A3. Transitividad</dt><dd><p>Si X → Y e Y → Z, entonces X → Z. De {numeroCta} → {nombreSuc} y {nombreSuc} → {ciudadSuc} se deduce {numeroCta} → {ciudadSuc}.</p>
+</dd>
+</dl>
+<p>Son <strong>correctos</strong> (solo infieren dependencias que se cumplen) y <strong>completos</strong> (con ellos se pueden inferir todas las de F+). De ellos se derivan otras reglas que simplifican las demostraciones:</p>
+<dl class="simple myst">
+<dt>A4. Descomposición</dt><dd><p>Si X → YZ, entonces X → Y y X → Z.</p>
+</dd>
+<dt>A5. Unión</dt><dd><p>Si X → Y y X → Z, entonces X → YZ.</p>
+</dd>
+<dt>A6. Pseudotransitividad</dt><dd><p>Si X → Y y WY → Z, entonces WX → Z. Por ejemplo, de {idProducto} → {codigoBarras} y {codigoBarras, idPedido} → {cantidad} se deduce {idProducto, idPedido} → {cantidad}.</p>
+</dd>
+</dl>
+<p>Por la regla de descomposición, toda dependencia X → {A1, …, An} equivale a n dependencias X → Ai con un solo atributo a la derecha.</p>
+</section>
+<section id="clausura-de-un-conjunto-de-atributos-x">
+<h3>3.3 Clausura de un conjunto de atributos (X+)<a class="headerlink" href="#clausura-de-un-conjunto-de-atributos-x" title="Link to this heading">#</a></h3>
+<p>F+ puede ser enorme, así que en la práctica no se calcula. Se calcula, en cambio, la <strong>clausura de un conjunto de atributos X</strong>, X+: el conjunto de todos los atributos que dependen funcionalmente de X. El algoritmo es muy sencillo:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>resultado := X
+repetir
+  para cada β → γ en F
+    si β ⊆ resultado entonces resultado := resultado ∪ γ
+hasta que resultado no cambie
+</pre></div>
+</div>
+<p>Veámoslo con EMP_PROJ, la relación de empleados y proyectos de Elmasri y Navathe: R = (SSN, PNUMBER, HOURS, ENAME, PNAME, PLOCATION), con F = {SSN → ENAME, PNUMBER → {PNAME, PLOCATION}, {SSN, PNUMBER} → HOURS}.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Paso</p></th>
+<th class="head"><p>DF aplicada</p></th>
+<th class="head"><p>{SSN, PNUMBER}+</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Inicio</p></td>
+<td><p></p></td>
+<td><p>{SSN, PNUMBER}</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>SSN → ENAME</p></td>
+<td><p>{SSN, PNUMBER, ENAME}</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>PNUMBER → {PNAME, PLOCATION}</p></td>
+<td><p>{SSN, PNUMBER, ENAME, PNAME, PLOCATION}</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>{SSN, PNUMBER} → HOURS</p></td>
+<td><p>{SSN, PNUMBER, ENAME, PNAME, PLOCATION, HOURS}</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Del mismo modo, {SSN}+ = {SSN, ENAME} y {PNUMBER}+ = {PNUMBER, PNAME, PLOCATION}.</p>
+<p>X+ sirve para responder tres preguntas sin calcular F+:</p>
+<ul class="simple">
+<li><p><strong>¿Es X superclave?</strong> Sí, si X+ contiene todos los atributos de R.</p></li>
+<li><p><strong>¿Se cumple X → Y?</strong> Sí, si Y ⊆ X+.</p></li>
+<li><p><strong>¿Cuáles son las claves candidatas?</strong> Los conjuntos X mínimos con X+ = R.</p></li>
+</ul>
+<p>En EMP_PROJ, {SSN, PNUMBER}+ = R y ni {SSN}+ ni {PNUMBER}+ lo son, así que {SSN, PNUMBER} es la única clave candidata. Un truco útil para buscar claves: un atributo que no aparece en la parte derecha de ninguna dependencia tiene que estar en todas las claves, porque nada lo determina.</p>
+</section>
+<section id="equivalencia-de-conjuntos-de-dependencias">
+<h3>3.4 Equivalencia de conjuntos de dependencias<a class="headerlink" href="#equivalencia-de-conjuntos-de-dependencias" title="Link to this heading">#</a></h3>
+<p>Cada vez que se modifica la base de datos, el SGBD debería comprobar que se siguen cumpliendo las dependencias. Cuantas menos haya que comprobar, mejor, así que interesa sustituir F por un conjunto más pequeño pero que exprese lo mismo:</p>
+<ul class="simple">
+<li><p>F <strong>cubre</strong> a E si toda dependencia de E se puede inferir de F, es decir, E ⊆ F+.</p></li>
+<li><p>E y F son <strong>equivalentes</strong> si E+ = F+: E cubre a F y F cubre a E.</p></li>
+</ul>
+<p>Para comprobar que F cubre a E basta con calcular, para cada X → Y de E, X+ con las dependencias de F y ver si contiene a Y.</p>
+</section>
+<section id="atributos-raros">
+<h3>3.5 Atributos raros<a class="headerlink" href="#atributos-raros" title="Link to this heading">#</a></h3>
+<p>Un atributo es <strong>raro</strong> en una dependencia si se puede quitar sin cambiar F+:</p>
+<ul class="simple">
+<li><p>A es raro en la <strong>parte izquierda</strong> de α → β si (α − A)+, calculada con F, contiene β. Por ejemplo, con F = {AB → C, A → C}, B es raro en AB → C: A ya determina C.</p></li>
+<li><p>A es raro en la <strong>parte derecha</strong> de α → β si A ∈ α+ calculada con F” = (F − {α → β}) ∪ {α → (β − A)}, es decir, si A se sigue deduciendo sin esa parte. Con F = {AB → CD, A → E, E → C}, C es raro en AB → CD: con F” = {AB → D, A → E, E → C}, {AB}+ = {A, B, D, E, C} contiene C.</p></li>
+</ul>
+</section>
+<section id="recubrimiento-canonico-y-cobertura-minima">
+<h3>3.6 Recubrimiento canónico y cobertura mínima<a class="headerlink" href="#recubrimiento-canonico-y-cobertura-minima" title="Link to this heading">#</a></h3>
+<p>Un <strong>recubrimiento canónico</strong> Fc de F es un conjunto de dependencias tal que:</p>
+<ul class="simple">
+<li><p>Fc es equivalente a F;</p></li>
+<li><p>ninguna dependencia de Fc tiene atributos raros;</p></li>
+<li><p>no hay dos dependencias de Fc con la misma parte izquierda.</p></li>
+</ul>
+<p>Se obtiene aplicando repetidamente la regla de unión y eliminando atributos raros hasta que nada cambie:</p>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="../../../_images/recubrimiento.png"><img alt="Pasos del recubrimiento canónico de {A → BC, A → B, B → C, AB → C}: unión, C raro en A → BC, A raro en AB → C, resultado {A → B, B → C}." src="../../../_images/recubrimiento.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 66 </span><span class="caption-text">Recubrimiento canónico de F = {A → BC, B → C, A → B, AB → C}.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<ol class="arabic simple">
+<li><p>Por la regla de unión, A → BC y A → B se juntan en A → BC.</p></li>
+<li><p>C es raro en A → BC, porque A → B y B → C ya implican A → C. Queda A → B.</p></li>
+<li><p>A es raro en AB → C, porque B → C. Queda B → C, que ya estaba.</p></li>
+</ol>
+<p>El resultado es Fc = {A → B, B → C}. Puede haber varios recubrimientos canónicos distintos, según el orden en que se eliminen los atributos raros.</p>
+<p>La <strong>cobertura mínima</strong> (Elmasri y Navathe) es casi lo mismo, pero con un solo atributo en la parte derecha de cada dependencia. F es mínimo si:</p>
+<ol class="arabic simple">
+<li><p>cada dependencia tiene un solo atributo a la derecha;</p></li>
+<li><p>no se puede quitar ningún atributo de una parte izquierda sin perder la equivalencia;</p></li>
+<li><p>no se puede quitar ninguna dependencia sin perder la equivalencia.</p></li>
+</ol>
+<p>El algoritmo separa primero las partes derechas, después elimina los atributos sobrantes de las partes izquierdas y por último las dependencias redundantes. La cobertura mínima es el punto de partida del algoritmo de síntesis (apartado 6.1).</p>
+</section>
+<section id="proyeccion-de-dependencias-funcionales">
+<h3>3.7 Proyección de dependencias funcionales<a class="headerlink" href="#proyeccion-de-dependencias-funcionales" title="Link to this heading">#</a></h3>
+<p>Al normalizar, una relación R se divide en relaciones con parte de sus atributos. Si R1 = πL(R), en R1 se cumplen las dependencias de F+ cuyos atributos están todos en L. <strong>No basta con mirar las dependencias de F</strong>: algunas de las que se cumplen en R1 solo aparecen en F+.</p>
+<p>Algoritmo (Garcia-Molina, Ullman y Widom): para cada subconjunto X de los atributos de R1, se calcula X+ con las dependencias de R y se añade X → A para cada atributo A de R1 que esté en X+ y no en X. Después se simplifica el resultado.</p>
+<p>Ejemplo: R = (A, B, C, D) con F = {A → B, B → C, C → D}, y R1 = (A, C, D).</p>
+<ul class="simple">
+<li><p>{A}+ = {A, B, C, D}: da A → C y A → D (A → B no, porque B no está en R1).</p></li>
+<li><p>{C}+ = {C, D}: da C → D.</p></li>
+<li><p>{D}+ = {D}: no da nada.</p></li>
+<li><p>No hace falta calcular los superconjuntos de {A}, porque {A}+ ya contiene todo R1.</p></li>
+</ul>
+<p>Las dependencias de R1 son {A → C, C → D}, ya que A → D se infiere de las otras dos. Fíjate en que A → C no estaba en F.</p>
+</section>
+</section>
+<section id="descomposicion-de-relaciones">
+<h2>4. Descomposición de relaciones<a class="headerlink" href="#descomposicion-de-relaciones" title="Link to this heading">#</a></h2>
+<section id="propiedades-de-una-descomposicion">
+<h3>4.1 Propiedades de una descomposición<a class="headerlink" href="#propiedades-de-una-descomposicion" title="Link to this heading">#</a></h3>
+<p>La normalización parte de una relación R (a veces, una <strong>relación universal</strong> con todos los atributos de la base de datos) y la descompone en D = {R1, R2, …, Rm}, de forma que cada atributo de R aparece en al menos una Ri. Una buena descomposición debe tener dos propiedades:</p>
+<dl class="simple myst">
+<dt>Reunión sin pérdida (obligatoria)</dt><dd><p>La reunión natural de las Ri devuelve exactamente R, sin tuplas espurias. Si no se cumple, la descomposición cambia la información: no hay manera de saber qué tuplas son reales.</p>
+</dd>
+<dt>Conservación de dependencias (deseable)</dt><dd><p>Cada dependencia de F se puede comprobar dentro de alguna Ri (formalmente, la unión de las proyecciones de F sobre las Ri es equivalente a F). Si no se cumple, para comprobar una dependencia hay que reunir tablas, algo costoso que los SGBD no hacen automáticamente.</p>
+</dd>
+</dl>
+</section>
+<section id="descomposicion-sin-perdida">
+<h3>4.2 Descomposición sin pérdida<a class="headerlink" href="#descomposicion-sin-perdida" title="Link to this heading">#</a></h3>
+<p>R1 y R2 son una <strong>descomposición sin pérdida</strong> de R si para toda instancia legal r:</p>
+<div class="math notranslate nohighlight">
+\[\pi_{R_1}(r) \bowtie \pi_{R_2}(r) = r\]</div>
+<p>En caso contrario es <strong>con pérdida</strong>: el nombre es engañoso, porque lo que se obtiene son tuplas de más, pero al no poder distinguir cuáles sobran se pierde información.</p>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="../../../_images/descomposicion-perdida.png"><img alt="Cuentas 4 y 5 de Perrydge y Mianus en Horseneck; al separar por ciudadSuc y reunir aparecen dos tuplas espurias." src="../../../_images/descomposicion-perdida.png" style="width: 45%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 67 </span><span class="caption-text">Una descomposición con pérdida.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Al dividir (numeroCta, nombreSuc, ciudadSuc) en (numeroCta, ciudadSuc) y (nombreSuc, ciudadSuc), la reunión por ciudadSuc combina cada cuenta de Horseneck con todas sus sucursales: aparecen la cuenta 4 en Mianus y la 5 en Perrydge, que no existen.</p>
+<p>Para dos relaciones hay una condición sencilla: la descomposición es sin pérdida si y solo si se cumple al menos una de estas dependencias:</p>
+<div class="math notranslate nohighlight">
+\[R_1 \cap R_2 \to R_1 \qquad R_1 \cap R_2 \to R_2\]</div>
+<p>Es decir, <strong>los atributos comunes deben ser superclave de una de las dos relaciones</strong>. En el ejemplo, R1 ∩ R2 = {ciudadSuc}, que no es clave de ninguna. En cambio, dividirla en (numeroCta, nombreSuc) y (nombreSuc, ciudadSuc) es sin pérdida, porque nombreSuc → ciudadSuc.</p>
+</section>
+<section id="prueba-de-reunion-sin-perdida">
+<h3>4.3 Prueba de reunión sin pérdida<a class="headerlink" href="#prueba-de-reunion-sin-perdida" title="Link to this heading">#</a></h3>
+<p>Para descomposiciones en más de dos relaciones se usa el algoritmo de la matriz (Elmasri y Navathe):</p>
+<ol class="arabic simple">
+<li><p>Se crea una matriz con una fila por cada Ri y una columna por cada atributo Aj de R.</p></li>
+<li><p>Cada celda (i, j) recibe el símbolo aj si Ri contiene Aj, y bij en caso contrario.</p></li>
+<li><p>Se repite hasta que la matriz no cambie: para cada X → Y de F, en las filas que coinciden en las columnas de X se igualan los valores de las columnas de Y. Si alguna tiene un símbolo a, se pone ese a; si no, uno de sus b.</p></li>
+<li><p>La descomposición es sin pérdida si alguna fila acaba con todos sus símbolos a.</p></li>
+</ol>
+<p>Los símbolos a representan valores conocidos de una tupla de R y los b, valores desconocidos. Una fila con todo a significa que esa tupla se puede reconstruir sin ambigüedad a partir de las relaciones de la descomposición.</p>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="../../../_images/chase-ejemplo1.png"><img alt="Matrices sucesivas del algoritmo para R = (X, Y, Z, W) descompuesta en (X, Y), (Y, Z) y (Z, W); al final la fila R1 tiene a1 a2 a3 a4." src="../../../_images/chase-ejemplo1.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 68 </span><span class="caption-text">Ejemplo 1: R = (X, Y, Z, W), F = {X → Y, Y → Z, Z → W}.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>En el primer ejemplo, X → Y no cambia nada (ninguna fila coincide en X). Con Y → Z, las filas R1 y R2 coinciden en Y (a2) y R2 tiene a3 en Z, así que R1 pasa a tener a3. Con Z → W, las tres filas coinciden en Z y R3 tiene a4, que se copia a las otras dos. La fila R1 queda con todo a: la descomposición es sin pérdida.</p>
+<figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="../../../_images/chase-ejemplo2.png"><img alt="Matriz para EMP_PROJ descompuesta en (SSN, ENAME), (PNUMBER, PNAME, PLOCATION) y (SSN, PNUMBER, HOURS); la fila R3 acaba con todo a." src="../../../_images/chase-ejemplo2.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 69 </span><span class="caption-text">Ejemplo 2: EMP_PROJ descompuesta en tres relaciones.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>En el segundo, SSN → ENAME copia a4 de R1 a R3 (coinciden en SSN) y PNUMBER → {PNAME, PLOCATION} copia a5 y a6 de R2 a R3. La fila R3 queda con todo a: sin pérdida.</p>
+<p>Si se descompone EMP_PROJ en (ENAME, PLOCATION) y (SSN, PNUMBER, HOURS, PNAME, PLOCATION), ninguna dependencia cambia la matriz, porque las dos filas no coinciden ni en SSN ni en PNUMBER, y ninguna fila tiene todo a: es con pérdida. Lo confirma la condición para dos relaciones: el atributo común, PLOCATION, no es clave de ninguna.</p>
+</section>
+</section>
+<section id="formas-normales">
+<h2>5. Formas normales<a class="headerlink" href="#formas-normales" title="Link to this heading">#</a></h2>
+<section id="normalizacion">
+<h3>5.1 Normalización<a class="headerlink" href="#normalizacion" title="Link to this heading">#</a></h3>
+<p>La <strong>normalización</strong> es un proceso de descomposición que elimina la redundancia y las anomalías, guiado por las dependencias funcionales. Codd definió la primera, segunda y tercera formas normales (1FN, 2FN, 3FN), y más tarde se propuso la forma normal de Boyce-Codd (FNBC). Cada una exige la anterior: una relación en FNBC está también en 3FN, 2FN y 1FN.</p>
+<p>Las descomposiciones que se hacen al normalizar son siempre <strong>sin pérdida</strong>. La conservación de dependencias se puede garantizar hasta la 3FN, pero no siempre en FNBC.</p>
+</section>
+<section id="primera-forma-normal-1fn">
+<h3>5.2 Primera forma normal (1FN)<a class="headerlink" href="#primera-forma-normal-1fn" title="Link to this heading">#</a></h3>
+<p>Una relación está en <strong>1FN</strong> si los dominios de sus atributos solo contienen valores atómicos (indivisibles): no hay atributos multivaluados ni relaciones anidadas. Es la relación «plana» del modelo relacional clásico. Los modelos objeto-relacionales y los documentos JSON (Tema 3) relajan esta condición.</p>
+<p><strong>Atributos multivaluados.</strong> Si cada departamento puede estar en varias ciudades, DEPARTMENT(DNAME, DNUMBER, DMGRSSN, DLOCATIONS) no está en 1FN: DLOCATIONS contiene conjuntos como {Bellaire, Sugarland, Houston}. La solución recomendada es crear una relación nueva con el atributo multivaluado y la clave: DEPARTMENT(DNAME, <u>DNUMBER</u>, DMGRSSN) y DEPT_LOCATIONS(<u>DNUMBER</u>, <u>DLOCATION</u>). Es el paso a tablas de un atributo multivaluado del Tema 2. Hay alternativas, pero son peores:</p>
+<ul class="simple">
+<li><p>Repetir la fila del departamento por cada ciudad introduce redundancia.</p></li>
+<li><p>Crear columnas DLOCATION1, DLOCATION2… fija un número máximo de ciudades y llena la tabla de nulos.</p></li>
+</ul>
+<p><strong>Relaciones anidadas.</strong> Si EMP_PROJ guarda para cada empleado una lista de proyectos con sus horas, se separa la relación anidada en otra relación que lleva la clave de la externa: EMP_PROJ1(<u>SSN</u>, ENAME) y EMP_PROJ2(<u>SSN</u>, <u>PNUMBER</u>, HOURS). La clave de la nueva relación es la clave de la externa más la clave parcial de la anidada.</p>
+<p>Un ejemplo frecuente son los grupos repetidos: un pedido con varias líneas de producto, Pedido(Num_Pedido, Fecha, Num_Proveedor, Nombre_Proveedor, Direccion_Proveedor, {Num_Producto, Descripcion, Precio, Cantidad, Precio_Total_Producto}, Precio_Total_Pedido). En 1FN queda:</p>
+<ul class="simple">
+<li><p><strong>Pedidos</strong> (<u>Num_Pedido</u>, Fecha, Num_Proveedor, Nombre_Proveedor, Direccion_Proveedor, Precio_Total_Pedido)</p></li>
+<li><p><strong>ProductosPedido</strong> (<u><em>Num_Pedido</em></u>, <u>Num_Producto</u>, Descripcion, Precio, Cantidad, Precio_Total_Producto)</p></li>
+</ul>
+</section>
+<section id="segunda-forma-normal-2fn">
+<h3>5.3 Segunda forma normal (2FN)<a class="headerlink" href="#segunda-forma-normal-2fn" title="Link to this heading">#</a></h3>
+<p>Una relación está en <strong>2FN</strong> si está en 1FN y <strong>todo atributo no primo depende totalmente de cada clave candidata</strong>, es decir, no depende de una parte de ninguna clave. Una <strong>dependencia parcial</strong> es aquella en la que un atributo no primo depende de un subconjunto propio de una clave. Solo puede haberla si alguna clave es compuesta.</p>
+<figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="../../../_images/emp-proj-df.png"><img alt="EMP_PROJ con tres dependencias: {SSN, PNUMBER} → HOURS, SSN → ENAME y PNUMBER → {PNAME, PLOCATION}." src="../../../_images/emp-proj-df.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 70 </span><span class="caption-text">Dependencias funcionales de EMP_PROJ.</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>En EMP_PROJ, la clave es {SSN, PNUMBER}. HOURS depende de la clave completa, pero ENAME depende solo de SSN y PNAME y PLOCATION solo de PNUMBER: son dependencias parciales. Por eso el nombre de cada empleado se repite en todos sus proyectos y los datos de cada proyecto en todos sus empleados. La solución es llevar cada parte de la clave, con los atributos que dependen de ella, a una relación propia:</p>
+<figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="../../../_images/emp-proj-2fn.png"><img alt="Datos de EMP_PROJ con la redundancia marcada y su descomposición en EP1, EP2 y EP3." src="../../../_images/emp-proj-2fn.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 71 </span><span class="caption-text">Normalización de EMP_PROJ a 2FN.</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>EP1(<u>SSN</u>, <u>PNUMBER</u>, HOURS), con la dependencia de la clave completa;</p></li>
+<li><p>EP2(<u>SSN</u>, ENAME);</p></li>
+<li><p>EP3(<u>PNUMBER</u>, PNAME, PLOCATION).</p></li>
+</ul>
+<p><strong>La 2FN se comprueba con todas las claves candidatas, no solo con la primaria.</strong> En la relación de parcelas LOTS, cada parcela tiene un identificador propio (PROPERTY_ID#) y también se identifica por su condado y su número de parcela dentro del condado, así que hay dos claves candidatas. El impuesto (TAX_RATE) depende solo del condado, que es una parte de la clave {COUNTY_NAME, LOT#}:</p>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="../../../_images/lots-2fn.png"><img alt="LOTS con cuatro dependencias y su descomposición en LOTS1 y LOTS2." src="../../../_images/lots-2fn.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 72 </span><span class="caption-text">Normalización de LOTS a 2FN.</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Aunque la clave primaria sea simple, LOTS no está en 2FN. Se descompone en LOTS1(PROPERTY_ID#, COUNTY_NAME, LOT#, AREA, PRICE) y LOTS2(COUNTY_NAME, TAX_RATE).</p>
+<p>En el ejemplo de los pedidos, {Num_Producto} → {Descripcion, Precio} es una dependencia parcial de la clave de ProductosPedido, que se descompone en ProductosPedido(<u>Num_Pedido</u>, <u>Num_Producto</u>, Cantidad, Precio_Total_Producto) y Productos(<u>Num_Producto</u>, Descripcion, Precio).</p>
+</section>
+<section id="tercera-forma-normal-3fn">
+<h3>5.4 Tercera forma normal (3FN)<a class="headerlink" href="#tercera-forma-normal-3fn" title="Link to this heading">#</a></h3>
+<p>Una relación está en <strong>3FN</strong> si está en 2FN y <strong>ningún atributo no primo depende transitivamente de una clave</strong>. Una <strong>dependencia transitiva</strong> es la que se produce cuando K → X y X → A, siendo X un conjunto de atributos que no es superclave. La solución es llevar X y los atributos que dependen de él a una relación nueva.</p>
+<p>Hay una definición equivalente que no necesita comprobar antes la 2FN, porque la incluye: R está en 3FN si para <strong>toda dependencia no trivial X → A de R</strong> se cumple una de estas condiciones:</p>
+<ul class="simple">
+<li><p>X es superclave de R, o</p></li>
+<li><p>A es un atributo primo.</p></li>
+</ul>
+<figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="../../../_images/emp-dept-3fn.png"><img alt="EMP_DEPT con SSN → DNUMBER y DNUMBER → {DNAME, DMGRSSN}, descompuesta en ED1 y ED2." src="../../../_images/emp-dept-3fn.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 73 </span><span class="caption-text">Normalización de EMP_DEPT a 3FN.</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>En EMP_DEPT, SSN → DNUMBER y DNUMBER → {DNAME, DMGRSSN}. DNUMBER no es superclave y DNAME y DMGRSSN no son primos: hay una dependencia transitiva, y por eso los datos del departamento se repiten en cada empleado. Es exactamente el problema del apartado 1.2. Se descompone en ED1(ENAME, <u>SSN</u>, BDATE, ADDRESS, DNUMBER) y ED2(<u>DNUMBER</u>, DNAME, DMGRSSN).</p>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="../../../_images/lots-3fn.png"><img alt="LOTS1 con AREA → PRICE, descompuesta en LOTS1A y LOTS1B." src="../../../_images/lots-3fn.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 74 </span><span class="caption-text">Normalización de LOTS1 a 3FN.</span><a class="headerlink" href="#id12" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>En LOTS1, el precio de una parcela depende de su área (AREA → PRICE). AREA no es superclave y PRICE no es primo, así que viola la 3FN. Se descompone en LOTS1A(PROPERTY_ID#, COUNTY_NAME, LOT#, AREA) y LOTS1B(AREA, PRICE).</p>
+<p>En los pedidos, {Num_Proveedor} → {Nombre_Proveedor, Direccion_Proveedor} es una dependencia transitiva: Pedidos queda como Pedidos(<u>Num_Pedido</u>, Fecha, <em>Num_Proveedor</em>, Precio_Total_Pedido) y Proveedores(<u>Num_Proveedor</u>, Nombre_Proveedor, Direccion_Proveedor).</p>
+<p>Con el banco del apartado 2.1 ocurre lo mismo. La tabla con todos los atributos tiene como clave {dniCli, numeroCta}; tiene dependencias parciales (de dniCli y de numeroCta) y una transitiva (numeroCta → nombreSuc → {ciudadSuc, activo}). Normalizarla devuelve justamente las cuatro tablas de partida: Cliente, Cuenta, Sucursal y CtaCli.</p>
+</section>
+<section id="forma-normal-de-boyce-codd-fnbc">
+<h3>5.5 Forma normal de Boyce-Codd (FNBC)<a class="headerlink" href="#forma-normal-de-boyce-codd-fnbc" title="Link to this heading">#</a></h3>
+<p>Una relación está en <strong>FNBC</strong> si para <strong>toda dependencia no trivial X → A de R, X es superclave de R</strong>. Es la definición de la 3FN sin la excepción de los atributos primos, y por eso es más estricta. Se propuso como una forma normal más sencilla que la 3FN y resultó ser más exigente.</p>
+<p>Una relación en 3FN no está en FNBC solo en un caso: cuando hay una dependencia X → A en la que X no es superclave y A es primo. En la práctica es poco frecuente, y la mayoría de las relaciones en 3FN están también en FNBC.</p>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="../../../_images/lots-fnbc.png"><img alt="LOTS1A con la dependencia AREA → COUNTY_NAME y su descomposición en LOTS1AX y LOTS1AY." src="../../../_images/lots-fnbc.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 75 </span><span class="caption-text">LOTS1A con la nueva dependencia AREA → COUNTY_NAME.</span><a class="headerlink" href="#id13" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Supongamos que en LOTS1A todas las parcelas de una misma área están en el mismo condado: AREA → COUNTY_NAME. AREA no es superclave, pero COUNTY_NAME es primo (forma parte de la clave {COUNTY_NAME, LOT#}), así que LOTS1A está en 3FN y no en FNBC. Hay redundancia: el condado se repite en todas las parcelas de cada área. Se descompone en LOTS1AX(<u>PROPERTY_ID#</u>, LOT#, AREA) y LOTS1AY(<u>AREA</u>, COUNTY_NAME).</p>
+<p>El precio de esta descomposición es que <strong>se pierde la dependencia</strong> {COUNTY_NAME, LOT#} → PROPERTY_ID#, porque sus atributos han quedado en tablas distintas. Ocurre lo mismo con el ejemplo clásico de TEACH(STUDENT, COURSE, INSTRUCTOR), en el que cada profesor imparte un solo curso:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>STUDENT</p></th>
+<th class="head"><p>COURSE</p></th>
+<th class="head"><p>INSTRUCTOR</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Narayan</p></td>
+<td><p>Database</p></td>
+<td><p>Mark</p></td>
+</tr>
+<tr class="row-odd"><td><p>Smith</p></td>
+<td><p>Database</p></td>
+<td><p>Navathe</p></td>
+</tr>
+<tr class="row-even"><td><p>Smith</p></td>
+<td><p>Operating Systems</p></td>
+<td><p>Ammar</p></td>
+</tr>
+<tr class="row-odd"><td><p>Smith</p></td>
+<td><p>Theory</p></td>
+<td><p>Schulman</p></td>
+</tr>
+<tr class="row-even"><td><p>Wallace</p></td>
+<td><p>Database</p></td>
+<td><p>Mark</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wallace</p></td>
+<td><p>Operating Systems</p></td>
+<td><p>Ahamad</p></td>
+</tr>
+<tr class="row-even"><td><p>Wong</p></td>
+<td><p>Database</p></td>
+<td><p>Omiecinski</p></td>
+</tr>
+<tr class="row-odd"><td><p>Zelaya</p></td>
+<td><p>Database</p></td>
+<td><p>Navathe</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Las dependencias son {STUDENT, COURSE} → INSTRUCTOR e INSTRUCTOR → COURSE, y las claves candidatas, {STUDENT, COURSE} y {STUDENT, INSTRUCTOR}. Está en 3FN, porque COURSE es primo, pero no en FNBC, porque INSTRUCTOR no es superclave: el curso de cada profesor se repite en cada uno de sus alumnos. La descomposición en FNBC es (INSTRUCTOR, COURSE) y (INSTRUCTOR, STUDENT), que es sin pérdida, pero ya no se puede comprobar en una sola tabla que un alumno no tenga dos profesores del mismo curso.</p>
+</section>
+<section id="fn-frente-a-fnbc">
+<h3>5.6 3FN frente a FNBC<a class="headerlink" href="#fn-frente-a-fnbc" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>3FN</p></th>
+<th class="head"><p>FNBC</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Condición para X → A</p></td>
+<td><p>X superclave o A primo</p></td>
+<td><p>X superclave</p></td>
+</tr>
+<tr class="row-odd"><td><p>Redundancia por dependencias funcionales</p></td>
+<td><p>Puede quedar alguna</p></td>
+<td><p>Ninguna</p></td>
+</tr>
+<tr class="row-even"><td><p>Reunión sin pérdida</p></td>
+<td><p>Siempre se consigue</p></td>
+<td><p>Siempre se consigue</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conservación de dependencias</p></td>
+<td><p>Siempre se consigue</p></td>
+<td><p>No siempre</p></td>
+</tr>
+<tr class="row-even"><td><p>Algoritmo</p></td>
+<td><p>Síntesis</p></td>
+<td><p>Descomposición sucesiva</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>El criterio habitual es buscar la FNBC y, si con ella se pierde una dependencia importante, quedarse en 3FN.</p>
+</section>
+</section>
+<section id="algoritmos-de-diseno">
+<h2>6. Algoritmos de diseño<a class="headerlink" href="#algoritmos-de-diseno" title="Link to this heading">#</a></h2>
+<section id="sintesis-en-3fn">
+<h3>6.1 Síntesis en 3FN<a class="headerlink" href="#sintesis-en-3fn" title="Link to this heading">#</a></h3>
+<p>El <strong>algoritmo de síntesis</strong> (Bernstein) construye un esquema en 3FN a partir de los atributos y las dependencias:</p>
+<ol class="arabic simple">
+<li><p>Se calcula una cobertura mínima G de F.</p></li>
+<li><p>Para cada parte izquierda X de G, se crea una relación con X y todos los atributos A tales que X → A está en G.</p></li>
+<li><p>Si ninguna de las relaciones contiene una clave de R, se añade una con una clave candidata.</p></li>
+<li><p>Se eliminan las relaciones contenidas en otras.</p></li>
+</ol>
+<p>Garantiza las tres propiedades: 3FN, reunión sin pérdida y conservación de dependencias. Con EMP_PROJ, la cobertura mínima es {SSN → ENAME, PNUMBER → PNAME, PNUMBER → PLOCATION, {SSN, PNUMBER} → HOURS}, y se obtienen R1 = (SSN, ENAME), R2 = (PNUMBER, PNAME, PLOCATION) y R3 = (SSN, PNUMBER, HOURS). R3 contiene la clave, así que no hace falta añadir nada.</p>
+<p>El paso 3 es importante. Con el banco, la síntesis da Cliente(dniCli, nombreCli, domicilio), Cuenta(numeroCta, saldo, nombreSuc) y Sucursal(nombreSuc, ciudadSuc, activo), y ninguna contiene la clave {dniCli, numeroCta}. El paso 3 añade (dniCli, numeroCta): es la tabla CtaCli, que guarda qué clientes son titulares de qué cuentas. Sin ella, se perdería esa información.</p>
+</section>
+<section id="descomposicion-en-fnbc">
+<h3>6.2 Descomposición en FNBC<a class="headerlink" href="#descomposicion-en-fnbc" title="Link to this heading">#</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>resultado := {R}
+mientras alguna Ri de resultado no esté en FNBC:
+  elegir una X → Y de Ri con X no superclave de Ri
+  sustituir Ri por (X ∪ Y) y (Ri − (Y − X))
+</pre></div>
+</div>
+<p>Cada paso es sin pérdida, porque los atributos comunes, X, son superclave de X ∪ Y. El resultado está en FNBC, pero puede perder dependencias. Conviene tomar como Y todos los atributos de Ri que dependen de X (X+ ∩ Ri), para hacer menos pasos.</p>
+<p>Con LOTS y las cinco dependencias, el algoritmo separa primero COUNTY_NAME → TAX_RATE, dando (COUNTY_NAME, TAX_RATE) y (PROPERTY_ID#, COUNTY_NAME, LOT#, AREA, PRICE). Después, AREA → {PRICE, COUNTY_NAME} viola la FNBC en la segunda, que se divide en (COUNTY_NAME, AREA, PRICE) y (PROPERTY_ID#, LOT#, AREA).</p>
+</section>
+<section id="normalizacion-en-la-practica">
+<h3>6.3 Normalización en la práctica<a class="headerlink" href="#normalizacion-en-la-practica" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Partir del E-R.</strong> Un buen diagrama Entidad-Relación suele producir tablas en 3FN. La normalización sirve entonces para comprobarlas y para detectar dependencias que se pasaron por alto, como el impuesto del condado en LOTS.</p></li>
+<li><p><strong>Desnormalizar.</strong> A veces se acepta redundancia controlada para evitar reuniones en consultas muy frecuentes, por ejemplo guardando el total de cada pedido. Debe ser una decisión consciente, y la consistencia de los datos repetidos se mantiene con disparadores (Tema 4).</p></li>
+<li><p><strong>Análisis de datos.</strong> Los almacenes de datos usan esquemas en estrella, desnormalizados a propósito, porque se consultan mucho y se modifican poco.</p></li>
+<li><p>Hay formas normales más altas, la 4FN y la 5FN, basadas en dependencias multivaluadas y de reunión. Quedan fuera de esta asignatura.</p></li>
+</ul>
+</section>
+</section>
+<section id="resumen">
+<h2>Resumen<a class="headerlink" href="#resumen" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>La <strong>redundancia</strong> provoca anomalías de <strong>inserción</strong>, <strong>eliminación</strong> y <strong>modificación</strong>. Su causa es guardar varios conceptos en una misma tabla.</p></li>
+<li><p>Una <strong>dependencia funcional</strong> X → Y indica que el valor de X determina el de Y. Es una propiedad del esquema, no de los datos.</p></li>
+<li><p>Los <strong>axiomas de Armstrong</strong> (reflexividad, aumento y transitividad) permiten inferir todas las dependencias de <strong>F+</strong>. La <strong>clausura X+</strong> sirve para encontrar claves y comprobar dependencias.</p></li>
+<li><p>El <strong>recubrimiento canónico</strong> y la <strong>cobertura mínima</strong> son conjuntos de dependencias equivalentes a F sin redundancia ni <strong>atributos raros</strong>. Las dependencias de una relación descompuesta se obtienen por <strong>proyección</strong>.</p></li>
+<li><p>Una descomposición debe ser <strong>sin pérdida</strong> (los atributos comunes son superclave de una de las partes, o lo confirma la prueba de la matriz) y, si es posible, <strong>conservar las dependencias</strong>.</p></li>
+<li><p><strong>1FN</strong>: valores atómicos. <strong>2FN</strong>: sin dependencias parciales de una clave. <strong>3FN</strong>: sin dependencias transitivas; toda X → A tiene X superclave o A primo. <strong>FNBC</strong>: toda X → A tiene X superclave.</p></li>
+<li><p>La <strong>síntesis</strong> da 3FN sin pérdida y conservando dependencias; la <strong>descomposición en FNBC</strong> es sin pérdida pero puede perder dependencias.</p></li>
+</ul>
+</section>
+<section id="ejercicios-de-autoevaluacion">
+<h2>Ejercicios de autoevaluación<a class="headerlink" href="#ejercicios-de-autoevaluacion" title="Link to this heading">#</a></h2>
+<p><strong>Ejercicio 1.</strong> Una tabla Matricula(dniAlumno, nombreAlumno, codAsignatura, nombreAsignatura, creditos, nota) guarda las notas de los alumnos. Indica sus dependencias funcionales, su clave y las anomalías que presenta.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Dependencias: dniAlumno → nombreAlumno, codAsignatura → {nombreAsignatura, creditos} y {dniAlumno, codAsignatura} → nota. La clave es {dniAlumno, codAsignatura}.</p>
+<p class="sd-card-text">Anomalías: el nombre del alumno se repite en todas sus asignaturas y los datos de la asignatura en todos sus alumnos. No se puede dar de alta una asignatura sin alumnos (inserción), al borrar al último alumno de una asignatura se pierden sus créditos (eliminación) y cambiar los créditos de una asignatura obliga a modificar muchas filas (modificación). Tiene dependencias parciales, así que no está en 2FN: se descompone en Alumno(dniAlumno, nombreAlumno), Asignatura(codAsignatura, nombreAsignatura, creditos) y Matricula(dniAlumno, codAsignatura, nota).</p>
+</div>
+</details><p><strong>Ejercicio 2.</strong> Sea R(A, B, C, D, E) con F = {A → B, BC → D, D → E, E → C}. Calcula {A, C}+ y encuentra todas las claves candidatas.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">{A, C}+: se parte de {A, C}; con A → B se añade B; con BC → D, D; con D → E, E. Resultado: {A, B, C, D, E}, así que {A, C} es superclave, y es clave porque {A}+ = {A, B} y {C}+ = {C}.</p>
+<p class="sd-card-text">A no aparece en ninguna parte derecha, así que está en todas las claves. {A, D}+ = {A, D, B, E, C} y {A, E}+ = {A, E, B, C, D}, y {A, B}+ = {A, B} no lo es. Las claves candidatas son {A, C}, {A, D} y {A, E}. Los atributos primos son A, C, D y E; solo B no es primo.</p>
+</div>
+</details><p><strong>Ejercicio 3.</strong> ¿En qué forma normal está la relación del ejercicio 2? Normalízala a 3FN con el algoritmo de síntesis.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">A → B es una dependencia parcial: B no es primo y depende de A, que es parte de las claves. No está en 2FN, así que está solo en 1FN.</p>
+<p class="sd-card-text">Las dependencias ya forman una cobertura mínima. La síntesis crea una relación por cada parte izquierda: (A, B), (B, C, D), (D, E) y (E, C). Ninguna contiene una clave, así que se añade (A, C). El resultado está en 3FN, es sin pérdida y conserva todas las dependencias.</p>
+</div>
+</details><p><strong>Ejercicio 4.</strong> Obtén un recubrimiento canónico de F = {A → BC, B → C, AB → D, A → D}.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ol class="arabic simple">
+<li><p class="sd-card-text">Unión: A → BC y A → D se juntan en A → BCD. Queda {A → BCD, B → C, AB → D}.</p></li>
+<li><p class="sd-card-text">C es raro en A → BCD, porque A → B y B → C. Queda A → BD.</p></li>
+<li><p class="sd-card-text">B es raro en AB → D, porque A → D ya se cumple. Queda A → D, que se une con A → BD.</p></li>
+</ol>
+<p class="sd-card-text">Resultado: Fc = {A → BD, B → C}.</p>
+</div>
+</details><p><strong>Ejercicio 5.</strong> Sea R(A, B, C, D) con F = {A → B, C → D}. ¿Es sin pérdida la descomposición {(A, B), (C, D)}? ¿Y {(A, B, C), (C, D)}?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">La primera es con pérdida: las dos relaciones no tienen atributos comunes, así que su reunión es un producto cartesiano que combina cada (A, B) con cada (C, D). En la prueba de la matriz, ninguna fila consigue todo a.</p>
+<p class="sd-card-text">La segunda es sin pérdida: el atributo común es C, y C → D, así que C es clave de (C, D). En la matriz, C → D copia a4 a la fila de (A, B, C), que queda con todo a.</p>
+</div>
+</details><p><strong>Ejercicio 6.</strong> Sea R(A, B, C) con F = {A → B, B → C}. Se descompone en R1 = (A, B) y R2 = (A, C). ¿Es sin pérdida? ¿Conserva las dependencias? Propón una descomposición mejor.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Es sin pérdida, porque R1 ∩ R2 = {A} y A → B (A es clave de R1). Pero no conserva las dependencias: la proyección de F sobre R1 es {A → B} y sobre R2 es {A → C}; B → C no se puede comprobar en ninguna de las dos. Para impedir que dos tuplas con el mismo B tengan distinto C, habría que reunir las tablas.</p>
+<p class="sd-card-text">Es mejor (A, B) y (B, C): es sin pérdida (B → C) y conserva A → B y B → C.</p>
+</div>
+</details><p><strong>Ejercicio 7.</strong> Explica por qué TEACH está en 3FN y no en FNBC, y qué se gana y qué se pierde al descomponerla.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">La dependencia INSTRUCTOR → COURSE no tiene una superclave a la izquierda, así que viola la FNBC; pero COURSE es primo (forma parte de la clave {STUDENT, COURSE}), así que no viola la 3FN.</p>
+<p class="sd-card-text">Al descomponer en (INSTRUCTOR, COURSE) y (INSTRUCTOR, STUDENT) se elimina la redundancia (el curso de cada profesor se guarda una vez), pero se pierde {STUDENT, COURSE} → INSTRUCTOR: el SGBD ya no puede impedir, con una clave, que un alumno tenga dos profesores del mismo curso. Habría que comprobarlo con un disparador.</p>
+</div>
+</details></section>
+<section id="bibliografia">
+<h2>Bibliografía<a class="headerlink" href="#bibliografia" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>R. Elmasri, S. B. Navathe. <em>Fundamentals of Database Systems</em>, 7.ª ed. Pearson, 2016. Capítulos 14 y 15.</p></li>
+<li><p>A. Silberschatz, H. F. Korth, S. Sudarshan. <em>Database System Concepts</em>, 7.ª ed. McGraw-Hill, 2020. Capítulo 7.</p></li>
+<li><p>H. Garcia-Molina, J. D. Ullman, J. Widom. <em>Database Systems: The Complete Book</em>, 2.ª ed. Pearson, 2009. Capítulo 3.</p></li>
+<li><p>E. F. Codd. «Further Normalization of the Data Base Relational Model». En R. Rustin (ed.), <em>Data Base Systems</em>. Prentice-Hall, 1972.</p></li>
+</ul>
+</section>
+<section id="recursos">
+<h2>Recursos<a class="headerlink" href="#recursos" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="../../../_downloads/99c49f1630b4f1b0cd8f4638543b17cd/tema5-presentacion.pdf"><span class="xref download myst">Presentación del tema (PDF)</span></a></p></li>
+<li><p><a class="reference internal" href="../Tema2/tema2.html"><span class="std std-doc">Tema 2. Modelado conceptual de bases de datos</span></a>: paso a tablas de los diagramas E-R.</p></li>
+<li><p><a class="reference internal" href="../../Labs/Lab02/lab02.html"><span class="std std-doc">Lab 02. Diseño de bases de datos con MySQL Workbench</span></a>: diseño y modificación de esquemas.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/Docs/Tema5"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../Tema4/sql-tutorial.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">Tutorial interactivo de SQL</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../Tema6/tema6.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Tema 6. Transacciones y seguridad</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-y-anomalias">1. Diseño y anomalías</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dos-formas-de-disenar">1.1 Dos formas de diseñar</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#informacion-redundante-y-anomalias">1.2 Información redundante y anomalías</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencias-funcionales">2. Dependencias funcionales</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#definicion">2.1 Definición</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#propiedades">2.2 Propiedades</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#claves-y-dependencias-funcionales">2.3 Claves y dependencias funcionales</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#razonamiento-con-dependencias-funcionales">3. Razonamiento con dependencias funcionales</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clausura-de-un-conjunto-de-dependencias">3.1 Clausura de un conjunto de dependencias</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#axiomas-de-armstrong">3.2 Axiomas de Armstrong</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clausura-de-un-conjunto-de-atributos-x">3.3 Clausura de un conjunto de atributos (X+)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#equivalencia-de-conjuntos-de-dependencias">3.4 Equivalencia de conjuntos de dependencias</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#atributos-raros">3.5 Atributos raros</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recubrimiento-canonico-y-cobertura-minima">3.6 Recubrimiento canónico y cobertura mínima</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proyeccion-de-dependencias-funcionales">3.7 Proyección de dependencias funcionales</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descomposicion-de-relaciones">4. Descomposición de relaciones</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#propiedades-de-una-descomposicion">4.1 Propiedades de una descomposición</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#descomposicion-sin-perdida">4.2 Descomposición sin pérdida</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prueba-de-reunion-sin-perdida">4.3 Prueba de reunión sin pérdida</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formas-normales">5. Formas normales</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#normalizacion">5.1 Normalización</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#primera-forma-normal-1fn">5.2 Primera forma normal (1FN)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segunda-forma-normal-2fn">5.3 Segunda forma normal (2FN)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tercera-forma-normal-3fn">5.4 Tercera forma normal (3FN)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forma-normal-de-boyce-codd-fnbc">5.5 Forma normal de Boyce-Codd (FNBC)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fn-frente-a-fnbc">5.6 3FN frente a FNBC</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#algoritmos-de-diseno">6. Algoritmos de diseño</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sintesis-en-3fn">6.1 Síntesis en 3FN</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#descomposicion-en-fnbc">6.2 Descomposición en FNBC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#normalizacion-en-la-practica">6.3 Normalización en la práctica</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen">Resumen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicios-de-autoevaluacion">Ejercicios de autoevaluación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bibliografia">Bibliografía</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursos">Recursos</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

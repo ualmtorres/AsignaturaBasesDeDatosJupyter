@@ -1,0 +1,1076 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lab 01. Desarrollo de bases de datos con Microsoft Access &#8212; Bases de datos</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=3b0a4402" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/Labs/Lab01/lab01';</script>
+    <link rel="index" title="Índice" href="../../../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../../../search.html" />
+    <link rel="next" title="Lab 01. Actividad. Aplicación de gestión de una biblioteca" href="actividad.html" />
+    <link rel="prev" title="Tema 6. Transacciones y seguridad" href="../../Docs/Tema6/tema6.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/di.png" class="logo__image only-light" alt="Bases de datos - Home"/>
+    <script>document.write(`<img src="../../../_static/di.png" class="logo__image only-dark" alt="Bases de datos - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Búsqueda</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Bases de datos
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Antes de comenzar</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Lab00/entorno.html">Lab 00. Configuración del entorno de trabajo</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo docente</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema1/tema1.html">Tema 1. Introducción a las bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema2/tema2.html">Tema 2. Modelado conceptual de bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema3/tema3.html">Tema 3. Modelo relacional</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Docs/Tema4/tema4.html">Tema 4. Lenguajes de consulta: SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Docs/Tema4/sql-tutorial.html">Tutorial interactivo de SQL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema5/tema5.html">Tema 5. Diseño de bases de datos relacionales mediante normalización</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema6/tema6.html">Tema 6. Transacciones y seguridad</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo de trabajo</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Lab 01. Desarrollo de bases de datos con Microsoft Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="actividad.html">Lab 01. Actividad. Aplicación de gestión de una biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab02/lab02.html">Lab 02. Diseño de bases de datos con MySQL Workbench</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab02/actividad.html">Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab03/lab03.html">Lab 03. SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab03/sql-consultas.html">Lab 03. Actividad. Consultas SQL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Lab03/sql-procedures-triggers.html">Lab 03. Actividad. Procedimientos almacenados y triggers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../Lab04/lab04.html">Lab 04. Creación de una API REST para MySQL con FastAPI</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Licencia</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../LICENSE.html">Licencia</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/ualmtorres/AsignaturaBasesDeDatosJupyter" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Repositorio de origen"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/notebooks/Labs/Lab01/lab01.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lab 01. Desarrollo de bases de datos con Microsoft Access</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-de-microsoft-access">Descripción de Microsoft Access</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definicion-de-tablas">Definición de tablas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-de-formularios-sencillos">Diseño de formularios sencillos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-de-informes-sencillos">Diseño de informes sencillos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-relaciones">Creación de relaciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#carga-de-datos">Carga de datos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-de-consultas">Diseño de consultas</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-una-consulta-basada-en-una-sola-tabla">Creación de una consulta basada en una sola tabla</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-una-consulta-basada-en-mas-de-una-tabla">Creación de una consulta basada en más de una tabla</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-de-formularios-basados-en-subformularios">Diseño de formularios basados en subformularios</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-de-informes-basados-en-subinformes">Diseño de informes basados en subinformes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-de-una-interfaz-de-ejemplo-para-la-explotacion-de-una-base-de-datos">Diseño de una interfaz de ejemplo para la explotación de una base de datos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modificacion-del-diseno-de-un-formulario">Modificación del diseño de un formulario</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-un-boton-de-orden">Creación de un botón de orden</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#utilizacion-de-cuadros-combinados-para-la-especificacion-de-parametros-en-una-consulta">Utilización de cuadros combinados para la especificación de parámetros en una consulta</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-formularios-con-condiciones-de-filtrado">Creación de formularios con condiciones de filtrado</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusiones">Conclusiones</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab-01-desarrollo-de-bases-de-datos-con-microsoft-access">
+<h1>Lab 01. Desarrollo de bases de datos con Microsoft Access<a class="headerlink" href="#lab-01-desarrollo-de-bases-de-datos-con-microsoft-access" title="Link to this heading">#</a></h1>
+<p>Manuel Torres</p>
+<p>Bases de datos. Grado en Ingeniería Informática. Universidad de Almería</p>
+<hr class="docutils" />
+<p>En este tutorial se describen los pasos necesarios para la creación de una base de datos con Microsoft Access. Se describen los pasos necesarios para la definición de tablas, la creación de relaciones, la creación de consultas, la creación de formularios y la creación de informes. También se describen los pasos necesarios para la carga de datos en las tablas, y la creación de formularios basados en subformularios.</p>
+<p><strong>Objetivos</strong></p>
+<ul class="simple">
+<li><p>Familiarizarse con Microsoft Access.</p></li>
+<li><p>Aprender a definir tablas y definir restricciones sobre las columnas.</p></li>
+<li><p>Aprender a establecer relaciones y configurar restricciones sobre cardinalidad e integridad referencial.</p></li>
+<li><p>Aprender a crear consultas con la interfaz QBE de Access.</p></li>
+<li><p>Aprender a crear formularios simples y Maestros-detalle basados en tablas y consultas.</p></li>
+<li><p>Aprender a crear informes basados en tablas y consultas.</p></li>
+<li><p>Aprender a crear los componentes básicos de una aplicación de bases de datos basada en formularios.</p></li>
+<li><p>Aprender a crear consultas parametrizadas con valores introducidos desde cuadros de texto y listas desplegables.</p></li>
+</ul>
+<section id="descripcion-de-microsoft-access">
+<h2>Descripción de Microsoft Access<a class="headerlink" href="#descripcion-de-microsoft-access" title="Link to this heading">#</a></h2>
+<p>Microsoft Access para Windows es un SGBDR (Sistema de Gestión de Bases de Datos Relacional) idóneo para la iniciación al desarrollo de Sistemas de Bases de Datos. Con esta herramienta podremos crear aplicaciones para bases de datos comenzando con la definición del esquema lógico de la base de datos, y construyendo a partir de él una interfaz de explotación para dicha base de datos, utilizando para ello las características de Microsoft Access.</p>
+<p>Tras iniciar Access, aparecerá una ventana de bienvenida similar a la de la figura siguiente.</p>
+<p><img alt="" src="../../../_images/access.png" /></p>
+<p>Desde aquí, podemos elegir entre crear una base de datos nueva en blanco, a partir de una plantilla, o abrir una base de datos existente. Elegimos la opción <code class="docutils literal notranslate"><span class="pre">Base</span> <span class="pre">de</span> <span class="pre">datos</span> <span class="pre">en</span> <span class="pre">blanco</span></code>, accediendo al panel <code class="docutils literal notranslate"><span class="pre">Base</span> <span class="pre">de</span> <span class="pre">datos</span> <span class="pre">en</span> <span class="pre">blanco</span></code>, que incluye un cuadro de texto en el que introduciremos el nombre de la base de datos que vamos a crear (p.e. <code class="docutils literal notranslate"><span class="pre">Practica1</span></code>), y permite indicar la ubicación del archivo.</p>
+<p>Una vez que haya creado la base de datos, se habrá creado un archivo con la extensión <code class="docutils literal notranslate"><span class="pre">.accdb</span></code>. Este va a contener la estructura de la base de datos, las restricciones que defina sobre los datos, así como los programas de aplicación y rutinas de tratamiento de datos que utilice en su Sistema de Base de Datos. El formato por defecto es el de Access 2007-2016, pero puede cambiarlo usando el botón <code class="docutils literal notranslate"><span class="pre">Opciones</span> <span class="pre">de</span> <span class="pre">Access</span></code> del cuadro de diálogo mostrado al seleccionar el menú <code class="docutils literal notranslate"><span class="pre">Archivo</span></code>, tal y como se ilustra en la figura siguiente.</p>
+<p><img alt="" src="../../../_images/opciones.png" /></p>
+<p>Llegados a este punto, accederemos a la vista <code class="docutils literal notranslate"><span class="pre">Hoja</span> <span class="pre">de</span> <span class="pre">datos</span></code> de <code class="docutils literal notranslate"><span class="pre">Herramientas</span> <span class="pre">de</span> <span class="pre">tabla</span></code> de Access, preparada para crear la primera tabla.</p>
+<p><img alt="" src="../../../_images/hoja_datos.png" /></p>
+<p>Antes de crear una tabla, vamos a describir las pestañas de la barra de menú, teniendo en cuenta que las cuatro primeras pestañas son comunes, y el resto dependen del contexto de trabajo.</p>
+<p>La pestaña <code class="docutils literal notranslate"><span class="pre">Inicio</span></code> incluye las secciones <code class="docutils literal notranslate"><span class="pre">Vistas,</span> <span class="pre">Portapapeles,</span> <span class="pre">Ordenar</span> <span class="pre">y</span> <span class="pre">filtrar,</span> <span class="pre">Registros,</span> <span class="pre">Buscar</span></code> y <code class="docutils literal notranslate"><span class="pre">Formato</span> <span class="pre">de</span> <span class="pre">texto</span></code>.</p>
+<p><img alt="" src="../../../_images/inicio.png" /></p>
+<p>La pestaña <code class="docutils literal notranslate"><span class="pre">Crear</span></code> se utiliza para crear los distintos objetos de los que consta un archivo de Access: <code class="docutils literal notranslate"><span class="pre">Tablas,</span> <span class="pre">Formularios,</span> <span class="pre">Informes,</span> <span class="pre">Consultas</span></code> y <code class="docutils literal notranslate"><span class="pre">Macros</span></code>.</p>
+<p><img alt="" src="../../../_images/crear.png" /></p>
+<p>La pestaña <code class="docutils literal notranslate"><span class="pre">Datos</span> <span class="pre">externos</span></code> permite incorporar y exportar información de fuentes externas hacia y desde una base de datos Access. Las secciones son <code class="docutils literal notranslate"><span class="pre">Importar</span> <span class="pre">y</span> <span class="pre">vincular</span></code>, y <code class="docutils literal notranslate"><span class="pre">Exportar</span></code>.</p>
+<p><img alt="" src="../../../_images/datos_externos.png" /></p>
+<p>La pestaña <code class="docutils literal notranslate"><span class="pre">Herramientas</span> <span class="pre">de</span> <span class="pre">base</span> <span class="pre">de</span> <span class="pre">datos</span></code> incluye las secciones <code class="docutils literal notranslate"><span class="pre">Herramientas,</span> <span class="pre">Macro,</span> <span class="pre">Relaciones,</span> <span class="pre">Analizar,</span> <span class="pre">Mover</span> <span class="pre">datos</span></code>, y <code class="docutils literal notranslate"><span class="pre">Complementos</span></code>.</p>
+<p><img alt="" src="../../../_images/herramientas.png" /></p>
+<p>La pestaña <code class="docutils literal notranslate"><span class="pre">Campos</span> <span class="pre">de</span> <span class="pre">la</span> <span class="pre">tabla</span></code> incluye las secciones <code class="docutils literal notranslate"><span class="pre">Vistas,</span> <span class="pre">Agregar</span> <span class="pre">y</span> <span class="pre">eliminar,</span> <span class="pre">Propiedades,</span> <span class="pre">Formato</span></code> y <code class="docutils literal notranslate"><span class="pre">Validación</span> <span class="pre">de</span> <span class="pre">campo</span></code>.</p>
+<p><img alt="" src="../../../_images/campos_tabla.png" /></p>
+<p>Por último, la pestaña <code class="docutils literal notranslate"><span class="pre">Tabla</span></code> incluye secciones para la definición de macros que se podrán configurar para que se ejecuten antes o después de realizar operaciones contra una tabla de la base de datos. También incluye la sección de <code class="docutils literal notranslate"><span class="pre">Relaciones</span></code>.</p>
+<p><img alt="" src="../../../_images/tabla.png" /></p>
+<p><strong>Nota.</strong> Las macros son un conjunto de instrucciones que se pueden utilizar para automatizar tareas repetitivas. Las macros se pueden ejecutar automáticamente al abrir una base de datos, o en respuesta a un evento (p.e. al hacer clic en un botón, al hacer clic en un hipervínculo, …). Como ejemplo de macro sencilla, podemos tener una macro que muestre un mensaje de bienvenida al abrir una base de datos con la descripción de la base de datos, minimizando la ventana de la base de datos, y abriendo un formulario.</p>
+</section>
+<section id="definicion-de-tablas">
+<h2>Definición de tablas<a class="headerlink" href="#definicion-de-tablas" title="Link to this heading">#</a></h2>
+<p>Para definir una tabla, seleccione la pestaña <code class="docutils literal notranslate"><span class="pre">Crear</span></code>. En la sección <code class="docutils literal notranslate"><span class="pre">Tabla</span></code>, dispone de varias opciones. La opción <code class="docutils literal notranslate"><span class="pre">Tabla</span></code> permite crear la tabla en la vista de Hoja de datos, donde podemos introducir directamente los datos sin especificar los atributos. También podemos crear una tabla en modo de diseño, o a partir de una plantilla. Es posible incorporar una tabla nueva a la base de datos mediante vinculación o mediante incrustación.</p>
+<p><strong>Nota.</strong> La diferencia entre vinculación e incrustación es que en el primer caso se crea un enlace a una tabla externa, mientras que en el segundo caso se copian los datos de la tabla externa a la base de datos actual. La vinculación es útil cuando se quiere acceder a los datos de una tabla externa sin copiarlos, y la incrustación es útil cuando se quiere trabajar con los datos de una tabla externa sin depender de la conexión a la base de datos externa.</p>
+<p>Seleccione la opción <code class="docutils literal notranslate"><span class="pre">Diseño</span> <span class="pre">de</span> <span class="pre">tabla</span></code>. A continuación, aparecerá una ventana para que defina la estructura de una tabla, especificando los nombres de los campos, los tipos de datos de cada campo y una breve descripción del contenido de cada campo.</p>
+<p>Los nombres de campo de una tabla pueden tener hasta 64 caracteres de longitud y se permiten la inclusión de espacios en los nombres de campo.</p>
+<p>La tabla siguiente ilustra los principales tipos de datos para definir un campo:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tipo de datos</p></th>
+<th class="head"><p>Descripción</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Texto</span> <span class="pre">corto</span></code></p></td>
+<td><p>Cadena de hasta 255 caracteres.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Texto</span> <span class="pre">largo</span></code></p></td>
+<td><p>Cadena de hasta 32.000 caracteres. (No se pueden indexar, y por tanto no se puede ordenar por campos de este tipo)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Número</span></code></p></td>
+<td><p>Un tipo de datos numérico (real, entero, …).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Fecha/Hora</span></code></p></td>
+<td><p>Valores de fecha y hora comprendidos entre el año 100 y el año 9999.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Moneda</span></code></p></td>
+<td><p>Valores monetarios.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Autonumeración</span></code></p></td>
+<td><p>Número que se autoincrementa cada vez que se añade un registro a la tabla.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Sí/No</span></code></p></td>
+<td><p>Valores booleanos.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Objeto</span> <span class="pre">OLE</span></code></p></td>
+<td><p>Contienen cualquier tipo de objeto OLE (p.e. una imagen).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Hipervínculo</span></code></p></td>
+<td><p>Permite definir un enlace hipertexto.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Datos</span> <span class="pre">adjuntos</span></code></p></td>
+<td><p>Permite adjuntar archivos.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Asistente</span> <span class="pre">para</span> <span class="pre">búsquedas</span></code></p></td>
+<td><p>Permite introducir una consulta o lista de valores para rellenar el campo.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Nota.</strong> Los campos de tipo <code class="docutils literal notranslate"><span class="pre">Autonumeración</span></code> son campos que se incrementan automáticamente cada vez que se añade un registro a la tabla. Access se encarga de incrementar el valor de este campo automáticamente, y no se puede modificar el valor de este campo. Access también se encarga de mantener la unicidad de los valores de este campo. Este tipo es útil para definir claves primarias si el dominio no ofrece un valor único para cada registro, o si no se quiere depender de un valor externo, entre otros casos.</p>
+<p>Además, una vez establecido el tipo de datos de un campo, se pueden especificar sus propiedades:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Propiedades para un campo Texto corto</p></th>
+<th class="head"><p>Propiedades para un campo Numérico</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="" src="../../../_images/propiedades_texto_corto.png" /></p></td>
+<td><p><img alt="" src="../../../_images/propiedades_numerico.png" /></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Como restricciones generales caben destacar las siguientes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Valor</span> <span class="pre">predeterminado</span></code>: Valor por defecto asignado al campo en caso de no introducir ninguno.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Regla</span> <span class="pre">de</span> <span class="pre">validación</span></code>: Regla que debe cumplirse para que sea válido (p.e. para un campo de calificación podríamos tener la expresión <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0</span> <span class="pre">AND</span> <span class="pre">&lt;=</span> <span class="pre">10</span></code>). En el caso de infringir la regla de validación, Access mostrará un cuadro de mensaje con el texto que indique en la propiedad <code class="docutils literal notranslate"><span class="pre">Texto</span> <span class="pre">de</span> <span class="pre">validación</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Texto</span> <span class="pre">de</span> <span class="pre">validación:</span></code> Texto que muestra Access cuando se introduce un valor que no cumple la regla de validación.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Requerido</span></code>: Exige que el campo no quede vacío.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Indexado</span></code>: Define un índice en disco. Access se encargará de su mantenimiento.</p></li>
+</ul>
+<p>Además, en los tipos <code class="docutils literal notranslate"><span class="pre">Texto,</span> <span class="pre">Número</span></code> y <code class="docutils literal notranslate"><span class="pre">Fecha/Hora</span></code>, podemos restringir los caracteres que se introducen como valor de un campo utilizando las máscaras de entrada. Estas máscaras de entrada especifican una expresión en la que indican el tipo de valor que puede tomar cada carácter.</p>
+<p>La máscara de entrada controla los caracteres introducidos en un campo, uno a uno, con esta notación:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0</span></code>: Dígito (0-9, entrada requerida, signos más [+] y menos [-] no permitidos).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">#</span></code>: Dígito o espacio (entrada no requerida, las posiciones en blanco se convierten en espacios, y se permiten los signos más y menos).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">9</span></code>: Dígito o espacio (entrada no requerida, signos más y menos no permitidos).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">L</span></code>: Letra (A-Z, entrada requerida).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">?</span></code>: Letra (A-Z, entrada opcional).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code>: Letra o dígito (entrada requerida).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code>: Letra o dígito (entrada opcional).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&amp;</span></code>: Cualquier carácter o espacio (entrada requerida).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">C</span></code>: Cualquier carácter o espacio (entrada opcional).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.</span> <span class="pre">,</span> <span class="pre">:</span> <span class="pre">;</span> <span class="pre">-</span> <span class="pre">/</span></code>: Marcador de posición decimal y separadores de miles, fecha y hora. (El carácter que se utilice depende de lo establecido en la sección Internacional del Panel de control de Microsoft Windows).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;</span></code>: Pasa todos los caracteres que vengan a continuación a minúsculas.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&gt;</span></code>: Pasa todos los caracteres que vengan a continuación a mayúsculas.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">!</span></code>: Hace que la máscara de entrada se rellene de derecha a izquierda, en lugar de izquierda a derecha, cuando los caracteres de la izquierda de la máscara de entrada son opcionales. Puede incluir el signo de admiración en cualquier lugar de la máscara de entrada.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\</span></code>: Hace que el carácter que viene a continuación se presente como carácter literal ASCII (por ejemplo, <code class="docutils literal notranslate"><span class="pre">\A</span></code> se muestra como <code class="docutils literal notranslate"><span class="pre">A</span></code>).</p></li>
+</ul>
+<p>A continuación, se muestran varios ejemplos de máscaras de entrada:</p>
+<ul class="simple">
+<li><p>Teléfono en formato internacional: <code class="docutils literal notranslate"><span class="pre">+00</span> <span class="pre">000</span> <span class="pre">000</span> <span class="pre">000</span></code> (p.e. <code class="docutils literal notranslate"><span class="pre">+34</span> <span class="pre">950</span> <span class="pre">21</span> <span class="pre">00</span> <span class="pre">00</span></code>)</p></li>
+<li><p>Fechas en formato europeo: <code class="docutils literal notranslate"><span class="pre">00/00/00</span></code> (p.e. <code class="docutils literal notranslate"><span class="pre">31/12/2025</span></code>)</p></li>
+<li><p>Fechas en formato americano: <code class="docutils literal notranslate"><span class="pre">00\-00\-0000</span></code> (p.e. <code class="docutils literal notranslate"><span class="pre">2025/12/31</span></code>)</p></li>
+<li><p>NIF: <code class="docutils literal notranslate"><span class="pre">00000000&gt;L</span></code> (p.e. <code class="docutils literal notranslate"><span class="pre">12345678A</span></code>)</p></li>
+</ul>
+<p>No debemos confundir la máscara, que controla la entrada, con el formato, que es un formato de presentación de la salida.</p>
+<p>Para la definición de claves (atributos que identifican de forma inequívoca a una entidad), seleccione los campos que desee, pulse con el botón derecho del ratón y seleccione <code class="docutils literal notranslate"><span class="pre">Clave</span> <span class="pre">principal</span></code> en el menú contextual, o bien seleccione <code class="docutils literal notranslate"><span class="pre">Clave</span> <span class="pre">principal</span></code> en la sección <code class="docutils literal notranslate"><span class="pre">Herramientas</span></code> del menú.</p>
+<p><strong>Creación de tablas</strong></p>
+<p>Crear tres tablas con la definición siguiente:</p>
+<p><strong>Tabla Alumno</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Campo</p></th>
+<th class="head"><p>Tipo de datos</p></th>
+<th class="head"><p>Restricciones</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>nombre</p></td>
+<td><p>Texto corto</p></td>
+<td><p>Longitud &lt; 50. Requerido</p></td>
+</tr>
+<tr class="row-odd"><td><p>primerApellido</p></td>
+<td><p>Texto corto</p></td>
+<td><p>Longitud &lt; 50. Requerido</p></td>
+</tr>
+<tr class="row-even"><td><p>segundoApellido</p></td>
+<td><p>Texto corto</p></td>
+<td><p>Longitud &lt; 50. Requerido</p></td>
+</tr>
+<tr class="row-odd"><td><p>NIF</p></td>
+<td><p>Texto corto</p></td>
+<td><p>Longitud 9. Clave. Máscara de entrada: 00000000&gt;L</p></td>
+</tr>
+<tr class="row-even"><td><p>codigoPostal</p></td>
+<td><p>Texto corto</p></td>
+<td><p>Longitud 5. Máscara de entrada: 00000</p></td>
+</tr>
+<tr class="row-odd"><td><p>direccion</p></td>
+<td><p>Texto corto</p></td>
+<td><p>Longitud &lt; 100</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Tabla Asignatura</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Campo</p></th>
+<th class="head"><p>Tipo de datos</p></th>
+<th class="head"><p>Restricciones</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>codigo</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 8. Clave</p></td>
+</tr>
+<tr class="row-odd"><td><p>asignatura</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 50. Requerido</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Tabla Estudia</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Campo</p></th>
+<th class="head"><p>Tipo de datos</p></th>
+<th class="head"><p>Restricciones</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NIF</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 9. Clave. Máscara de entrada: 00000000&gt;L</p></td>
+</tr>
+<tr class="row-odd"><td><p>codigo</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 8. Clave</p></td>
+</tr>
+<tr class="row-even"><td><p>nota</p></td>
+<td><p>Numérico sin decimales</p></td>
+<td><p>Valor &gt;=0 y &lt;= 10. Dos posiciones decimales. Texto de validación: La nota debe estar entre 0 y 10</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="diseno-de-formularios-sencillos">
+<h2>Diseño de formularios sencillos<a class="headerlink" href="#diseno-de-formularios-sencillos" title="Link to this heading">#</a></h2>
+<p>Los formularios son plantillas para la presentación o introducción por pantalla de los datos de la base de datos, y disponen de una serie de herramientas para la creación de rótulos, campos, botones de orden, botones de opción, casillas de verificación, y en general cualquier característica propia de las aplicaciones Windows.</p>
+<p>En primer lugar, pulse la pestaña <code class="docutils literal notranslate"><span class="pre">Crear</span></code>. En la sección <code class="docutils literal notranslate"><span class="pre">Formularios</span></code>, disponemos de diversas opciones. Si elige <code class="docutils literal notranslate"><span class="pre">Formulario</span></code>, se creará automáticamente un formulario sobre la tabla que tenga seleccionada en el Panel de exploración. Para controlar el proceso de creación, pulse el botón <code class="docutils literal notranslate"><span class="pre">Asistente</span> <span class="pre">para</span> <span class="pre">formularios</span></code>.</p>
+<p>Para empezar, crearemos un formulario basado en una tabla. Para ello, seleccione la tabla <code class="docutils literal notranslate"><span class="pre">Alumno</span></code> del cuadro de lista desplegable, seleccione <code class="docutils literal notranslate"><span class="pre">Asistente</span> <span class="pre">para</span> <span class="pre">formularios</span></code>. Accederá a un cuadro de diálogo para seleccionar los campos a incluir en el formulario.</p>
+<p>En el cuadro desplegable <code class="docutils literal notranslate"><span class="pre">Tablas/Consultas</span></code> puede elegir el origen de los campos. En el cuadro de la izquierda aparecen todos los campos de la tabla o consulta origen. En el cuadro de la derecha están los campos que van a aparecer en el formulario. Pulse el botón <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> para incluir todos los campos de la tabla en el formulario, y pulse <code class="docutils literal notranslate"><span class="pre">Siguiente</span></code>.</p>
+<p><img alt="" src="../../../_images/asistente_formularios.png" /></p>
+<p>En el siguiente cuadro de diálogo puede seleccionar la distribución de los elementos en el formulario. Puede elegir entre una presentación en columnas, tabular, hoja de datos o justificado. Deje la opción predeterminada y pulse <code class="docutils literal notranslate"><span class="pre">Siguiente</span></code>.</p>
+<p><img alt="" src="../../../_images/asistente_formularios2.png" /></p>
+<p>El último cuadro de diálogo se utiliza para definir un título para el formulario, y poder abrir el formulario con los datos, o bien modificar el diseño generado por el asistente. Cambie el título del formulario a Información sobre alumnos, y pulse el botón <code class="docutils literal notranslate"><span class="pre">Finalizar</span></code>.</p>
+<p><img alt="" src="../../../_images/asistente_formularios3.png" /></p>
+<p>Una vez seguidos estos pasos, deberá obtener un formulario como el siguiente:</p>
+<p><img alt="" src="../../../_images/formulario.png" /></p>
+<p>Cuando pulse el botón <code class="docutils literal notranslate"><span class="pre">Cerrar</span></code> del formulario, se creará un formulario con el mismo nombre que haya elegido como título.</p>
+<p>Para abrir el formulario, haga doble clic en su nombre en el <code class="docutils literal notranslate"><span class="pre">Panel</span> <span class="pre">de</span> <span class="pre">exploración</span></code>, o seleccione <code class="docutils literal notranslate"><span class="pre">Abrir</span></code> en el menú contextual. Para modificar el formato del formulario, seleccione <code class="docutils literal notranslate"><span class="pre">Vista</span> <span class="pre">diseño</span></code> en el menú contextual.</p>
+<p><strong>Creación de un formulario</strong></p>
+<p>Diseñar un formulario para la presentación de los datos de las asignaturas con todos los campos y en formato columnas, con el título <em>Información sobre asignaturas</em>. Guardaremos el formulario con el nombre <em>Información sobre asignaturas</em>.</p>
+</section>
+<section id="diseno-de-informes-sencillos">
+<h2>Diseño de informes sencillos<a class="headerlink" href="#diseno-de-informes-sencillos" title="Link to this heading">#</a></h2>
+<p>La definición de informes permite la creación de plantillas para que pueda imprimir por impresora o en un archivo el contenido de una tabla o el resultado de una consulta.</p>
+<p>Para definir un informe en Microsoft Access, se siguen una serie de pasos similares a los utilizados en la definición de formularios.</p>
+<p>En primer lugar, pulse la pestaña <code class="docutils literal notranslate"><span class="pre">Crear</span></code>. En la sección <code class="docutils literal notranslate"><span class="pre">Informes</span></code>, disponemos de diversas opciones. Si elige <code class="docutils literal notranslate"><span class="pre">Informe</span></code>, se creará automáticamente un informe sobre la tabla que tenga seleccionada en el Panel de exploración. Para controlar el proceso de creación, pulse la opción <code class="docutils literal notranslate"><span class="pre">Asistente</span> <span class="pre">para</span> <span class="pre">informes</span></code>.</p>
+<p>Después de realizar la selección, se iniciará el asistente para la creación de informes, y en su primer cuadro de diálogo le pide que seleccione los campos que desea incluir en su informe.</p>
+<p>Veamos un ejemplo de creación de informe teniendo seleccionada la tabla <code class="docutils literal notranslate"><span class="pre">Alumno</span></code>.</p>
+<p>En el cuadro de la izquierda aparecen todos los campos de la tabla o consulta origen, y en el de la derecha los campos que van a aparecer en el informe. Seleccione el campo <code class="docutils literal notranslate"><span class="pre">primerApellido</span></code> y pulse el botón <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> para mover este campo al área derecha. Repita esta operación con los campos <code class="docutils literal notranslate"><span class="pre">segundoApellido</span></code> y nombre. A continuación, pulse el botón <code class="docutils literal notranslate"><span class="pre">Siguiente</span></code>.</p>
+<p><img alt="" src="../../../_images/asistente_informes.png" /></p>
+<p>El paso siguiente del asistente es un cuadro de diálogo que pregunta si desea realizar algún tipo de agrupación. En nuestro caso esto no tiene utilidad, pero sí sería interesante en el caso de un listado de alumnos por asignaturas. En tal caso, las asignaturas definirían lo que se conoce en Access como nivel de agrupamiento.</p>
+<p><strong>Nota.</strong> El nivel de agrupamiento en un informe es un campo o conjunto de campos que se utilizan para agrupar los registros en el informe. Access agrupa los registros que tienen el mismo valor en el campo de agrupamiento. Por ejemplo, si se agrupan los registros por asignatura, Access mostrará un encabezado para cada asignatura, y los registros de cada asignatura aparecerán debajo de su encabezado.</p>
+<p>En el paso siguiente se seleccionan los campos por los que desea ordenar. Seleccione en la primera lista desplegable el campo <code class="docutils literal notranslate"><span class="pre">primerApellido</span></code> y pulse el botón de al lado para cambiar el tipo de ordenación (ascendente o descendente) Repita esta operación en las listas siguientes con los campos <code class="docutils literal notranslate"><span class="pre">segundoApellido</span></code> y nombre. A continuación, pulse el botón <code class="docutils literal notranslate"><span class="pre">Siguiente</span></code>.</p>
+<p><img alt="" src="../../../_images/asistente_informes2.png" /></p>
+<p>A continuación, aparece un cuadro de diálogo para que seleccione el tipo de informe que desea, así como la orientación de la página y el espaciado entre las líneas del informe. Seleccione la distribución <code class="docutils literal notranslate"><span class="pre">Tabular</span></code> y la orientación <code class="docutils literal notranslate"><span class="pre">Vertical</span></code>. A continuación, pulse el botón <code class="docutils literal notranslate"><span class="pre">Siguiente</span></code>.</p>
+<p><img alt="" src="../../../_images/asistente_informes3.png" /></p>
+<p>El último cuadro de diálogo le pide un título del informe, que en nuestro caso será <code class="docutils literal notranslate"><span class="pre">Listado</span> <span class="pre">de</span> <span class="pre">alumnos</span></code> y puede seleccionar entre ver la presentación del informe o modificar el diseño del mismo. Deje los valores por omisión y pulse el botón <code class="docutils literal notranslate"><span class="pre">Finalizar</span></code>.</p>
+<p><img alt="" src="../../../_images/asistente_informes4.png" /></p>
+<p>De esta forma tan sencilla ha generado un informe que contiene una lista de los alumnos matriculados ordenados alfabéticamente. Para finalizar pulse el botón Cerrar y guarde los cambios de este informe con el nombre <em>Listado de alumnos</em>.</p>
+<p><strong>Diseño de un informe sencillo</strong></p>
+<p>Diseñar un informe para la presentación de asignaturas ordenadas por nombre, con el título <em>Listado de asignaturas</em>. Guardaremos este informe con el nombre <em>Listado de asignaturas</em>.</p>
+</section>
+<section id="creacion-de-relaciones">
+<h2>Creación de relaciones<a class="headerlink" href="#creacion-de-relaciones" title="Link to this heading">#</a></h2>
+<p>Como Microsoft Access es un SGBDR, dispone de un modelo de datos propio en el que se especifica el esquema de datos lógico creado (en este caso según un modelo relacional). Para ello, Access dispone de una ventana gráfica de relaciones en las que se pueden describir las relaciones entre las tablas, así como las propiedades de las relaciones. La definición de estas relaciones es importante, ya que Access las utilizará para verificar la integridad de los datos, así como para simplificar la creación de consultas, formularios e informes que utilicen atributos que pertenecen a distintas tablas. Es recomendable crear las relaciones antes de introducir ningún dato. Además, Access puede malinterpretar el tipo de relación entre dos tablas si las claves principales no están bien definidas.</p>
+<p>Para abrir la ventana <code class="docutils literal notranslate"><span class="pre">Relaciones</span></code>, seleccione la pestaña <code class="docutils literal notranslate"><span class="pre">Herramientas</span> <span class="pre">de</span> <span class="pre">base</span> <span class="pre">de</span> <span class="pre">datos</span></code>, y en la sección <code class="docutils literal notranslate"><span class="pre">Relaciones</span></code>, seleccione <code class="docutils literal notranslate"><span class="pre">Relaciones</span></code>. Aparecerá una ventana que muestra las tablas y consultas disponibles, como muestra esta figura. Sitúe el cursor sobre cada una de las tablas y pulse el botón <code class="docutils literal notranslate"><span class="pre">Agregar</span> <span class="pre">las</span> <span class="pre">tablas</span> <span class="pre">relacionadas</span></code>. De esta forma se van añadiendo las tablas a la ventana <code class="docutils literal notranslate"><span class="pre">Relaciones</span></code>, y el paso siguiente es la creación de relaciones, y la definición de sus propiedades.</p>
+<p><strong>Nota.</strong> Access identifica que se trata de una relación 1:M ya que la tabla <code class="docutils literal notranslate"><span class="pre">Estudia</span></code> tiene una clave primaria compuesta por dos atributos, y cada uno de estos atributos es clave foránea en las tablas <code class="docutils literal notranslate"><span class="pre">Alumno</span></code> y <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code>. Access también identifica que la relación es 1:M porque la tabla <code class="docutils literal notranslate"><span class="pre">Alumno</span></code> tiene una clave primaria simple, y la tabla <code class="docutils literal notranslate"><span class="pre">Estudia</span></code> tiene una clave foránea que es clave primaria en la tabla <code class="docutils literal notranslate"><span class="pre">Alumno</span></code>. Por último, Access identifica que la relación es 1:M porque la tabla <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code> tiene una clave primaria simple, y la tabla <code class="docutils literal notranslate"><span class="pre">Estudia</span></code> tiene una clave foránea que es clave primaria en la tabla <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code>.</p>
+<p><img alt="" src="../../../_images/agregar_tablas.png" /></p>
+<p>Al seguir estos pasos, obtendrá la ventana <code class="docutils literal notranslate"><span class="pre">Relaciones</span></code>, en la que aparecen las tres tablas, y en cada una los atributos de cada tabla, marcando los atributos que son clave principal con el icono correspondiente. Para una mejor interpretación, mueva las tablas <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code> y <code class="docutils literal notranslate"><span class="pre">Estudia</span></code> (arrastrándolas con el ratón), de forma que la tabla <code class="docutils literal notranslate"><span class="pre">Estudia</span></code> quede en medio, tal y como muestra la figura siguiente.</p>
+<p><img alt="" src="../../../_images/relaciones.png" /></p>
+<p>Una vez que se han agregado las tablas, falta definir las relaciones entre las entidades, y este va a ser el paso siguiente.</p>
+<p>Las relaciones entre tablas se realizan seleccionando un atributo del esquema de una tabla y arrastrándolo al atributo del esquema de la tabla con la que está relacionado, y es importante el orden en que se haga, de forma que el primer atributo que se seleccione será el primero en la forma de especificar la relación (esto es importante en las relaciones uno a muchos y muchos a uno).</p>
+<p>Arrastre el atributo <code class="docutils literal notranslate"><span class="pre">NIF</span></code> de <code class="docutils literal notranslate"><span class="pre">Alumno</span></code> al atributo <code class="docutils literal notranslate"><span class="pre">NIF</span></code> de <code class="docutils literal notranslate"><span class="pre">Estudia</span></code>, y aparecerá el cuadro de diálogo siguiente para especificar las propiedades de la relación, en el que Access ha elegido automáticamente <code class="docutils literal notranslate"><span class="pre">Uno</span> <span class="pre">a</span> <span class="pre">varios</span></code> como tipo de relación. Observe que no podemos cambiar el tipo de relación elegido por Access. Si es erróneo, tendremos que revisar la definición de las claves, los índices o los datos existentes en las tablas.</p>
+<p><img alt="" src="../../../_images/relacion.png" /></p>
+<p>Como el modelo de datos del SGBD no es el mismo que el modelo conceptual creado, hay que hacer una traducción al modelo de datos del SGBD, de la forma siguiente:</p>
+<p>En términos de Entidad-Relación, el conjunto de entidades <code class="docutils literal notranslate"><span class="pre">Alumno</span></code> está relacionado mediante una relación muchos a muchos con el conjunto de entidades <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code>, de forma que un alumno puede estar matriculado de varias asignaturas, y en una misma asignatura hay matriculados varios alumnos. Pero el modelo de datos que utiliza el SGBD es un modelo relacional, en el que para este ejemplo hay una tabla para el conjunto de entidades <code class="docutils literal notranslate"><span class="pre">Alumno</span></code>, una tabla para el conjunto de entidades <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code> y una tabla para el conjunto de relaciones <code class="docutils literal notranslate"><span class="pre">Estudia</span></code>.</p>
+<p>En este ejemplo, la transformación del conjunto de relaciones M:N del modelo Entidad-Relación al modelo del SGBD se hace creando una tabla para la relación <code class="docutils literal notranslate"><span class="pre">Estudia</span></code> con la unión de claves primarias (relación <code class="docutils literal notranslate"><span class="pre">Estudia</span></code>), una relación 1:M del atributo <code class="docutils literal notranslate"><span class="pre">NIF</span></code> de la tabla <code class="docutils literal notranslate"><span class="pre">Alumno</span></code> al atributo NIF de la tabla <code class="docutils literal notranslate"><span class="pre">Estudia</span></code>, y una relación 1:M del atributo <code class="docutils literal notranslate"><span class="pre">codigo</span></code> de la tabla <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code> al atributo <code class="docutils literal notranslate"><span class="pre">codigo</span></code> de la tabla <code class="docutils literal notranslate"><span class="pre">Estudia</span></code>.</p>
+<p>Además, seleccione la casilla de verificación <code class="docutils literal notranslate"><span class="pre">Exigir</span> <span class="pre">integridad</span> <span class="pre">referencial</span></code>, para que en la tabla subordinada solo pueda haber registros que estén relacionados con registros existentes en las tablas <code class="docutils literal notranslate"><span class="pre">Alumno</span></code> y <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code>. Seleccione además las dos casillas de verificación <code class="docutils literal notranslate"><span class="pre">Actualizar</span> <span class="pre">en</span> <span class="pre">cascada</span> <span class="pre">los</span> <span class="pre">campos</span> <span class="pre">relacionados</span></code> y <code class="docutils literal notranslate"><span class="pre">Eliminar</span> <span class="pre">en</span> <span class="pre">cascada</span> <span class="pre">los</span> <span class="pre">registros</span> <span class="pre">relacionados</span></code>. Esto hará que si se modifica la clave primaria de un alumno o de una asignatura se propagará ese cambio de forma automática a la tabla <code class="docutils literal notranslate"><span class="pre">Estudia</span></code>. Por otro lado, si se elimina un alumno o una asignatura, automáticamente se propagará la eliminación del registro relacionado en la tabla <code class="docutils literal notranslate"><span class="pre">Estudia</span></code>.</p>
+<p><strong>Nota.</strong> La integridad referencial es una propiedad de las relaciones que garantiza que los datos de una tabla relacionada se mantienen consistentes con los datos de la tabla principal. Esto quiere decir que para todo registro en la tabla relacionada debe existir un registro en la tabla principal.</p>
+<p><img alt="" src="../../../_images/relaciones2.png" /></p>
+<p>A continuación, pulse el botón <code class="docutils literal notranslate"><span class="pre">Cerrar</span></code> y se guardarán las modificaciones de las relaciones de las tablas de la base de datos.</p>
+</section>
+<section id="carga-de-datos">
+<h2>Carga de datos<a class="headerlink" href="#carga-de-datos" title="Link to this heading">#</a></h2>
+<p>Access permite importar datos desde varias fuentes, como hojas de cálculo, archivos de texto, bases de datos de otros SGBD, etc. A modo ilustrativo vamos a importar datos en las tablas definidas desde archivos de texto. Dado que el esquema de la base de datos que tenemos definida ya cuenta con varias restricciones (p.e. claves primarias, restricciones de integridad referencial, etc.), los datos que importemos deben cumplir con estas restricciones. En caso contrario, Access no permitirá la importación de los datos. Además, se deberán importar en cierto orden, ya que está definida la integridad referencial. Esto impedirá que puedan existir registros en la tabla <code class="docutils literal notranslate"><span class="pre">Estudia</span></code> que no se correspondan con alumnos y asignaturas existentes. Así, importaremos la tabla <code class="docutils literal notranslate"><span class="pre">Estudia</span></code> en último lugar para no infringir la restricción de integridad referencial.</p>
+<p>Para importar datos, seleccione la pestaña <code class="docutils literal notranslate"><span class="pre">Datos</span> <span class="pre">externos</span></code>, y en la sección <code class="docutils literal notranslate"><span class="pre">Importar</span> <span class="pre">y</span> <span class="pre">vincular</span></code>, seleccione <strong>Nuevo origen de datos &gt; De un archivo &gt; Archivo de texto</strong>. Aparecerá un cuadro de diálogo en el que indicaremos la ruta donde están los archivos de texto que se van a importar en las tablas de la base de datos, y las opciones de importación. Estas opciones permiten:</p>
+<ul class="simple">
+<li><p>Importar el archivo de texto en una tabla de la base de datos. Si la tabla no existe, Access la creará automáticamente. Si la tabla existe, Access sobrescribirá los datos existentes.</p></li>
+<li><p>Añadir los datos del archivo de texto a una tabla existente. En este caso los datos existentes se conservarán y los nuevos datos se añadirán al final de la tabla.</p></li>
+<li><p>Vincular los datos del archivo de texto a una tabla de la base de datos. En este caso, los datos del archivo de texto se mantienen en su ubicación original, y se creará una tabla en la base de datos que contendrá un enlace a los datos del archivo de texto.</p></li>
+</ul>
+<p>En nuestro caso optaremos por la segunda opción, la que añade los registros a los registros existentes de una tabla. Esto lo haremos para cada una de las tablas y con sus respectivos archivos de texto (<code class="docutils literal notranslate"><span class="pre">Alumno.txt,</span> <span class="pre">Asignatura.txt</span></code> y <code class="docutils literal notranslate"><span class="pre">Estudia.txt</span></code>. Estos archivos están disponibles en la zona de <em>Grupo de trabajo | Recursos complementarios | Archivos de datos</em> en <em>Aula virtual</em>). A continuación, se muestra un ejemplo de importación de datos en la tabla <code class="docutils literal notranslate"><span class="pre">Alumno</span></code>.</p>
+<p><img alt="" src="../../../_images/importar_datos.png" /></p>
+<p>Tras la importación, las tablas deben mostrar los registros siguientes.</p>
+<p><img alt="" src="../../../_images/tabla_alumno.png" /></p>
+<p><img alt="" src="../../../_images/tabla_asignatura.png" /></p>
+<p><img alt="" src="../../../_images/tabla_estudia.png" /></p>
+</section>
+<section id="diseno-de-consultas">
+<h2>Diseño de consultas<a class="headerlink" href="#diseno-de-consultas" title="Link to this heading">#</a></h2>
+<p>Access dispone de un entorno gráfico para la generación de consultas que es muy sencillo de utilizar. Lo ideal es utilizar este entorno para crear una primera aproximación de la consulta, y a continuación editar la sentencia SQL y modificarla si es necesario.</p>
+<p>Para crear una consulta, seleccione la pestaña <code class="docutils literal notranslate"><span class="pre">Crear</span></code>. En la sección <code class="docutils literal notranslate"><span class="pre">Consultas</span></code>, tenemos las opciones <code class="docutils literal notranslate"><span class="pre">Asistente</span> <span class="pre">para</span> <span class="pre">consultas</span></code> y <code class="docutils literal notranslate"><span class="pre">Diseño</span> <span class="pre">de</span> <span class="pre">consulta</span></code>. Nosotros elegiremos <code class="docutils literal notranslate"><span class="pre">Diseño</span> <span class="pre">de</span> <span class="pre">consulta</span></code>. Aparecerá un cuadro de diálogo para que indique las tablas o consultas que participan en la consulta. Para este ejemplo, seleccione la tabla <code class="docutils literal notranslate"><span class="pre">Alumno</span></code> y pulse el botón <code class="docutils literal notranslate"><span class="pre">Agregar</span></code>. De esta forma se añadirá la tabla Alumno a la ventana de la consulta. Pulse el botón <code class="docutils literal notranslate"><span class="pre">Cerrar</span></code>.</p>
+<p><img alt="" src="../../../_images/consulta_agregar_tablas.png" /></p>
+<p>También es posible utilizar el <code class="docutils literal notranslate"><span class="pre">Asistente</span> <span class="pre">para</span> <span class="pre">consultas</span></code> del menú <code class="docutils literal notranslate"><span class="pre">Crear</span></code>. Esto mostrará un cuadro de diálogo para que elijamos si queremos utilizar el asistente para la creación de consultas. De acuerdo con los conocimientos limitados que tenemos en esta primera práctica, por ahora sólo podríamos crear consultas basadas en una sola tabla, por lo que será una opción con una gran limitación y por ahora no utilizaremos el asistente para consultas.</p>
+<p><img alt="" src="../../../_images/asistente_consultas.png" /></p>
+<p>La figura siguiente ilustra la ventana de definición de consultas.</p>
+<p><img alt="" src="../../../_images/consulta.png" /></p>
+<section id="creacion-de-una-consulta-basada-en-una-sola-tabla">
+<h3>Creación de una consulta basada en una sola tabla<a class="headerlink" href="#creacion-de-una-consulta-basada-en-una-sola-tabla" title="Link to this heading">#</a></h3>
+<p>Vamos a crear una consulta que muestre el nombre de todos los alumnos de la tabla <code class="docutils literal notranslate"><span class="pre">Alumno</span></code>.</p>
+<p>Para ello, arrastraremos el atributo <code class="docutils literal notranslate"><span class="pre">nombre</span></code> al área <code class="docutils literal notranslate"><span class="pre">Campos</span> <span class="pre">que</span> <span class="pre">participan</span> <span class="pre">en</span> <span class="pre">la</span> <span class="pre">consulta</span></code>. Después de hacer esto, vemos que debajo del atributo aparece una <code class="docutils literal notranslate"><span class="pre">X</span></code> indicando que el campo se va a presentar en la consulta.</p>
+<p>A continuación, haremos lo mismo para los campos <code class="docutils literal notranslate"><span class="pre">primerApellido</span></code> y <code class="docutils literal notranslate"><span class="pre">segundoApellido</span></code>. Para terminar en la zona de <code class="docutils literal notranslate"><span class="pre">Especificación</span> <span class="pre">de</span> <span class="pre">criterios</span> <span class="pre">de</span> <span class="pre">ordenación</span></code>, abriremos el cuadro de lista de <code class="docutils literal notranslate"><span class="pre">Orden</span></code> y seleccionaremos <code class="docutils literal notranslate"><span class="pre">Ascendente</span></code> en el atributo <code class="docutils literal notranslate"><span class="pre">primerApellido</span></code>. De esta forma, la ventana de la consulta habrá quedado de esta forma.</p>
+<p><img alt="" src="../../../_images/consulta_alumno.png" /></p>
+<p>Si ahora selecciona el botón <code class="docutils literal notranslate"><span class="pre">Ejecutar</span></code> del menú <code class="docutils literal notranslate"><span class="pre">Diseño</span> <span class="pre">de</span> <span class="pre">consulta</span></code> se ejecutará la consulta, y mostrará una lista de los alumnos ordenados alfabéticamente por el primer apellido.</p>
+<p>Para ver la orden SQL que se ha generado, seleccione la opción <code class="docutils literal notranslate"><span class="pre">Vista</span> <span class="pre">SQL</span></code> en la lista de opciones <code class="docutils literal notranslate"><span class="pre">Ver</span></code> de la pestaña <code class="docutils literal notranslate"><span class="pre">Inicio</span></code>. Aparecerá la ventana siguiente.</p>
+<p><img alt="" src="../../../_images/consulta_sql.png" /></p>
+<p>Comentar que esta sentencia SQL consta de tres partes:</p>
+<ul class="simple">
+<li><p>Cláusula <code class="docutils literal notranslate"><span class="pre">SELECT</span></code>: Selecciona los atributos que van a aparecer en la consulta.</p></li>
+<li><p>Cláusula <code class="docutils literal notranslate"><span class="pre">FROM</span></code>: Especifica el nombre de las tablas que participan en la consulta.</p></li>
+<li><p>Cláusula <code class="docutils literal notranslate"><span class="pre">ORDER</span> <span class="pre">BY</span></code>: Especifica el criterio de ordenación.</p></li>
+</ul>
+<p>Normalmente, después de la cláusula <code class="docutils literal notranslate"><span class="pre">FROM</span></code> aparece la cláusula <code class="docutils literal notranslate"><span class="pre">WHERE</span></code>, donde se especifican las condiciones de la consulta, pero en este caso no aparece, ya que no se ha impuesto ninguna condición.</p>
+</section>
+<section id="creacion-de-una-consulta-basada-en-mas-de-una-tabla">
+<h3>Creación de una consulta basada en más de una tabla<a class="headerlink" href="#creacion-de-una-consulta-basada-en-mas-de-una-tabla" title="Link to this heading">#</a></h3>
+<p>Supongamos que queremos crear una consulta que muestre cuáles son los nombres y apellidos de los alumnos matriculados en la asignatura <code class="docutils literal notranslate"><span class="pre">Bases</span> <span class="pre">de</span> <span class="pre">datos</span></code>.</p>
+<p>Para ello, crearíamos una consulta nueva que utilizase las tres tablas de la base de datos, situaríamos los atributos nombre, <code class="docutils literal notranslate"><span class="pre">primerApellido</span></code>, <code class="docutils literal notranslate"><span class="pre">segundoApellido</span></code> y asignatura en la zona <code class="docutils literal notranslate"><span class="pre">Campos</span> <span class="pre">que</span> <span class="pre">participan</span> <span class="pre">en</span> <span class="pre">la</span> <span class="pre">consulta</span></code>, y escribiríamos <code class="docutils literal notranslate"><span class="pre">Bases</span> <span class="pre">de</span> <span class="pre">datos</span></code> en la zona de <code class="docutils literal notranslate"><span class="pre">Especificación</span> <span class="pre">de</span> <span class="pre">criterios</span></code>, con lo que la ventana de la consulta sería como la siguiente.</p>
+<p><img alt="" src="../../../_images/consulta_alumno_asignatura.png" /></p>
+<p>Como ha podido observar, al añadir las tablas a la consulta, aparecen de forma automática las relaciones que existen definidas en el diccionario de datos.</p>
+<p>Si ejecutamos esta consulta con los datos que cargamos anteriormente obtendremos este resultado</p>
+<p><img alt="" src="../../../_images/resultado_consulta.png" /></p>
+</section>
+</section>
+<section id="diseno-de-formularios-basados-en-subformularios">
+<h2>Diseño de formularios basados en subformularios<a class="headerlink" href="#diseno-de-formularios-basados-en-subformularios" title="Link to this heading">#</a></h2>
+<p>A menudo suele ser necesario introducir datos sobre una tabla que está relacionada con otra tabla en el esquema de la base de datos (p.e. para una misma empresa introducir todos sus trabajadores sin tener que repetir los datos de la empresa). Veamos cómo se pueden crear formularios que incluyan dentro de sí mismos otros formularios.</p>
+<p>La forma de realizar esto es creando dos formularios: el formulario principal, y un subformulario, y una vez que estén creados ambos, ligarlos con los atributos comunes.</p>
+<p>Para este caso, vamos a introducir un nuevo ejemplo a partir del anterior, con los profesores que imparten las asignaturas y los departamentos a los que pertenecen los profesores. Los departamentos están constituidos por personal docente e investigador, de forma que cada uno de sus miembros sólo puede pertenecer a un departamento.</p>
+<p>La estructura de las tablas sería la siguiente:</p>
+<p><strong>Tabla Departamento</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Campo</p></th>
+<th class="head"><p>Tipo de datos</p></th>
+<th class="head"><p>Restricciones</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>departamento</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 50. Clave</p></td>
+</tr>
+<tr class="row-odd"><td><p>edificio</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 50. Requerido</p></td>
+</tr>
+<tr class="row-even"><td><p>despachoAdministrativo</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 5. Requerido</p></td>
+</tr>
+<tr class="row-odd"><td><p>telefono</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 9. Requerido. Ejemplo: 950950950</p></td>
+</tr>
+<tr class="row-even"><td><p>fax</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 9. Requerido. Ejemplo: 950950950</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Tabla Personal</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Campo</p></th>
+<th class="head"><p>Tipo de datos</p></th>
+<th class="head"><p>Restricciones</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NIF</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 9. Clave. Máscara de entrada: 00000000&gt;L</p></td>
+</tr>
+<tr class="row-odd"><td><p>primerApellido</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 50. Requerido</p></td>
+</tr>
+<tr class="row-even"><td><p>segundoApellido</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 50. Requerido</p></td>
+</tr>
+<tr class="row-odd"><td><p>nombre</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 50. Requerido</p></td>
+</tr>
+<tr class="row-even"><td><p>esProfesor</p></td>
+<td><p>Booleano</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>departamento</p></td>
+<td><p>Texto</p></td>
+<td><p>Longitud 50. Requerido</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Modificación de esquema</strong></p>
+<p>Diseñar las estructuras de las tablas según las especificaciones anteriores, crear una relación 1:M entre <code class="docutils literal notranslate"><span class="pre">Departamento</span></code> y <code class="docutils literal notranslate"><span class="pre">Personal</span></code> a través del atributo departamento con integridad referencial y que actualice en cascada los campos relacionados. Después, crear un formulario automático para <code class="docutils literal notranslate"><span class="pre">Departamento</span></code>.</p>
+<p>Se puede observar tras la realización del formulario automático para <code class="docutils literal notranslate"><span class="pre">Departamento</span></code>, que se ha incluido un subformulario para <code class="docutils literal notranslate"><span class="pre">Personal</span></code>. El conjunto es lo que se conoce como un formulario <em>Maestro-Detalle</em> y permite ver en la parte <em>Detalle</em> los registros relacionados con la parte <em>Maestro</em>. La inclusión automática del formulario detalle se debe a que hay definida en el diccionario de datos una relación 1:M entre <code class="docutils literal notranslate"><span class="pre">Departamento</span></code> y <code class="docutils literal notranslate"><span class="pre">Personal</span></code>. En cambio si la relación hubiese sido M:N, o bien, <code class="docutils literal notranslate"><span class="pre">Departamento</span></code> tuviese más de una relación 1:M con otras tablas del esquema, Access no habría incluido la parte detalle. Además, observamos que la parte de detalle ha sido incluida como una <em>Hoja de datos</em>, en la que no se ha aplicado ningún tipo de formato.</p>
+<p><img alt="" src="../../../_images/formulario_departamento.png" /></p>
+<p>Guardar los cambios realizados y guardar el formulario con el nombre <code class="docutils literal notranslate"><span class="pre">Departamento</span></code>.</p>
+<p>Por tanto, son varias las circunstancias que nos obligan a conocer cómo incluir un formulario detalle en el formulario Maestro (relaciones M:N, varias relaciones 1:M, proporcionar un formato adecuado al detalle, formularios maestro-detalle-detalle, …). A continuación veremos cómo realizar un formulario Maestro-detalle personalizado.</p>
+<p>Supongamos que a partir del formulario <code class="docutils literal notranslate"><span class="pre">Información</span> <span class="pre">sobre</span> <span class="pre">alumnos</span></code> queremos incluir datos acerca de las asignaturas en las que está matriculado cada alumno y ver también sus calificaciones. Se trata pues de un formulario maestro-detalle. Vemos los pasos que debemos seguir.</p>
+<p>En primer lugar, creamos el subformulario, construyendo una consulta para la parte de detalle (las asignaturas y notas de un alumno) que seleccione los atributos <code class="docutils literal notranslate"><span class="pre">NIF,</span> <span class="pre">código,</span> <span class="pre">asignatura</span></code> y <code class="docutils literal notranslate"><span class="pre">nota</span></code>. El atributo <code class="docutils literal notranslate"><span class="pre">NIF</span></code> tiene que incluirse porque va a ser el atributo que sirva de vínculo entre el formulario y el subformulario, con lo que al final deberemos tener una consulta similar a esta.</p>
+<p><strong>Atención.</strong> Para evitar problemas de subíndice fuera de intervalo, seleccionar el código de la tabla <code class="docutils literal notranslate"><span class="pre">Estudia</span></code>, y no de la tabla <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code>. Este problema se produce porque Access no permite seleccionar atributos de tablas que no estén relacionadas con la tabla principal.</p>
+<p><strong>Nota.</strong> Cada subformulario, o subinforme, debe tener definida la fuente de datos que representa. Dicha fuente de datos puede ser una de las tablas que forman el esquema de la base de datos, o bien una consulta definida específicamente para el subformulario o subinforme.</p>
+<p><img alt="" src="../../../_images/subconsulta.png" /></p>
+<p>Guardaremos esta consulta con el nombre Subconsulta notas.</p>
+<p>Para crear el formulario, empezaremos creando un nuevo formulario (el subformulario) con formato <em>Tabular</em> basado en la consulta <code class="docutils literal notranslate"><span class="pre">Subconsulta</span> <span class="pre">notas</span></code> que incluya todos los atributos (más adelante veremos que hay que eliminar del subformulario el atributo <code class="docutils literal notranslate"><span class="pre">NIF</span></code>). Al nuevo formulario (subformulario) le asignaremos el título <code class="docutils literal notranslate"><span class="pre">Asignaturas</span> <span class="pre">de</span> <span class="pre">alumno</span></code>, y será similar al siguiente:</p>
+<p><img alt="" src="../../../_images/subformulario.png" /></p>
+<p>A continuación, vincularemos los dos formularios. Para ello, cerramos el subformulario recién creado, abriremos el formulario principal (<code class="docutils literal notranslate"><span class="pre">Alumno</span></code>) en modo de diseño y desde la sección izquierda de <code class="docutils literal notranslate"><span class="pre">Todos</span> <span class="pre">los</span> <span class="pre">objetos</span> <span class="pre">de</span> <span class="pre">Access</span></code> arrastraremos el subformulario (<code class="docutils literal notranslate"><span class="pre">Asignaturas</span> <span class="pre">de</span> <span class="pre">alumno</span></code>) al formulario, y obtendremos algo parecido a lo que se muestra en la ilustración siguiente.</p>
+<p><img alt="" src="../../../_images/formulario_subformulario.png" /></p>
+<p>A continuación falta comprobar si Access ha establecido la relación entre ambos formularios. Esto lo podemos comprobar viendo las propiedades del subformulario haciendo clic con el botón derecho sobre el subformulario y eligiendo <code class="docutils literal notranslate"><span class="pre">Propiedades</span></code>. En la sección <code class="docutils literal notranslate"><span class="pre">Datos</span></code> de la ventana <code class="docutils literal notranslate"><span class="pre">Propiedades</span></code> hay dos propiedades que especifican la relación entre ambos formularios. Se trata de <code class="docutils literal notranslate"><span class="pre">Vincular</span> <span class="pre">campos</span> <span class="pre">principales</span></code> y <code class="docutils literal notranslate"><span class="pre">Vincular</span> <span class="pre">campos</span> <span class="pre">secundarios</span></code>. La propiedad <code class="docutils literal notranslate"><span class="pre">Vincular</span> <span class="pre">campos</span> <span class="pre">principales</span></code> hace referencia a los campos de parte del formulario principal que se encargan de relacionar la parte principal con la parte de detalle. Por el contrario, la propiedad <code class="docutils literal notranslate"><span class="pre">Vincular</span> <span class="pre">campos</span> <span class="pre">secundarios</span></code> hace referencia a los campos de la parte del subformulario que se encargan de relacionar la parte de detalle con la parte principal.</p>
+<p>Podemos comprobar como Access ha determinado que la relación entre estos dos formularios puede obtenerse de la relación existente entre sus fuentes de datos subyacentes, en este caso la tabla <code class="docutils literal notranslate"><span class="pre">Alumno</span></code> y la consulta <code class="docutils literal notranslate"><span class="pre">Subconsulta</span> <span class="pre">notas</span></code>. La figura siguiente ilustra la relación.</p>
+<p><img alt="" src="../../../_images/relacion_formulario_subformulario.png" /></p>
+<p>Si los formularios estuviesen ligados por más de un campo, los campos se separarían por punto y coma. Agrandamos un poco el área del subformulario para que pueda mostrar bien los datos. Después guardamos el formulario y lo abrimos para ver que se ajusta a lo que necesitábamos. La figura siguiente ilustra el formulario y permite ver que muestra las asignaturas de cada estudiante. Al cambiar de estudiante, se muestran las asignaturas del nuevo estudiante seleccionado.</p>
+<p><img alt="" src="../../../_images/formulario_subformulario2.png" /></p>
+<p>Si ahora desea otro formulario de alumnos por asignaturas debería crear un nuevo formulario basado en subformulario, salvo que en este caso el formulario principal sería el de asignaturas, y el de alumnos sería el secundario. Esta situación suele darse en relaciones 1:M o M:N siempre que se quiera utilizar la tabla de la relación para poder acceder a los registros de la tabla de detalle desde la tabla maestra.</p>
+</section>
+<section id="diseno-de-informes-basados-en-subinformes">
+<h2>Diseño de informes basados en subinformes<a class="headerlink" href="#diseno-de-informes-basados-en-subinformes" title="Link to this heading">#</a></h2>
+<p>El proceso de creación de informes que contengan subinformes es análogo al de creación de formularios que contengan subformularios. Es decir, hay que crear dos informes (el maestro y el detalle), y una vez creados, se abre el informe principal en modo de diseño, y se arrastra el subinforme al informe principal, comprobando la vinculación correcta a través de los atributos que los relacionan. También podemos seleccionar todos los datos y confiar que el asistente para informes haga un buen trabajo…</p>
+<p><strong>Ejemplo guiado</strong></p>
+<p>Crear un informe que muestre los datos del <em>Departamento de Informática</em> y un listado en orden alfabético los nombres de sus profesores.</p>
+</section>
+<section id="diseno-de-una-interfaz-de-ejemplo-para-la-explotacion-de-una-base-de-datos">
+<h2>Diseño de una interfaz de ejemplo para la explotación de una base de datos<a class="headerlink" href="#diseno-de-una-interfaz-de-ejemplo-para-la-explotacion-de-una-base-de-datos" title="Link to this heading">#</a></h2>
+<p>Para la realización de este supuesto práctico, comentaremos brevemente algunos aspectos que debería saber para crear una interfaz de usuario más avanzada.</p>
+<section id="modificacion-del-diseno-de-un-formulario">
+<h3>Modificación del diseño de un formulario<a class="headerlink" href="#modificacion-del-diseno-de-un-formulario" title="Link to this heading">#</a></h3>
+<p>A menudo, los formularios generados con el asistente no suelen adecuarse completamente a sus necesidades, sino que más bien son una primera aproximación a lo que es el diseño definitivo del formulario. Para modificar el diseño de un formulario, seleccione un formulario y elija <code class="docutils literal notranslate"><span class="pre">Vista</span> <span class="pre">diseño</span></code> en el menú contextual que aparece al hacer clic sobre él con el botón derecho.</p>
+<p>El formulario aparece dividido en tres secciones: el encabezado del formulario, la zona de presentación de datos o detalle del formulario, y el pie del formulario. Puede modificar el tamaño de cada una de estas secciones arrastrando la barra inferior que separa cada sección de la siguiente.</p>
+<p>Dentro de cada una de estas secciones puede situar y desplazar distintos objetos, que puede encontrar en la sección <code class="docutils literal notranslate"><span class="pre">Controles</span></code> de la pestaña <code class="docutils literal notranslate"><span class="pre">Diseño</span> <span class="pre">del</span> <span class="pre">formulario</span></code>, y en el botón <code class="docutils literal notranslate"><span class="pre">Controles</span> <span class="pre">ActiveX</span></code>, que aparece al final de dicha sección.</p>
+<p>En las pestañas <code class="docutils literal notranslate"><span class="pre">Diseño</span> <span class="pre">del</span> <span class="pre">formulario</span></code> y <code class="docutils literal notranslate"><span class="pre">Organizar</span></code> mostradas con un formulario en modo Diseño hay una serie de botones que le permiten cambiar la presentación del formulario, así como modificar el formato de presentación del texto que aparece en el formulario. Además, hay botones que le permiten ver las propiedades del objeto seleccionado y ver la tabla o consulta en la que está basado el formulario.</p>
+<p>En la sección <code class="docutils literal notranslate"><span class="pre">Controles</span></code> puede encontrar una serie de botones para la creación de controles, como son etiquetas, cuadros de edición, cuadros de lista desplegables, botones de orden, botones de opción, casillas de verificación, etc, y el botón Utilizar asistentes para controles. Si este último botón está pulsado, el proceso de definición del objeto y la asignación de algunas propiedades es guiado por un asistente.</p>
+</section>
+<section id="creacion-de-un-boton-de-orden">
+<h3>Creación de un botón de orden<a class="headerlink" href="#creacion-de-un-boton-de-orden" title="Link to this heading">#</a></h3>
+<p>En el modo de diseño de formularios, puede insertar un botón de orden para que se realice una acción (p.e. abrir un formulario basado en una consulta).</p>
+<p>Para ello, asegúrese de que el botón <code class="docutils literal notranslate"><span class="pre">Utilizar</span> <span class="pre">Asistentes</span> <span class="pre">para</span> <span class="pre">controles</span></code> de la caja de herramientas está pulsado y pulse el botón <code class="docutils literal notranslate"><span class="pre">Botón</span> <span class="pre">(control</span> <span class="pre">de</span> <span class="pre">formulario)</span></code>.</p>
+<p>Cree un formulario nuevo en blanco (<code class="docutils literal notranslate"><span class="pre">Botón</span> <span class="pre">Formulario</span> <span class="pre">en</span> <span class="pre">blanco</span></code> del menú <code class="docutils literal notranslate"><span class="pre">Crear</span></code>) y sitúe un botón de orden en el formulario. A continuación se iniciará el asistente que asigna una acción al botón.</p>
+<p>En el primer paso del asistente aparecen dos zonas en las que las órdenes que se pueden realizar están clasificadas por categorías (izquierda) y las órdenes (derecha). Seleccione la orden <code class="docutils literal notranslate"><span class="pre">Abrir</span> <span class="pre">formulario</span></code> de la categoría <code class="docutils literal notranslate"><span class="pre">Operaciones</span> <span class="pre">con</span> <span class="pre">formularios</span></code>, y a continuación pulse <code class="docutils literal notranslate"><span class="pre">Siguiente</span></code>.</p>
+<p><img alt="" src="../../../_images/boton_orden.png" /></p>
+<p>En el segundo paso del asistente seleccione el nombre del formulario que desea que se abra cuando pulse el botón de orden. En este ejemplo, seleccione el formulario <code class="docutils literal notranslate"><span class="pre">Información</span> <span class="pre">sobre</span> <span class="pre">alumnos</span></code> y a continuación pulse <code class="docutils literal notranslate"><span class="pre">Siguiente</span></code>. El cuadro de diálogo siguiente le pide que indique si desea presentar todos los registros o sólo algunos. Deje activada la opción de mostrar todos los registros.</p>
+<p><img alt="" src="../../../_images/boton_orden2.png" /></p>
+<p>A continuación, el asistente presenta un cuadro de diálogo para que seleccione una imagen para el botón, o bien para que escriba el texto que desea que aparezca en el botón. Escriba <code class="docutils literal notranslate"><span class="pre">Información</span> <span class="pre">sobre</span> <span class="pre">alumnos</span></code> en el cuadro de edición que está al lado del botón de opción <code class="docutils literal notranslate"><span class="pre">Texto</span></code>, y luego pulse el botón <code class="docutils literal notranslate"><span class="pre">Siguiente</span></code>.</p>
+<p><img alt="" src="../../../_images/boton_orden3.png" /></p>
+<p>Por último, aparece un cuadro de diálogo para que asigne un nombre, si lo desea, al botón, poder referenciarlo para mediante código, y permitirle además abrir las fichas guía para comentarle algunos ejemplos sobre botones de orden. Pulse <code class="docutils literal notranslate"><span class="pre">Finalizar</span></code>.</p>
+<p><img alt="" src="../../../_images/boton_orden4.png" /></p>
+<p>Si ahora guarda y muestra este formulario en el modo de formulario y pulsa el botón de orden, verá cómo se abre el formulario <code class="docutils literal notranslate"><span class="pre">Información</span> <span class="pre">sobre</span> <span class="pre">alumnos</span></code>. Este tipo de formularios se podrá utilizar, por ejemplo, en formularios que presenten una serie de botones para realizar distintas acciones, o para acceder a distintos formularios en función de la información presentada en un formulario.</p>
+</section>
+<section id="utilizacion-de-cuadros-combinados-para-la-especificacion-de-parametros-en-una-consulta">
+<h3>Utilización de cuadros combinados para la especificación de parámetros en una consulta<a class="headerlink" href="#utilizacion-de-cuadros-combinados-para-la-especificacion-de-parametros-en-una-consulta" title="Link to this heading">#</a></h3>
+<p>Hasta ahora las consultas que hemos realizado, sólo se limitan a seleccionar registros de una tabla o de un conjunto de tablas que satisfacen un criterio predeterminado y a presentar algunos campos, pero no hemos creado ninguna consulta que utilice parámetros introducidos por el usuario para ejecutar la consulta. En este ejemplo vamos a ver cómo se podría generar una consulta que tome como parámetro un valor que el usuario seleccione de un cuadro combinado, en la que se muestren cuáles son los alumnos matriculados en una asignatura.</p>
+<p>Para ello, en el formulario en blanco que acabamos de crear, crearemos un cuadro combinado que muestre los valores posibles de los parámetros de la consulta. El control de cuadro combinado lo puede encontrar en la caja de herramientas. Con el formulario en vista de diseño, pulse el botón <code class="docutils literal notranslate"><span class="pre">Cuadro</span> <span class="pre">combinado</span></code> y sitúelo en el formulario creado anteriormente, asegurándose de que el botón <code class="docutils literal notranslate"><span class="pre">Utilizar</span> <span class="pre">Asistentes</span> <span class="pre">para</span> <span class="pre">controles</span></code> está pulsado.</p>
+<p>Esto iniciará el asistente y presentará el primer cuadro de diálogo para indicar cuál es el origen de los datos del cuadro combinado (una tabla o consulta, o escribir los valores predeterminados). Pulse el botón de opción <code class="docutils literal notranslate"><span class="pre">Deseo</span> <span class="pre">que</span> <span class="pre">el</span> <span class="pre">cuadro</span> <span class="pre">combinado</span> <span class="pre">busque</span> <span class="pre">los</span> <span class="pre">valores</span> <span class="pre">en</span> <span class="pre">una</span> <span class="pre">tabla</span> <span class="pre">o</span> <span class="pre">consulta</span></code>, y a continuación pulse <code class="docutils literal notranslate"><span class="pre">Siguiente</span></code>.</p>
+<p><img alt="" src="../../../_images/cuadro_combinado.png" /></p>
+<p>El segundo cuadro de diálogo le pide que seleccione la tabla o consulta donde se encuentra el atributo que desea que aparezca en el cuadro combinado. Para este caso seleccione la tabla <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code>, y a continuación pulse el botón <code class="docutils literal notranslate"><span class="pre">Siguiente</span></code>.</p>
+<p><img alt="" src="../../../_images/cuadro_combinado2.png" /></p>
+<p>El cuadro de diálogo siguiente presenta los atributos disponibles de la tabla o consulta seleccionada y le pide que seleccione cuál es el atributo que se va a incluir en el cuadro combinado. Seleccione el atributo asignatura y pulse el botón <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> para situarlo en la parte derecha. Por último, pulse el botón <code class="docutils literal notranslate"><span class="pre">Siguiente</span></code>.</p>
+<p><img alt="" src="../../../_images/cuadro_combinado3.png" /></p>
+<p>Los siguientes cuadros de diálogo se utilizan para especificar el orden de los valores, el ancho del cuadro combinado y para la asignación de un título para aclarar el contenido del cuadro combinado (p.e. <code class="docutils literal notranslate"><span class="pre">Asignatura:</span></code>).</p>
+<p>Una vez que haya creado el cuadro combinado, especificaremos un nombre para poder hacer referencia a él de una forma clara. Para ello, con el cuadro combinado seleccionado, mostrar la <code class="docutils literal notranslate"><span class="pre">Hoja</span> <span class="pre">de</span> <span class="pre">propiedades</span></code> haciendo clic con el botón derecho y seleccionando <code class="docutils literal notranslate"><span class="pre">Propiedades</span></code> en el menú contextual. En la pestaña <code class="docutils literal notranslate"><span class="pre">Otras</span></code> de la <code class="docutils literal notranslate"><span class="pre">Hoja</span> <span class="pre">de</span> <span class="pre">propiedades</span></code>, cambie la propiedad <code class="docutils literal notranslate"><span class="pre">Nombre</span></code> a <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code> (su nombre predeterminado será algo similar a <code class="docutils literal notranslate"><span class="pre">Cuadro_combinado_xx</span></code>)</p>
+<p>Antes de terminar hay que modificar tres propiedades más del cuadro combinado, ya que cuando Access crea un cuadro combinado sobre un campo que no es la clave primaria, añade automáticamente los atributos de la clave a la consulta. Esto puede presentar problemas, ya que nosotros queremos realizar la comparación de la consulta con el valor del nombre de la asignatura, y no con el valor de la clave. (Si quisiéramos haber hecho esto lo habríamos hecho nosotros mismos.) Por tanto, en la propiedad <code class="docutils literal notranslate"><span class="pre">Origen</span> <span class="pre">de</span> <span class="pre">la</span> <span class="pre">fila</span></code> de la pestaña <code class="docutils literal notranslate"><span class="pre">Datos</span></code> de la <code class="docutils literal notranslate"><span class="pre">Hoja</span> <span class="pre">de</span> <span class="pre">propiedades</span></code>, deje el siguiente valor: <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">DISTINCT</span> <span class="pre">[Asignatura].[asignatura]</span> <span class="pre">FROM</span> <span class="pre">[Asignatura];</span></code> (Se elimina la presentación del código de la asignatura).</p>
+<p>Las otras dos propiedades que hay que modificar están en la pestaña <code class="docutils literal notranslate"><span class="pre">Formato</span></code> y son las propiedades <code class="docutils literal notranslate"><span class="pre">Número</span> <span class="pre">de</span> <span class="pre">columnas</span></code>, cuyo valor será <code class="docutils literal notranslate"><span class="pre">1</span></code> (el número de columnas que se presentan es uno, la asignatura), y la otra es la propiedad <code class="docutils literal notranslate"><span class="pre">Ancho</span> <span class="pre">de</span> <span class="pre">columnas</span></code> que será de <code class="docutils literal notranslate"><span class="pre">2,54</span></code>, ya que el primer valor hacía referencia al ancho de la columna que acabamos de eliminar.</p>
+<p><strong>Nota.</strong> Otra posibilidad habría sido modificar únicamente la propiedad <code class="docutils literal notranslate"><span class="pre">Columna</span> <span class="pre">dependiente</span></code>, que indica cual es el campo devuelto por el cuadro combinado en el caso de que tenga varias columnas. Introduciendo el valor <code class="docutils literal notranslate"><span class="pre">2</span></code> en esta propiedad, no será necesario modificar las tres propiedades que acabamos de comentar en este caso. Sin embargo, no optaremos por esta opción, sino por corregir lo que ha creado el asistente al crear un cuadro combinado sobre una columna de una tabla que no es clave primaria.</p>
+<p>Una vez creado el cuadro de lista que presenta la lista de todas las asignaturas disponibles, hay que crear la consulta (p.e, <code class="docutils literal notranslate"><span class="pre">Alumnos</span> <span class="pre">de</span> <span class="pre">una</span> <span class="pre">asignatura</span></code>), teniendo en cuenta que el criterio para la selección de registros es que el atributo <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code> de la tabla <code class="docutils literal notranslate"><span class="pre">Asignaturas</span></code> sea igual que el valor del cuadro combinado <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code>. En la fila <code class="docutils literal notranslate"><span class="pre">Criterios</span> <span class="pre">de</span> <span class="pre">la</span> <span class="pre">consulta</span></code>, introduciremos el criterio siguiente en la columna del atributo <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code>, dando por hecho que el formulario donde está el cuadro combinado se ha guardado con el nombre <code class="docutils literal notranslate"><span class="pre">Menu</span></code>:</p>
+<p><code class="docutils literal notranslate"><span class="pre">Formularios!Menu!Asignatura</span></code></p>
+<p>Esa expresión representa el nombre completo del objeto situándolo en el formulario en el que está definido. La sintaxis genérica para hacer referencia a un cuadro combinado creado en un formulario sería la siguiente:</p>
+<p><code class="docutils literal notranslate"><span class="pre">Formularios![Nombre</span> <span class="pre">formulario]![Nombre</span> <span class="pre">cuadro</span> <span class="pre">combinado]</span></code></p>
+<p>Para terminar, añada un botón de orden al formulario de prueba, para que al pulsarlo se ejecute esta consulta.</p>
+<p>Las figuras siguientes muestran el formulario de menú para seleccionar una asignatura. El formulario incluye un botón que llama a la consulta mostrando los datos correspondientes.</p>
+<p><img alt="" src="../../../_images/formulario_menu.png" /></p>
+<p><img alt="" src="../../../_images/formulario_menu2.png" /></p>
+<p><strong>Creación de formulario e informe para departamentos y profesores</strong></p>
+<p>A partir de las tablas de <code class="docutils literal notranslate"><span class="pre">Departamento</span></code> y <code class="docutils literal notranslate"><span class="pre">Profesor</span></code> que ya tiene creadas:</p>
+<ul class="simple">
+<li><p>Crear un formulario para mostrar los profesores de un departamento. Este formulario se mostrará al pulsar un botón de orden, en el que el departamento se introduzca mediante un cuadro combinado.</p></li>
+<li><p>Análogamente, crear un informe en modo de presentación preliminar para la presentación de todos los departamentos de un edificio mediante la pulsación de un botón de orden, en el que el edificio se introduzca mediante un cuadro combinado.</p></li>
+</ul>
+</section>
+<section id="creacion-de-formularios-con-condiciones-de-filtrado">
+<h3>Creación de formularios con condiciones de filtrado<a class="headerlink" href="#creacion-de-formularios-con-condiciones-de-filtrado" title="Link to this heading">#</a></h3>
+<p>Es muy habitual tener que crear formularios que muestren los datos que cumplen una condición determinada. Normalmente, implementaremos estos formularios creando previamente una consulta que muestre los registros que cumplen la condición, y a continuación creamos un formulario basado en esta consulta. Sin embargo, cuando los datos a mostrar procedan de una única tabla, y la condición de filtrado sea muy simple (p.e. una comparación de igualdad en un solo campo para mostrar el personal de un departamento determinado), podemos aprovechar la funcionalidad de Access de crear formularios que permitan filtrar los registros de una tabla en función de una condición determinada. Si esta funcionalidad la combinamos ahora con la de un cuadro combinado en el que previamente se haya seleccionado el departamento, podremos crear un formulario que muestre el personal de un departamento determinado partiendo de un formulario de departamento, y sin necesidad de crear una consulta previa. Veamos cómo hacerlo.</p>
+<p>En el formulario <code class="docutils literal notranslate"><span class="pre">Menú</span></code> crearemos un cuadro combinado que muestre los departamentos disponibles. Este cuadro combinado tomará los valores de la tabla <code class="docutils literal notranslate"><span class="pre">Departamento</span></code>, que es donde están almacenados todos los departamentos disponibles. Llamaremos <code class="docutils literal notranslate"><span class="pre">departamento</span></code> al cuadro combinado.</p>
+<p>Para el formulario de personal, usaremos directamente uno que tengamos creado previamente. Si no se cuenta con ninguno, a modo de ejemplo valdría un autoformulario sobre la tabla <code class="docutils literal notranslate"><span class="pre">Personal</span></code>. Este sería un ejemplo de autoformulario en el que se ha sustituido el cuadro de texto del campo <code class="docutils literal notranslate"><span class="pre">departamento</span></code> por un cuadro combinado que toma los valores de la tabla <code class="docutils literal notranslate"><span class="pre">Departamento</span></code>. Para crear dicho cuadro combinado basta con tomar como campo del cuadro combinado el campo <code class="docutils literal notranslate"><span class="pre">departamento</span></code> de la tabla <code class="docutils literal notranslate"><span class="pre">Departamento</span></code>, y luego indicar que ese valor se desea almacenar en el campo <code class="docutils literal notranslate"><span class="pre">departamento</span></code> de la tabla <code class="docutils literal notranslate"><span class="pre">Personal</span></code>.</p>
+<p><img alt="" src="../../../_images/autoformulario_personal.png" /></p>
+<p>A continuación, crearemos en el formulario <code class="docutils literal notranslate"><span class="pre">Menu</span></code> un botón que se encargará de abrir el formulario <code class="docutils literal notranslate"><span class="pre">Personal</span></code> prestando atención a lo siguiente. En uno de los pasos del asistente indicaremos que el formulario <code class="docutils literal notranslate"><span class="pre">Personal</span></code> se abra con un filtro, de forma que sólo se muestren los registros que cumplan la condición de que el campo <code class="docutils literal notranslate"><span class="pre">departamento</span></code> del formulario sea igual al valor seleccionado en el cuadro combinado <code class="docutils literal notranslate"><span class="pre">departamento</span></code>. La figura siguiente ilustra el paso en el que se indica que el formulario se abra con un filtro.</p>
+<p><img alt="" src="../../../_images/boton_filtro.png" /></p>
+<p>En el siguiente paso del asistente, se indican las condiciones de filtrado. La figura siguiente ilustra este paso. En la parte izquierda se indican los campos del formulario <code class="docutils literal notranslate"><span class="pre">Menu</span></code> desde el que se especifica el filtro, y en la parte derecha los campos del formulario <code class="docutils literal notranslate"><span class="pre">Personal</span></code> que se filtran. En este caso, se filtra el campo <code class="docutils literal notranslate"><span class="pre">departamento</span></code> del formulario <code class="docutils literal notranslate"><span class="pre">Personal</span></code> por el valor del cuadro combinado <code class="docutils literal notranslate"><span class="pre">departamento</span></code> del formulario <code class="docutils literal notranslate"><span class="pre">Menu</span></code>.</p>
+<p><img alt="" src="../../../_images/filtro.png" /></p>
+<p>Tras finalizar la creación del botón, el formulario <code class="docutils literal notranslate"><span class="pre">Menu</span></code> se abrirá con un cuadro combinado que muestra los departamentos disponibles. Al seleccionar un departamento y pulsar el botón, se abrirá el formulario <code class="docutils literal notranslate"><span class="pre">Personal</span></code> mostrando sólo los registros que cumplen la condición de que el campo <code class="docutils literal notranslate"><span class="pre">departamento</span></code> sea igual al valor seleccionado en el cuadro combinado. La figura siguiente ilustra el personal del departamento de Informática. Destacar que en la parte inferior del formulario aparece una indicación <code class="docutils literal notranslate"><span class="pre">Filtrado</span></code> indicando que se están mostrando sólo los registros que cumplen la condición de filtrado.</p>
+<p><img alt="" src="../../../_images/filtro_personal.png" /></p>
+<p>Por último, es interesante ver en la ventana de <code class="docutils literal notranslate"><span class="pre">Propiedades</span></code> con el formulario en modo de diseño, la propiedad <code class="docutils literal notranslate"><span class="pre">Filtro</span></code> de la pestaña <code class="docutils literal notranslate"><span class="pre">Datos</span></code>. En esta propiedad se puede ver la condición de filtrado que se ha aplicado al formulario. En este caso, la condición de filtrado es la siguiente:</p>
+<p><code class="docutils literal notranslate"><span class="pre">[departamento]='Informática'</span></code></p>
+<p>Esta condición de filtrado se ha creado automáticamente al crear el botón de orden que abre el formulario <code class="docutils literal notranslate"><span class="pre">Personal</span></code> con un filtro.</p>
+</section>
+</section>
+<section id="conclusiones">
+<h2>Conclusiones<a class="headerlink" href="#conclusiones" title="Link to this heading">#</a></h2>
+<p>En este tutorial se han explorado algunas capacidades básicas de Microsoft Access como herramienta para el diseño y desarrollo de bases de datos relacionales. A través de ejemplos prácticos, se muestra cómo definir tablas, establecer relaciones, crear consultas, formularios e informes, y a diseñar interfaces de usuario que permiten explotar de manera eficiente los datos almacenados.</p>
+<p>Microsoft Access no solo facilita la gestión de datos, sino que también fomenta el aprendizaje de conceptos fundamentales de bases de datos, como la integridad referencial y las relaciones entre tablas. Además, su interfaz gráfica intuitiva permite a los usuarios centrarse en el diseño lógico y funcional de sus aplicaciones sin necesidad de conocimientos avanzados de programación.</p>
+<p>Este tutorial también ha demostrado cómo Access puede ser una herramienta a tener en cuenta para automatizar tareas repetitivas mediante macros, y cómo se pueden personalizar formularios e informes para adaptarlos a necesidades específicas. Estas habilidades son esenciales en el desarrollo de aplicaciones de bases de datos.</p>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/Labs/Lab01"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../Docs/Tema6/tema6.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">Tema 6. Transacciones y seguridad</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="actividad.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Lab 01. Actividad. Aplicación de gestión de una biblioteca</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-de-microsoft-access">Descripción de Microsoft Access</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definicion-de-tablas">Definición de tablas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-de-formularios-sencillos">Diseño de formularios sencillos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-de-informes-sencillos">Diseño de informes sencillos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-relaciones">Creación de relaciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#carga-de-datos">Carga de datos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-de-consultas">Diseño de consultas</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-una-consulta-basada-en-una-sola-tabla">Creación de una consulta basada en una sola tabla</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-una-consulta-basada-en-mas-de-una-tabla">Creación de una consulta basada en más de una tabla</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-de-formularios-basados-en-subformularios">Diseño de formularios basados en subformularios</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-de-informes-basados-en-subinformes">Diseño de informes basados en subinformes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diseno-de-una-interfaz-de-ejemplo-para-la-explotacion-de-una-base-de-datos">Diseño de una interfaz de ejemplo para la explotación de una base de datos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modificacion-del-diseno-de-un-formulario">Modificación del diseño de un formulario</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-un-boton-de-orden">Creación de un botón de orden</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#utilizacion-de-cuadros-combinados-para-la-especificacion-de-parametros-en-una-consulta">Utilización de cuadros combinados para la especificación de parámetros en una consulta</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-formularios-con-condiciones-de-filtrado">Creación de formularios con condiciones de filtrado</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusiones">Conclusiones</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lab 01. Actividad. Aplicación de gestión de una biblioteca &#8212; Bases de datos</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=3b0a4402" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/Labs/Lab01/actividad';</script>
+    <link rel="index" title="Índice" href="../../../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../../../search.html" />
+    <link rel="next" title="Lab 02. Diseño de bases de datos con MySQL Workbench" href="../Lab02/lab02.html" />
+    <link rel="prev" title="Lab 01. Desarrollo de bases de datos con Microsoft Access" href="lab01.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/di.png" class="logo__image only-light" alt="Bases de datos - Home"/>
+    <script>document.write(`<img src="../../../_static/di.png" class="logo__image only-dark" alt="Bases de datos - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Búsqueda</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Bases de datos
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Antes de comenzar</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Lab00/entorno.html">Lab 00. Configuración del entorno de trabajo</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo docente</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema1/tema1.html">Tema 1. Introducción a las bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema2/tema2.html">Tema 2. Modelado conceptual de bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema3/tema3.html">Tema 3. Modelo relacional</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Docs/Tema4/tema4.html">Tema 4. Lenguajes de consulta: SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Docs/Tema4/sql-tutorial.html">Tutorial interactivo de SQL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema5/tema5.html">Tema 5. Diseño de bases de datos relacionales mediante normalización</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema6/tema6.html">Tema 6. Transacciones y seguridad</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo de trabajo</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="lab01.html">Lab 01. Desarrollo de bases de datos con Microsoft Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Lab 01. Actividad. Aplicación de gestión de una biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab02/lab02.html">Lab 02. Diseño de bases de datos con MySQL Workbench</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab02/actividad.html">Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab03/lab03.html">Lab 03. SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab03/sql-consultas.html">Lab 03. Actividad. Consultas SQL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Lab03/sql-procedures-triggers.html">Lab 03. Actividad. Procedimientos almacenados y triggers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../Lab04/lab04.html">Lab 04. Creación de una API REST para MySQL con FastAPI</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Licencia</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../LICENSE.html">Licencia</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/ualmtorres/AsignaturaBasesDeDatosJupyter" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Repositorio de origen"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/notebooks/Labs/Lab01/actividad.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lab 01. Actividad. Aplicación de gestión de una biblioteca</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-del-problema">Descripción del problema</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#desarrollo-de-la-aplicacion">Desarrollo de la aplicación</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-del-modelo-de-datos">Creación del modelo de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pantalla-de-inicio">Pantalla de inicio</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inicializacion-de-la-base-de-datos">Inicialización de la base de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prestamo-de-un-ejemplar">Préstamo de un ejemplar</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prestamos-de-un-usuario">Préstamos de un usuario</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#informacion-sobre-libros">Información sobre libros</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entrega-de-la-practica">Entrega de la práctica</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab-01-actividad-aplicacion-de-gestion-de-una-biblioteca">
+<h1>Lab 01. Actividad. Aplicación de gestión de una biblioteca<a class="headerlink" href="#lab-01-actividad-aplicacion-de-gestion-de-una-biblioteca" title="Link to this heading">#</a></h1>
+<p>Manuel Torres</p>
+<p>Bases de datos. Grado en Ingeniería Informática. Universidad de Almería</p>
+<hr class="docutils" />
+<p>Esta actividad tiene como objetivo desarrollar una aplicación de bases de datos para la gestión de una biblioteca. La aplicación permitirá administrar libros, usuarios y ejemplares, así como gestionar los préstamos y devoluciones de los ejemplares. Además, se incluirán funcionalidades para consultar el estado de los préstamos y obtener listados de libros prestados.</p>
+<p><strong>Objetivos</strong></p>
+<ul class="simple">
+<li><p>Desarrollar una base de datos en Microsoft Access para la gestión de una biblioteca.</p></li>
+<li><p>Aprender a crear tablas en Access e introducir restricciones básicas.</p></li>
+<li><p>Crear el diagrama de la base de datos introduciendo los conceptos de claves primarias, claves ajenas, integridad referencial y operaciones en cascada.</p></li>
+<li><p>Realizar una primera toma de contacto con las consultas SQL en Access.</p></li>
+<li><p>Aprender a realizar consultas parametrizadas en Access.</p></li>
+<li><p>Presentar los resultados de las consultas en formularios de Access.</p></li>
+<li><p>Realizar operaciones de inserción, actualización y eliminación de datos en Access.</p></li>
+</ul>
+<section id="descripcion-del-problema">
+<h2>Descripción del problema<a class="headerlink" href="#descripcion-del-problema" title="Link to this heading">#</a></h2>
+<p>Una biblioteca ha contactado con nosotros para desarrollar un sistema de gestión de libros, usuarios y préstamos.</p>
+<p>En cuanto a los requerimientos de datos se han identificado los siguientes:</p>
+<ul class="simple">
+<li><p>Los libros tienen un identificador, que es único en toda la base de datos, un título, un autor, una editorial, el año de publicación y una categoría (novela, ensayo, poesía, teatro, …).</p></li>
+<li><p>Los usuarios tienen un identificador, que es único en toda la base de datos, un nombre, un apellido, un correo electrónico, un teléfono y se corresponden con un tipo de usuario (estudiante, profesor, personal de la biblioteca).</p></li>
+<li><p>De cada libro se guardan los ejemplares que hay en la biblioteca, que tienen un identificador, que es único en toda la base de datos, y lo denominan numero de inventario. También se guarda el estado de conservación del ejemplar (bueno, regular, malo).</p></li>
+<li><p>Los préstamos se realizan a un usuario y de un ejemplar de un libro. Cada préstamo tiene un identificador, que es único en toda la base de datos, una fecha de préstamo, una fecha de límite de devolución y una fecha de devolución por parte del usuario. Cada préstamo se corresponde con un único ejemplar de un libro y un único usuario. Un ejemplar de un libro puede estar en préstamo a un único usuario en un momento dado.</p></li>
+<li><p>También se desea guardar un histórico de préstamos de los ejemplares, que incluya los préstamos que se han realizado en el pasado, aunque ya hayan sido devueltos. En la historia de préstamos se guarda el identificador del usuario, el identificador del ejemplar, la fecha de préstamo, la fecha de límite de devolución y la fecha de devolución por parte del usuario.</p></li>
+<li><p>Para un mayor control de los valores de las categorías de los libros, los tipos de usuarios y los estados de conservación de los ejemplares, se desea que estos valores se guarden en tablas independientes. Estos valores serán seleccionados a la hora de gestionar los libros, los usuarios y los ejemplares desde la aplicación.</p></li>
+</ul>
+<p>En cuanto a los requerimientos de la aplicación se han identificado los siguientes:</p>
+<ul class="simple">
+<li><p>En el apartado de administración de la biblioteca, la aplicación debe permitir la gestión de los libros, los usuarios y los ejemplares.</p>
+<ul>
+<li><p>La aplicación debe permitir el alta de los libros, los usuarios y los ejemplares.</p></li>
+<li><p>La aplicación también debe permitir la gestión de las categorías de los libros, los tipos de usuarios y los estados de conservación de los ejemplares.</p></li>
+</ul>
+</li>
+<li><p>En el apartado de operaciones de préstamos, la aplicación debe permitir</p>
+<ul>
+<li><p>Realizar un préstamo de un ejemplar a un usuario.</p></li>
+<li><p>Devolver un ejemplar prestado.</p></li>
+<li><p>Consultar los préstamos actuales de un usuario así como su histórico de préstamos.</p></li>
+<li><p>Consultar los ejemplares prestados y los ejemplares disponibles en inventario de un libro.</p></li>
+<li><p>Obtener un listado de los libros que están en préstamo actualmente.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="desarrollo-de-la-aplicacion">
+<h2>Desarrollo de la aplicación<a class="headerlink" href="#desarrollo-de-la-aplicacion" title="Link to this heading">#</a></h2>
+<p>Para el desarrollo de la aplicación se utilizará Microsoft Access. Se deberá crear una base de datos con las tablas necesarias para la gestión de los libros y préstamos de la biblioteca. También se deberán crear las consultas y los formularios necesarios para cubrir los requerimientos de la aplicación.</p>
+<p>A continuación se detallan los pasos a seguir para el desarrollo de la aplicación y se ilustran con capturas de pantalla de la aplicación en funcionamiento.</p>
+<section id="creacion-del-modelo-de-datos">
+<h3>Creación del modelo de datos<a class="headerlink" href="#creacion-del-modelo-de-datos" title="Link to this heading">#</a></h3>
+<p>Para la creación del modelo de datos se deberá crear el diagrama entidad-relación de la base de datos y transformarlo en tablas. Dichas tablas se definirán en Access con los campos necesarios, respetando la definición de claves primarias y restricciones de integridad referencial.</p>
+</section>
+<section id="pantalla-de-inicio">
+<h3>Pantalla de inicio<a class="headerlink" href="#pantalla-de-inicio" title="Link to this heading">#</a></h3>
+<p>La pantalla de inicio deberá ser un formulario similar al siguiente:</p>
+<p><img alt="" src="../../../_images/biblioteca-inicio.png" /></p>
+</section>
+<section id="inicializacion-de-la-base-de-datos">
+<h3>Inicialización de la base de datos<a class="headerlink" href="#inicializacion-de-la-base-de-datos" title="Link to this heading">#</a></h3>
+<p>Para poder realizar las operaciones de préstamo, necesitamos tener una serie de datos. Para ello, se comenzará creando los formularios necesarios para la gestión de los libros, los usuarios y los ejemplares. Serán necesarios los siguientes formularios:</p>
+<ul class="simple">
+<li><p>Formulario tabular de categorías de libros para su gestión.</p></li>
+<li><p>Formulario tabular de estados de conservación de los ejemplares para su gestión.</p></li>
+<li><p>Formulario tabular de tipos de usuarios para su gestión.</p></li>
+<li><p>Formulario de alta de libros en modo de entrada de datos. El alta de libros tomará los valores de las categorías de libros de la tabla de categorías mediante un cuadro combinado.</p></li>
+<li><p>Formulario de alta de ejemplares en modo de entrada de datos. El alta de ejemplares tomará los valores de los estados de conservación de los ejemplares de la tabla de estados mediante un cuadro combinado.</p></li>
+<li><p>Formulario de alta de usuarios en modo de entrada de datos. El alta de usuarios tomará los valores de los tipos de usuarios de la tabla de tipos mediante un cuadro combinado.</p></li>
+</ul>
+</section>
+<section id="prestamo-de-un-ejemplar">
+<h3>Préstamo de un ejemplar<a class="headerlink" href="#prestamo-de-un-ejemplar" title="Link to this heading">#</a></h3>
+<p>La operación de préstamo de un ejemplar se realizará a partir del número de inventario del ejemplar. Se accederá a un formulario que se presentará vacío si el ejemplar está disponible, o con los datos del préstamo si el ejemplar está prestado. El formulario incluye un botón para completar la devolución del ejemplar. El formulario de préstamo se muestra a continuación para el caso de un ejemplar disponible (no prestado). Obsérvese que tanto el número de inventario como el id de usuario se seleccionan a partir de cuadros combinados sobre las tablas correspondientes. Esto impide que se introduzcan valores incorrectos.</p>
+<p><img alt="" src="../../../_images/biblioteca-nuevo-prestamo.png" /></p>
+<p>Si el ejemplar está prestado, el formulario se mostrará con los datos del préstamo, y se permitirá la devolución del ejemplar mediante un botón. El formulario de préstamo se muestra a continuación para el caso de un ejemplar prestado. El cuadro combinado del id de usuario muestra el nombre del usuario que tiene el ejemplar prestado en lugar de mostrar el id del usuario.</p>
+<p><img alt="" src="../../../_images/biblioteca-devolucion.png" /></p>
+<p>Tras completar la devolución del ejemplar, se insertará el préstamo en el histórico de préstamos, se eliminará como préstamo actual y se cerrará el formulario de devolución. Esto se puede realizar mediante una macro que realice las tres operaciones.</p>
+<p><strong>Creación de la consulta de inserción en el histórico de préstamos</strong></p>
+<p>La consulta de inserción en el histórico de préstamos se puede realizar mediante una consulta <code class="docutils literal notranslate"><span class="pre">INSERT</span></code> de SQL. La sintaxis general de una consulta <code class="docutils literal notranslate"><span class="pre">INSERT</span></code> es la siguiente:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="o">&lt;</span><span class="n">Tabla</span><span class="o">&gt;</span>
+<span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="o">&lt;</span><span class="n">valores</span><span class="o">&gt;</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>donde <code class="docutils literal notranslate"><span class="pre">&lt;Tabla&gt;</span></code> es el nombre de la tabla en la que se insertarán los valores y <code class="docutils literal notranslate"><span class="pre">&lt;valores&gt;</span></code> es una lista de valores separados por comas que se insertarán en la tabla. La lista de valores deberá incluir los valores de todos los campos de la tabla y además en el orden en el que están definidos en la tabla.</p>
+<p>Sin embargo, si se desea insertar una fila incompleta en la tabla (p.e., porque no se conoce el valor de un campo o porque toma un valor autonumérico generado por la base de datos), es posible especificar los campos en los que se insertarán los valores. Esta sería su sintaxis:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="o">&lt;</span><span class="n">Tabla</span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="o">&lt;</span><span class="n">campo1</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">campo2</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="p">...,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">campoN</span><span class="o">&gt;</span><span class="p">)</span>
+<span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="o">&lt;</span><span class="n">valor1</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">valor2</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="p">...,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">valorN</span><span class="o">&gt;</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Para el caso de la inserción en el histórico de préstamos, como puede que no se conozcan todos los valores de la fila, se especificarán los campos en los que se insertarán los valores. La sintaxis de la consulta podría ser similar a la siguiente:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="o">&lt;</span><span class="n">TablaHistoricoPrestamos</span><span class="o">&gt;</span><span class="p">(</span><span class="o">&lt;</span><span class="n">numeroInventario</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">idUsuario</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">fechaPrestamo</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">fechaLimite</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">fechaDevolucion</span><span class="o">&gt;</span><span class="p">)</span>
+<span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="o">&lt;</span><span class="n">numeroInventario</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">idUsuario</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">fechaPrestamo</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">fechaLimite</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">fechaDevolucion</span><span class="o">&gt;</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Los valores de la consulta se obtienen de los controles del formulario de devolución con la siguiente sintaxis:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;numeroInventario&gt;</span></code>: <code class="docutils literal notranslate"><span class="pre">Forms!frmDevolucion!txtNumeroInventario</span></code>, donde <code class="docutils literal notranslate"><span class="pre">frmDevolucion</span></code> es el nombre del formulario de devolución y <code class="docutils literal notranslate"><span class="pre">txtNumeroInventario</span></code> es el nombre del control del número de inventario.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;idUsuario&gt;</span></code>: <code class="docutils literal notranslate"><span class="pre">Forms!frmDevolucion!cboIdUsuario</span></code>, donde <code class="docutils literal notranslate"><span class="pre">frmDevolucion</span></code> es el nombre del formulario de devolución y <code class="docutils literal notranslate"><span class="pre">cboIdUsuario</span></code> es el nombre del control del id de usuario.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;fechaPrestamo&gt;</span></code>: <code class="docutils literal notranslate"><span class="pre">Forms!frmDevolucion!txtFechaPrestamo</span></code>, donde <code class="docutils literal notranslate"><span class="pre">frmDevolucion</span></code> es el nombre del formulario de devolución y <code class="docutils literal notranslate"><span class="pre">txtFechaPrestamo</span></code> es el nombre del control de la fecha de préstamo.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;fechaLimite&gt;</span></code>: <code class="docutils literal notranslate"><span class="pre">Forms!frmDevolucion!txtFechaLimite</span></code>, donde <code class="docutils literal notranslate"><span class="pre">frmDevolucion</span></code> es el nombre del formulario de devolución y <code class="docutils literal notranslate"><span class="pre">txtFechaLimite</span></code> es el nombre del control de la fecha de límite de devolución.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;fechaDevolucion&gt;</span></code>: <code class="docutils literal notranslate"><span class="pre">Forms!frmDevolucion!txtFechaDevolucion</span></code>, donde <code class="docutils literal notranslate"><span class="pre">frmDevolucion</span></code> es el nombre del formulario de devolución y <code class="docutils literal notranslate"><span class="pre">txtFechaDevolucion</span></code> es el nombre del control de la fecha de devolución.</p></li>
+</ul>
+<p><strong>Nota.</strong> El valor del campo <code class="docutils literal notranslate"><span class="pre">id</span></code> del histórico de préstamos se generará automáticamente por la base de datos, por lo que no sería necesario incluirlo en la consulta de inserción.</p>
+</section>
+<section id="prestamos-de-un-usuario">
+<h3>Préstamos de un usuario<a class="headerlink" href="#prestamos-de-un-usuario" title="Link to this heading">#</a></h3>
+<p>La operación de préstamos de un usuario se realizará a partir del id de usuario. Tras su selección se podrán consultar los préstamos actuales del usuario y su histórico de préstamos mediante sendos botones de acción. Los datos serán presentados en un formulario tabular similar al siguiente para los préstamos actuales de un usuario.</p>
+<p><img alt="" src="../../../_images/biblioteca-prestamos-usuario.png" /></p>
+<p>Para el histórico de préstamos de un usuario, se presentará un formulario similar al siguiente.</p>
+<p><img alt="" src="../../../_images/biblioteca-historico-usuario.png" /></p>
+</section>
+<section id="informacion-sobre-libros">
+<h3>Información sobre libros<a class="headerlink" href="#informacion-sobre-libros" title="Link to this heading">#</a></h3>
+<p>La aplicación debe permitir la consulta de los ejemplares existentes de un libro, así como los ejemplares que se encuentran en préstamo. Para ello, se accederá a un formulario similar al siguiente. Obsérvese que la operación comienza introduciendo el id de libro mediante un cuadro de texto en el formulario de menú. Se mostrarán los ejemplares disponibles y los ejemplares prestados en sendos formularios detalle respecto al libro seleccionado.</p>
+<p><img alt="" src="../../../_images/biblioteca-ejemplares-libro.png" /></p>
+<p>La aplicación también permitirá ver todos los ejemplares de un libro que se encuentran en préstamo actualmente. Para ello, se accederá a un formulario similar al siguiente a partir del id de libro.</p>
+<p><img alt="" src="../../../_images/biblioteca-prestamos-actuales.png" /></p>
+</section>
+</section>
+<section id="entrega-de-la-practica">
+<h2>Entrega de la práctica<a class="headerlink" href="#entrega-de-la-practica" title="Link to this heading">#</a></h2>
+<p>La práctica se entregará en un archivo ZIP con el siguiente esquema de nombre <code class="docutils literal notranslate"><span class="pre">&lt;apellido1&gt;&lt;apellido2&gt;&lt;nombre&gt;_biblioteca.zip</span></code>. El archivo ZIP contendrá los siguientes elementos:</p>
+<ol class="arabic simple">
+<li><p>Un documento en formato PDF con la captura del diagrama entidad-relación.</p></li>
+<li><p>Un documento en formato PDF con la captura de la transformación en tablas siguiendo la notación de Crow’s Foot.</p></li>
+<li><p>El archivo de base de datos de Microsoft Access con la base de datos de la aplicación.</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/Labs/Lab01"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="lab01.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">Lab 01. Desarrollo de bases de datos con Microsoft Access</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../Lab02/lab02.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Lab 02. Diseño de bases de datos con MySQL Workbench</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-del-problema">Descripción del problema</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#desarrollo-de-la-aplicacion">Desarrollo de la aplicación</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-del-modelo-de-datos">Creación del modelo de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pantalla-de-inicio">Pantalla de inicio</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inicializacion-de-la-base-de-datos">Inicialización de la base de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prestamo-de-un-ejemplar">Préstamo de un ejemplar</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prestamos-de-un-usuario">Préstamos de un usuario</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#informacion-sobre-libros">Información sobre libros</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entrega-de-la-practica">Entrega de la práctica</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

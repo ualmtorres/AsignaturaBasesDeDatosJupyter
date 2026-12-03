@@ -1,0 +1,992 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lab 02. Diseño de bases de datos con MySQL Workbench &#8212; Bases de datos</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=3b0a4402" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/Labs/Lab02/lab02';</script>
+    <link rel="index" title="Índice" href="../../../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../../../search.html" />
+    <link rel="next" title="Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca" href="actividad.html" />
+    <link rel="prev" title="Lab 01. Actividad. Aplicación de gestión de una biblioteca" href="../Lab01/actividad.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/di.png" class="logo__image only-light" alt="Bases de datos - Home"/>
+    <script>document.write(`<img src="../../../_static/di.png" class="logo__image only-dark" alt="Bases de datos - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Búsqueda</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Bases de datos
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Antes de comenzar</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Lab00/entorno.html">Lab 00. Configuración del entorno de trabajo</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo docente</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema1/tema1.html">Tema 1. Introducción a las bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema2/tema2.html">Tema 2. Modelado conceptual de bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema3/tema3.html">Tema 3. Modelo relacional</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Docs/Tema4/tema4.html">Tema 4. Lenguajes de consulta: SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Docs/Tema4/sql-tutorial.html">Tutorial interactivo de SQL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema5/tema5.html">Tema 5. Diseño de bases de datos relacionales mediante normalización</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema6/tema6.html">Tema 6. Transacciones y seguridad</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo de trabajo</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab01/lab01.html">Lab 01. Desarrollo de bases de datos con Microsoft Access</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab01/actividad.html">Lab 01. Actividad. Aplicación de gestión de una biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Lab 02. Diseño de bases de datos con MySQL Workbench</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="actividad.html">Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab03/lab03.html">Lab 03. SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab03/sql-consultas.html">Lab 03. Actividad. Consultas SQL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Lab03/sql-procedures-triggers.html">Lab 03. Actividad. Procedimientos almacenados y triggers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../Lab04/lab04.html">Lab 04. Creación de una API REST para MySQL con FastAPI</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Licencia</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../LICENSE.html">Licencia</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/ualmtorres/AsignaturaBasesDeDatosJupyter" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Repositorio de origen"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/notebooks/Labs/Lab02/lab02.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lab 02. Diseño de bases de datos con MySQL Workbench</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-de-mysql-workbench">Descripción de MySQL Workbench</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tareas-principales-en-mysql-workbench">Tareas principales en MySQL Workbench</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-diagramas">Creación de diagramas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conexion-a-un-servidor-mysql">Conexión a un servidor MySQL</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ingenieria-directa-e-ingenieria-inversa">Ingeniería directa e ingeniería inversa</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generacion-de-scripts-sql-de-creacion-de-bases-de-datos">Generación de scripts SQL de creación de bases de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-la-base-de-datos-a-partir-del-diagrama-de-workbench">Creación de la base de datos a partir del diagrama de Workbench</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-del-esquema-workbench-a-partir-de-una-base-de-datos-existente">Creación del esquema Workbench a partir de una base de datos existente</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#buenas-practicas-en-el-diseno-de-bases-de-datos">Buenas prácticas en el diseño de bases de datos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nombres-de-tablas-y-columnas">Nombres de tablas y columnas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tipos-de-datos">Tipos de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uso-de-claves-primarias-y-ajenas">Uso de claves primarias y ajenas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integridad-de-los-datos">Integridad de los datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#indices">Índices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#documentacion">Documentación</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caso-de-estudio">Caso de estudio</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-del-problema">Descripción del problema</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diagrama-relacional-en-mysql-workbench">Diagrama relacional en MySQL Workbench</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forward-engineering">Forward Engineering</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generacion-del-script-sql">Generación del script SQL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-directa-de-la-base-de-datos">Creación directa de la base de datos</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#migracion-de-una-base-de-datos-existente">Migración de una base de datos existente</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-la-entrada-dsn-para-la-base-de-datos-de-origen">Creación de la entrada DSN para la base de datos de origen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#migracion-de-la-base-de-datos-de-origen-a-mysql">Migración de la base de datos de origen a MySQL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ingenieria-inversa">Ingeniería inversa</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sincronizacion-de-la-base-de-datos">Sincronización de la base de datos</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusiones">Conclusiones</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab-02-diseno-de-bases-de-datos-con-mysql-workbench">
+<h1>Lab 02. Diseño de bases de datos con MySQL Workbench<a class="headerlink" href="#lab-02-diseno-de-bases-de-datos-con-mysql-workbench" title="Link to this heading">#</a></h1>
+<p>Manuel Torres</p>
+<p>Bases de datos. Grado en Ingeniería Informática. Universidad de Almería</p>
+<hr class="docutils" />
+<p>En este tutorial se describe el uso de MySQL Workbench para el diseño de bases de datos relacionales. Se presentan las principales funcionalidades de MySQL Workbench, como la creación de diagramas relacionales, la generación de scripts SQL, la ingeniería directa e inversa, y la conexión a servidores MySQL. Se describen las tareas principales en MySQL Workbench y se presentan buenas prácticas en el diseño de bases de datos. Se incluye un caso de estudio en el que se aplica el diseño de una base de datos para gestionar atletas y competiciones de atletismo. También se ilustra un caso de migración de una base de datos existente a MySQL. El tutorial está dirigido a estudiantes de bases de datos y a profesionales que deseen aprender a utilizar MySQL Workbench para el diseño de bases de datos.</p>
+<p><strong>Objetivos</strong></p>
+<ul class="simple">
+<li><p>Familiarizarse con MySQL Workbench</p></li>
+<li><p>Aprender a crear diagramas relacionales</p></li>
+<li><p>Obtener el código SQL para la creación de la base de datos a partir de diagramas relacionales</p></li>
+<li><p>Hacer ingeniería directa creando bases de datos MySQL a partir de diagramas relacionales</p></li>
+<li><p>Hacer ingeniería inversa creando diagramas relacionales obtenidos a partir de bases de datos MySQL</p></li>
+</ul>
+<section id="descripcion-de-mysql-workbench">
+<h2>Descripción de MySQL Workbench<a class="headerlink" href="#descripcion-de-mysql-workbench" title="Link to this heading">#</a></h2>
+<p>Tal como aparece en la propia web de <a class="reference external" href="http://www.mysql.com/products/workbench/">MySQL Workbench</a>, MySQL Workbench es una herramienta unificada para diseñadores, programadores y administradores de bases de datos MySQL. Si bien existen otras herramientas con estas mismas funcionalidades, o incluso mayores (p.e. Visual Paradigm), lo que destaca en MySQL Workbench es la facilidad con la que nos acostumbramos a manejarlo.</p>
+<p>MySQL Workbench proporciona herramientas para modelado de datos, desarrollo con SQL, así como una serie de herramientas de administración, para la configuración de servidores y administración de usuarios, entre otros.</p>
+<p>En lo relativo a diseño, MySQL Workbench permite a administradores, programadores y diseñadores de bases de datos diseñar, generar y gestionar bases de datos mediante una interfaz gráfica sencilla e intuitiva. Permite hacer ingeniería directa e ingeniería inversa, así como realizar modificación de esquemas. Con la ingeniería directa se trasladan los cambios desde el modelo a la base de datos. Con la ingeniería inversa se trasladan los cambios desde la base de datos al modelo.</p>
+<p>Respecto al desarrollo, MySQL Workbench ofrece herramientas sencillas para crear y ejecutar consultas SQL. El editor SQL destaca la sintaxis y ofrece un historial de ejecución de consultas SQL. Ofrece un panel de administración de conexiones que facilita la tarea de gestionar una serie de conexiones a bases de datos diferentes. Además, un explorador de objetos nos proporciona acceso a los componentes de esquemas de base de datos.</p>
+<p>En cuanto a la administración, MySQL Workbench ofrece una consola para administrar de forma sencilla sistemas MySQL. Ofrece herramientas para configuración de servidores, administración de usuarios y conocer el estado de la base de datos.</p>
+<p>Por último, MySQL Workbench también facilita la migración de bases de datos populares como por ejemplo Microsoft SQL Server y PostgreSQL, lo que facilita la migración de sistemas a MySQL. Asimismo, también permite migrar de versiones de MySQL antiguas a versiones más recientes.</p>
+</section>
+<section id="tareas-principales-en-mysql-workbench">
+<h2>Tareas principales en MySQL Workbench<a class="headerlink" href="#tareas-principales-en-mysql-workbench" title="Link to this heading">#</a></h2>
+<p>Al iniciar MySQL Workbench nos aparece una pantalla donde se muestra en la zona de Workspace tres secciones a la izquierda agrupando las tres tareas principales que podemos realizar con MySQL Workbench.</p>
+<p>En la zona <code class="docutils literal notranslate"><span class="pre">MySQL</span> <span class="pre">Connections</span></code> encontramos las opciones para gestionar las conexiones a diferentes bases de datos, manipular datos de tablas y editar código SQL.</p>
+<p>En la zona <code class="docutils literal notranslate"><span class="pre">Data</span> <span class="pre">Modeling</span></code> tenemos las opciones para crear diagramas relacionales, obtener diagramas relacionales de bases de datos existentes, así como a partir de scripts SQL.</p>
+<p>En la zona <code class="docutils literal notranslate"><span class="pre">Migration</span></code> están las opciones relacionadas con algunas de las tareas de administración de bases de datos como importación y exportación de datos, y administración de usuarios.</p>
+<p>La figura siguiente ilustra la pantalla de inicio de MySQL Workbench con los tres botones a la izquierda para acceder a cada una de las zonas mencionadas.</p>
+<p><img alt="" src="../../../_images/inicio1.png" /></p>
+</section>
+<section id="creacion-de-diagramas">
+<h2>Creación de diagramas<a class="headerlink" href="#creacion-de-diagramas" title="Link to this heading">#</a></h2>
+<p>En un mismo archivo de MySQL Workbench podemos guardar varios diagramas. En la sección <code class="docutils literal notranslate"><span class="pre">Model</span> <span class="pre">Overview</span></code> de la pestaña <code class="docutils literal notranslate"><span class="pre">Models</span></code> se encuentra el botón para crear nuevos diagramas: <code class="docutils literal notranslate"><span class="pre">Add</span> <span class="pre">Diagram</span></code>, tal y como se muestra a continuación.</p>
+<p><img alt="" src="../../../_images/add_diagram.png" /></p>
+<p>Para crear un diagrama usaremos distintos botones de la barra de herramientas. Principalmente usaremos los de tabla y relación. <strong>Con el botón de creación de tablas crearemos únicamente las tablas que corresponden a los conjuntos de entidades de nuestro diagrama. No nos tenemos que preocupar por crear las tablas de relación ni los atributos que forman parte de la clave ajena obtenidos por ejemplo en la transformación en tablas de relaciones 1:1 ó 1:M. De esto se encarga MySQL Workbench en el momento en que se crean las relaciones.</strong></p>
+<p><strong>Consejo.</strong> Sólo creamos las tablas que corresponden a los conjuntos de entidades. Después creamos las relaciones. <strong>MySQL Workbench crea las tablas de relación y las claves ajenas</strong>.</p>
+<p>Dichas relaciones podrán ser de <strong>identificación o de no identificación</strong>, expresando si la relación transmite la clave primaria o no a la tabla relacionada, además de servir como asociación entre relaciones de identificación cuando definamos relaciones M:N o cuando relacionemos un conjunto de entidades débil con el conjunto de entidades fuerte del que depende.</p>
+<p><strong>Nota.</strong> Las relaciones de identificación se representan con una línea continua, mientras que las relaciones de no identificación se representan con una línea discontinua. En las relaciones de identificación, la clave primaria de la tabla de la parte 1 se traslada a la tabla de la parte M y <strong>forma parte de la clave primaria de la tabla de la parte M</strong>. En las relaciones de no identificación, se crea una clave ajena en la tabla de la parte M que apunta a la clave primaria de la tabla de la parte 1, <strong>pero no forma parte de la clave primaria de la tabla de la parte M</strong>. Una regla sencilla para recordar esto es que si la línea es continua, la clave primaria consigue llegar al otro lado y llega identificando (formando parte de la clave primaria), mientras que si la línea es discontinua, la clave primaria no llega al otro lado porque cae entre los huecos de la línea discontinua y por tanto no llega identificando.</p>
+<p><strong>Para crear una relación 1:M y que las claves ajenas se creen automáticamente, primero seleccionamos la tabla de la parte M y después la tabla de la parte 1.</strong> Si la relación es de identificación, la clave primaria de la tabla de la parte 1 se trasladará a la tabla de la parte M y llegará formando parte de la clave primaria de la tabla de la parte M. En cambio, si la relación es de no identificación, se creará una clave ajena en la tabla de la parte M que apunta a la clave primaria de la tabla de la parte 1, pero no formará parte de la clave primaria de la tabla de la parte M.</p>
+<p>La figura siguiente ilustra un diagrama en MySQL Workbench con una relación 1:M de identificación entre las tablas <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> y <code class="docutils literal notranslate"><span class="pre">Sponsor</span></code> correspondiente al paso a tablas de un atributo multivaluado <code class="docutils literal notranslate"><span class="pre">sponsor</span></code> de los atletas. A la hora de crear la relación, primero seleccionamos la tabla <code class="docutils literal notranslate"><span class="pre">Sponsor</span></code> (parte M) y después la tabla <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> (parte 1). Esto se traduce en que la clave primaria de la tabla <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> se trasladará a la tabla <code class="docutils literal notranslate"><span class="pre">Sponsor</span></code> y formará parte de la clave primaria de la tabla <code class="docutils literal notranslate"><span class="pre">Sponsor</span></code>, formando una relación de identificación.</p>
+<p><img alt="" src="../../../_images/relacion1Midentificacion.png" /></p>
+<p><strong>Consejo.</strong> MySQL sigue un patrón de denominación de columnas para las claves ajenas. Si no se especifica el nombre de la clave ajena, MySQL Workbench lo generará automáticamente. El patrón es el siguiente: <code class="docutils literal notranslate"><span class="pre">nombreTablaOrigen_nombreColumna</span></code>. Por ejemplo, si tenemos una tabla <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> con una clave primaria <code class="docutils literal notranslate"><span class="pre">idAtleta</span></code> y una tabla <code class="docutils literal notranslate"><span class="pre">Sponsor</span></code> con una clave ajena a <code class="docutils literal notranslate"><span class="pre">Atleta</span></code>, la clave ajena se llamará <code class="docutils literal notranslate"><span class="pre">Atleta_idAtleta</span></code>. Es buena idea cambiarlo por un nombre más descriptivo, como <code class="docutils literal notranslate"><span class="pre">idAtleta</span></code>.</p>
+<p>A la hora de definir una relación establecemos la cardinalidad máxima eligiendo si es 1:1, 1:M o M:N. No obstante, también es posible indicar la cardinalidad mínima especificando si es 0 ó 1. Esto indica si es necesario relacionarse con una entidad del otro conjunto (obligatorio -cardinalidad mínima 1), o bien es opcional (puede ser nulo -cardinalidad mínima 0). En MySQL Workbench esto se realiza editando la sección de datos relativos a foreign key de la relación. Activar la casilla <code class="docutils literal notranslate"><span class="pre">Mandatory</span></code> establece una cardinalidad mínima de 1, mientras que si <code class="docutils literal notranslate"><span class="pre">Mandatory</span></code> está desactivada, estamos definiendo una cardinalidad mínima de 0.</p>
+<p>La figura siguiente ilustra un diagrama en MySQL Workbench con una relación 1:M de identificación entre las tablas <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> y <code class="docutils literal notranslate"><span class="pre">Sponsor</span></code>. En la sección de datos de la relación en la parte inferior se ha establecido que la cardinalidad mínima es 0, lo que significa que un atleta puede no tener sponsors.</p>
+<p><img alt="" src="../../../_images/relacion1MidentificacionOpcional.png" /></p>
+</section>
+<section id="conexion-a-un-servidor-mysql">
+<h2>Conexión a un servidor MySQL<a class="headerlink" href="#conexion-a-un-servidor-mysql" title="Link to this heading">#</a></h2>
+<p>Una función interesante que nos ofrece MySQL Workbench es la posibilidad de establecer conexiones con bases de datos MySQL a las que tengamos acceso. Necesitaremos los datos del servidor (nombre o IP), así como nombre de usuario y contraseña. Una vez creada la conexión, la podemos utilizar para lanzar código SQL desde MySQL Workbench, para crear una base de datos a partir de diagramas. O lo contrario, esto es, obtener el diagrama asociado a los objetos de una base de datos a la que tenemos acceso.</p>
+<p>En MySQL Workbench las conexiones son creadas desde la sección <code class="docutils literal notranslate"><span class="pre">MySQL</span> <span class="pre">Connections</span></code> de la pestaña <code class="docutils literal notranslate"><span class="pre">Home</span></code>. Después deberemos completar los datos de conexión en un cuadro de diálogo como el de la figura siguiente.</p>
+<p><img alt="" src="../../../_images/conexion.png" /></p>
+<p><strong>Consejo.</strong> Si usas el entorno Docker de la asignatura (<a class="reference internal" href="../Lab00/entorno.html"><span class="std std-doc">Lab 00</span></a>), crea la conexión con servidor <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>, puerto <code class="docutils literal notranslate"><span class="pre">3306</span></code>, usuario <code class="docutils literal notranslate"><span class="pre">bd</span></code> y contraseña <code class="docutils literal notranslate"><span class="pre">bd</span></code>.</p>
+<p>Una vez creada la conexión, podremos abrirla para lanzar código SQL a través de una interfaz con componentes de verdadera utilidad, como el acceso a los componentes de los esquemas (tablas, vistas, índices, claves ajenas y triggers), una consola de edición de comandos, una zona de exploración de resultados, historial de comandos y <em>snippets</em> de código SQL, que nos recuerdan la sintaxis de multitud de construcciones SQL. La figura siguiente ilustra una captura de la ventana de desarrollo SQL de MySQL Workbench.</p>
+<p><img alt="" src="../../../_images/sql.png" /></p>
+</section>
+<section id="ingenieria-directa-e-ingenieria-inversa">
+<h2>Ingeniería directa e ingeniería inversa<a class="headerlink" href="#ingenieria-directa-e-ingenieria-inversa" title="Link to this heading">#</a></h2>
+<p>MySQL Workbench nos facilita las tareas de creación de esquemas en dos sentidos. Por un lado, nos permite obtener el script SQL de creación de la base de datos, o su creación directa a partir de una conexión establecida con un servidor MySQL. A esto se le conoce como ingeniería directa, ya que a partir del diagrama obtenemos el código SQL para su construcción. O bien nos construye directamente la base de datos si tenemos definida una conexión a un servidor MySQL. Por otro lado, puede hacer el trabajo en la dirección contraria y permite obtener el diagrama asociado a una base de datos existente o a partir del código SQL de creación de una base de datos. A esto se le conoce como ingeniería inversa.</p>
+<section id="generacion-de-scripts-sql-de-creacion-de-bases-de-datos">
+<h3>Generación de scripts SQL de creación de bases de datos<a class="headerlink" href="#generacion-de-scripts-sql-de-creacion-de-bases-de-datos" title="Link to this heading">#</a></h3>
+<p>A partir del diagrama creado en MySQL Workbench es posible obtener el código SQL para la inicialización de la base de datos. Dicho script podrá ser ejecutado contra un servidor MySQL para crear una base de datos MySQL. Para generar dicho script, seleccionamos la opción <code class="docutils literal notranslate"><span class="pre">File</span> <span class="pre">|</span> <span class="pre">Export</span> <span class="pre">|</span> <span class="pre">Forward</span> <span class="pre">Engineer</span> <span class="pre">SQL</span> <span class="pre">CREATE</span> <span class="pre">Script...</span></code> del menú principal. A continuación, se nos presentará un asistente en el que podremos seleccionar las opciones de exportación y los objetos a incluir en el script SQL. En la ventana de generación del script SQL podremos elegir un nombre para el archivo y activar distintas opciones, tal y como muestra la figura siguiente. Por ejemplo, en la figura se han marcado las opciones para eliminar las tablas antes de ser creadas siempre que existiesen previamente, de forma que la base de datos será creada o inicializada cuando se ejecute este script.</p>
+<p><img alt="" src="../../../_images/export_options.png" /></p>
+<p>A la hora de crear el script podremos indicar para qué objetos queremos que se cree código SQL. Entre estos objetos están las tablas, vistas y triggers del modelo Workbench con el que estamos trabajando.</p>
+<p><img alt="" src="../../../_images/export_objects.png" /></p>
+<p>Finalmente, nos aparecerá el código SQL para la creación de los objetos que hayamos seleccionado tal y como muestra la figura siguiente. Dicho script lo podremos utilizar para crear la base de datos en cualquier servidor MySQL al que tengamos acceso.</p>
+<p><img alt="" src="../../../_images/sql-script.png" /></p>
+</section>
+<section id="creacion-de-la-base-de-datos-a-partir-del-diagrama-de-workbench">
+<h3>Creación de la base de datos a partir del diagrama de Workbench<a class="headerlink" href="#creacion-de-la-base-de-datos-a-partir-del-diagrama-de-workbench" title="Link to this heading">#</a></h3>
+<p>Si tenemos definida una conexión a un servidor MySQL es posible crear directamente la base de datos en el servidor a partir del modelo definido sin tener que pasar por el proceso de generar el script SQL y ejecutarlo posteriormente en un servidor MySQL. Además, esta opción ofrece la ventaja de que los cambios que realicemos en el modelo en una operación de modificación de esquemas podrán ser trasladados directamente a la base de datos actualizándola de acuerdo con los cambios introducidos en el modelo. Este proceso de realizar cambios en el esquema Workbench y llevarlos directamente a la base de datos es el que se conoce como ingeniería directa.</p>
+<p>El proceso de llevar los cambios directamente desde el modelo a la base de datos es similar al proceso indirecto (vía el script SQL). La diferencia es que se añade un paso al inicio en el que hay que indicar los datos de la conexión a la base de datos en la que queremos realizar los cambios. Para ello, seleccionamos la opción <code class="docutils literal notranslate"><span class="pre">Database</span> <span class="pre">|</span> <span class="pre">Forward</span> <span class="pre">Engineer...</span></code> del menú principal. A continuación, se nos presentará un asistente en el que comenzaremos indicando los datos de conexión al servidor MySQL en el que queremos crear la base de datos. La figura siguiente ilustra la pantalla de ese paso en el asistente. Ahí seleccionamos una conexión definida previamente, o bien especificamos los datos de conexión directamente.</p>
+<p><img alt="" src="../../../_images/forward_engineering.png" /></p>
+<p>Una vez creada la base de datos en el servidor MySQL podríamos ver los objetos creados. Para ello, desde la pestaña de inicio del modelo Workbench hay que establecer una conexión con la base de datos. Una vez abierta la conexión podremos ver los distintos objetos creados. La figura siguiente ilustra una captura de una base de datos generada desde un diagrama Workbench mostrando las distintas tablas creadas.</p>
+<p><img alt="" src="../../../_images/tablas.png" /></p>
+</section>
+<section id="creacion-del-esquema-workbench-a-partir-de-una-base-de-datos-existente">
+<h3>Creación del esquema Workbench a partir de una base de datos existente<a class="headerlink" href="#creacion-del-esquema-workbench-a-partir-de-una-base-de-datos-existente" title="Link to this heading">#</a></h3>
+<p>Otra función interesante de MySQL Workbench es la posibilidad de crear un diagrama Workbench a partir de los objetos existentes en una base de datos MySQL a la que tengamos acceso. Este proceso, conocido como ingeniería inversa, importará tablas y vistas definidas en la base de datos, y podrá crear relaciones entre ellas siempre que haya definidas claves ajenas en las tablas de la base de datos. Una vez importados los objetos del diagrama, sólo tendremos que reorganizarlos en la zona de trabajo. Posteriormente, podremos realizar cambios sobre el modelo y trasladarlos a la base de datos. Al igual que en la ingeniería directa, necesitamos tener los datos de conexión al servidor al que nos vamos a conectar para importar los objetos.</p>
+<p>Para realizar la ingeniería inversa, seleccionamos la opción <code class="docutils literal notranslate"><span class="pre">Database</span> <span class="pre">|</span> <span class="pre">Reverse</span> <span class="pre">Engineer...</span></code> del menú principal. A continuación, se nos presentará un asistente en el que comenzaremos indicando los datos de conexión al servidor MySQL en el que queremos importar los objetos. La figura siguiente ilustra la pantalla de ese paso en el asistente. Después de haber especificado los parámetros de conexión, debemos indicar desde qué esquema queremos importar los objetos. La figura siguiente ilustra la selección de un esquema de artículos deportivos.</p>
+<p><img alt="" src="../../../_images/import_schema.png" /></p>
+<p>Una vez seleccionada la base de datos, podremos continuar y tras un informe del progreso nos permitirá seleccionar qué objetos queremos importar. De forma predeterminada, se importarán todos los objetos existentes en la base de datos. No obstante, se puede indicar al asistente que excluya algunos objetos de la importación. La figura siguiente ilustra una captura del asistente en el que se pueden excluir algunos objetos de importación.</p>
+<p><img alt="" src="../../../_images/import_objects.png" /></p>
+<p>La figura siguiente ilustra los objetos importados al diagrama. Si las tablas importadas de la base de datos tienen claves ajenas definidas, éstas se representarán en el diagrama mediante relaciones de identificación o no identificación, según corresponda.</p>
+<p><img alt="" src="../../../_images/imported.png" /></p>
+<p><strong>Nota.</strong> Si las tablas importadas de la base de datos no tienen claves ajenas definidas, MySQL Workbench no podrá establecer relaciones entre ellas. Sin embargo, las columnas sí quedarán creadas. Para establecer las relaciones en el diagrama de forma manual utilizaremos el botón de creación de relaciones utilizando columnas existentes. En este proceso de creación de relaciones, primero seleccionaremos las columnas origen que establecen la referencia. Después seleccionaremos las columnas referenciadas o de destino de la <em>foreign key</em>. En el caso de relaciones 1:M esto se traduce en que primero seleccionaremos los atributos de la parte M y después seleccionaremos los atributos de la parte 1. Si en lugar de elegir la creación de relación entre columnas existentes, elegimos la creación de relación entre tablas, MySQL Workbench creará las tablas de relación y las claves ajenas automáticamente sin tener en cuenta las columnas existentes para ello previamente.</p>
+</section>
+</section>
+<section id="buenas-practicas-en-el-diseno-de-bases-de-datos">
+<h2>Buenas prácticas en el diseño de bases de datos<a class="headerlink" href="#buenas-practicas-en-el-diseno-de-bases-de-datos" title="Link to this heading">#</a></h2>
+<p>El diseño de bases de datos es una tarea crucial para asegurar el rendimiento y la mantenibilidad de una aplicación. A continuación, se presentan algunas buenas prácticas y recomendaciones para diseñar bases de datos de manera eficiente y evitar errores comunes.</p>
+<section id="nombres-de-tablas-y-columnas">
+<h3>Nombres de tablas y columnas<a class="headerlink" href="#nombres-de-tablas-y-columnas" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Utilizar nombres descriptivos y consistentes para tablas y columnas.</p></li>
+<li><p>Seguir un convenio de nombres claro y coherente (por ejemplo, <code class="docutils literal notranslate"><span class="pre">snake_case</span></code>, <code class="docutils literal notranslate"><span class="pre">camelCase</span></code>, …).</p></li>
+<li><p>Evitar el uso de palabras reservadas del SGBD como nombres de tablas o columnas.</p></li>
+</ul>
+</section>
+<section id="tipos-de-datos">
+<h3>Tipos de datos<a class="headerlink" href="#tipos-de-datos" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Seleccionar el tipo de datos adecuado para cada columna para optimizar el almacenamiento y el rendimiento.</p></li>
+<li><p>Evitar el uso de tipos de datos más grandes de lo necesario (por ejemplo, utilizar <code class="docutils literal notranslate"><span class="pre">INT</span></code> en lugar de <code class="docutils literal notranslate"><span class="pre">BIGINT</span></code> si los valores no superan el rango de <code class="docutils literal notranslate"><span class="pre">INT</span></code>).</p></li>
+<li><p>Utilizar tipos de datos específicos para fechas, horas y valores monetarios.</p></li>
+</ul>
+</section>
+<section id="uso-de-claves-primarias-y-ajenas">
+<h3>Uso de claves primarias y ajenas<a class="headerlink" href="#uso-de-claves-primarias-y-ajenas" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Definir claves primarias para cada tabla que identifiquen de manera única cada registro.</p></li>
+<li><p>Utilizar claves ajenas para establecer relaciones entre tablas y asegurar la integridad referencial.</p></li>
+<li><p>Evitar el uso de datos propensos a cambios como claves primarias (por ejemplo, números de teléfono, direcciones de correo electrónico).</p></li>
+</ul>
+</section>
+<section id="integridad-de-los-datos">
+<h3>Integridad de los datos<a class="headerlink" href="#integridad-de-los-datos" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Definir restricciones de integridad (por ejemplo, <code class="docutils literal notranslate"><span class="pre">NOT</span> <span class="pre">NULL</span></code>, <code class="docutils literal notranslate"><span class="pre">UNIQUE</span></code>, <code class="docutils literal notranslate"><span class="pre">CHECK</span></code>) para asegurar la validez de los datos.</p></li>
+<li><p>Utilizar transacciones para asegurar que las operaciones de múltiples pasos se completen de manera atómica.</p></li>
+<li><p>Implementar procedimientos de validación y limpieza de datos para mantener la calidad de los datos.</p></li>
+</ul>
+</section>
+<section id="indices">
+<h3>Índices<a class="headerlink" href="#indices" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Crear índices en columnas que se utilizan frecuentemente en cláusulas <code class="docutils literal notranslate"><span class="pre">WHERE</span></code>, <code class="docutils literal notranslate"><span class="pre">JOIN</span></code> y <code class="docutils literal notranslate"><span class="pre">ORDER</span> <span class="pre">BY</span></code>.</p></li>
+<li><p>Evitar la creación de demasiados índices, ya que pueden afectar el rendimiento de las operaciones de inserción, actualización y eliminación.</p></li>
+<li><p>Utilizar índices únicos para columnas que deben tener valores únicos.</p></li>
+</ul>
+</section>
+<section id="documentacion">
+<h3>Documentación<a class="headerlink" href="#documentacion" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Documentar el esquema de la base de datos, incluyendo la descripción de tablas, columnas, relaciones y restricciones.</p></li>
+<li><p>Mantener un registro de cambios en el esquema de la base de datos.</p></li>
+<li><p>Proporcionar ejemplos de consultas comunes y explicaciones sobre el uso de índices y optimización de consultas.</p></li>
+</ul>
+<p>Siguiendo estas buenas prácticas, se puede diseñar una base de datos eficiente, fácil de mantener para satisfacer las necesidades de una aplicación.</p>
+</section>
+</section>
+<section id="caso-de-estudio">
+<h2>Caso de estudio<a class="headerlink" href="#caso-de-estudio" title="Link to this heading">#</a></h2>
+<p>En este apartado se presenta un caso de estudio en el que se aplican los conceptos y técnicas descritos anteriormente para el diseño de una base de datos utilizando MySQL Workbench.</p>
+<section id="descripcion-del-problema">
+<h3>Descripción del problema<a class="headerlink" href="#descripcion-del-problema" title="Link to this heading">#</a></h3>
+<p>Nos han encargado crear una base de datos relacional para gestionar los atletas y sus resultados en las competiciones oficiales de atletismo. Contamos con los datos siguientes:</p>
+<ul class="simple">
+<li><p>De cada atleta se guarda un identificador, que es único en toda la base de datos, nombre, país de nacimiento, fecha de nacimiento, estatura y peso. También se guarda una lista de los distintos sponsors que le patrocinan.</p></li>
+<li><p>Cada atleta sólo puede estar federado en un único país. De cada país guardaremos su código ISO internacional de 3 letras, que es único en toda la base de datos, y su nombre.</p></li>
+<li><p>Se guardan los distintos campeonatos de la federación mundial de atletismo. De cada campeonato se guarda un identificador, que es único en toda la base de datos, nombre, fecha de inicio, fecha de fin, así como su país y ciudad de celebración.</p></li>
+<li><p>Se guardan las distintas competiciones deportivas de cada campeonato (p.e. 100 m lisos, 110 metros vallas, 400 m, lanzamiento de jabalina, 100 m estilos de natación, …). De cada competición se guarda un id, que es único en toda la base de datos, el deporte al que corresponde (p.e. carrera de atletismo, lanzamiento de jabalina, natación, …), la modalidad (p.e. 100 m lisos, 110 m vallas, 400 m, …) y la categoría (masculino o femenino).</p></li>
+<li><p>De cada competición deportiva se almacenan cada una de las series que se celebran. De cada serie se almacena un número de serie, que es único en toda la base de datos, fecha y hora.</p></li>
+<li><p>Se almacenan cada uno de los atletas inscritos a cada campeonato. A cada atleta inscrito en un campeonato se le asigna un dorsal para ese campeonato.</p></li>
+<li><p>También se almacena el puesto final y el tiempo o marca final de cada atleta en cada una de las competiciones deportivas, así como en cada una de las series en las que participa.</p></li>
+<li><p>La base de datos también almacenará los records de cada país en cada modalidad deportiva. Para cada record se guarda el deporte asociado, modalidad, marca o record, el campeonato en el que se obtuvo, un indicador de si es record olímpico, la categoría (masculino o femenino) y la persona atleta que lo obtuvo. No se guarda ningún identificador artificial ni generado para los records.</p></li>
+<li><p>Por último, en la ceremonia de inauguración de algunos campeonatos, se designa a una persona atleta como abanderada por país. Se almacenará este dato en la base de datos.</p></li>
+</ul>
+</section>
+<section id="diagrama-relacional-en-mysql-workbench">
+<h3>Diagrama relacional en MySQL Workbench<a class="headerlink" href="#diagrama-relacional-en-mysql-workbench" title="Link to this heading">#</a></h3>
+<p>A partir de la descripción del problema, obtenemos lo siguiente:</p>
+<ul>
+<li><p>Conjuntos de entidades fuertes: <code class="docutils literal notranslate"><span class="pre">Atleta</span></code>, <code class="docutils literal notranslate"><span class="pre">País</span></code>, <code class="docutils literal notranslate"><span class="pre">Campeonato</span></code>, <code class="docutils literal notranslate"><span class="pre">Competición</span></code> y <code class="docutils literal notranslate"><span class="pre">Serie</span></code></p></li>
+<li><p>Conjuntos de entidades débiles: <code class="docutils literal notranslate"><span class="pre">Record</span></code> respecto a <code class="docutils literal notranslate"><span class="pre">País</span></code></p></li>
+<li><p>Atributos de los conjuntos de entidades:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Atleta</span> <span class="pre">(id</span> <span class="pre">(PK),</span> <span class="pre">nombre,</span> <span class="pre">fechaNacimiento,</span> <span class="pre">estatura,</span> <span class="pre">peso)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">País</span> <span class="pre">(codigoISO</span> <span class="pre">(PK),</span> <span class="pre">nombre)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Campeonato</span> <span class="pre">(id</span> <span class="pre">(PK),</span> <span class="pre">nombre,</span> <span class="pre">fechaInicio,</span> <span class="pre">fechaFin,</span> <span class="pre">ciudad)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Competición</span> <span class="pre">(id</span> <span class="pre">(PK),</span> <span class="pre">deporte,</span> <span class="pre">modalidad,</span> <span class="pre">categoria)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Serie</span> <span class="pre">(numSerie</span> <span class="pre">(PK),</span> <span class="pre">fechaHora)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Record</span> <span class="pre">(deporte</span> <span class="pre">(PK),</span> <span class="pre">modalidad</span> <span class="pre">(PK),</span> <span class="pre">marca,</span> <span class="pre">olimpico,</span> <span class="pre">categoria</span> <span class="pre">(PK))</span></code></p></li>
+</ul>
+</li>
+<li><p>Atributos multivaluados: <code class="docutils literal notranslate"><span class="pre">Sponsor</span></code> respecto a <code class="docutils literal notranslate"><span class="pre">Atleta</span></code></p></li>
+<li><p>Relaciones:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Relación</p></th>
+<th class="head"><p>Cardinalidad</p></th>
+<th class="head"><p>Participantes</p></th>
+<th class="head"><p>Atributos</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NacidoEn</p></td>
+<td><p>M:1</p></td>
+<td><p>Atleta, País</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>FederadoEn</p></td>
+<td><p>M:1</p></td>
+<td><p>Atleta, País</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>InscritoEn</p></td>
+<td><p>M:N</p></td>
+<td><p>Atleta, Campeonato</p></td>
+<td><p>dorsal</p></td>
+</tr>
+<tr class="row-odd"><td><p>SeCelebraEn</p></td>
+<td><p>M:1</p></td>
+<td><p>Campeonato, País</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Tiene</p></td>
+<td><p>M:N</p></td>
+<td><p>Campeonato, Competición</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Incluye</p></td>
+<td><p>M:N</p></td>
+<td><p>Competición, Serie</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>CompiteEnSerie</p></td>
+<td><p>M:N</p></td>
+<td><p>Atleta, Serie</p></td>
+<td><p>puesto, tiempo</p></td>
+</tr>
+<tr class="row-odd"><td><p>CompiteEnCompetición</p></td>
+<td><p>M:N</p></td>
+<td><p>Atleta, Competición</p></td>
+<td><p>puestoFinal, tiempoFinal</p></td>
+</tr>
+<tr class="row-even"><td><p>ObtenidoPor</p></td>
+<td><p>M:1</p></td>
+<td><p>Record, Atleta</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>TieneRecord</p></td>
+<td><p>1:N</p></td>
+<td><p>País, Record</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>ObtenidoEn</p></td>
+<td><p>M:1</p></td>
+<td><p>Record, Competición</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Abanderado</p></td>
+<td><p>1:1:M</p></td>
+<td><p>Campeonato, Atleta, País</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+<p>A partir de esta descripción, podemos crear un diagrama en MySQL Workbench que represente la estructura de la base de datos.</p>
+<p><strong>Importante.</strong> Hay que tener en cuenta que MySQL Workbench crea automáticamente las claves ajenas y tablas de relación, con sus claves primarias y claves ajenas en el momento en que se definen las relaciones entre tablas. Para ello, habrá que seleccionar correctamente si se trata de una relación 1:1, M:N, una M:1 de identificación (como la que ocurre entre los conjuntos de entidades débiles con su fuerte), o una M:1 de no identificación (como la que ocurre en una relación 1:M entre conjuntos de entidades fuertes).</p>
+<p>Para ilustrar algunos de los puntos importantes, mostraremos algunas capturas de pantalla del proceso de diseño de la base de datos en MySQL Workbench.</p>
+<p>Comenzamos creando una tabla para el conjunto de entidades <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> con todos sus atributos. Como el atributo <code class="docutils literal notranslate"><span class="pre">sponsor</span></code> es multivaluado, lo almacenamos en una tabla independiente y creamos una relación 1:M de identificación entre <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> y <code class="docutils literal notranslate"><span class="pre">Sponsor</span></code>. La relación será de identificación porque la clave primaria de <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> se trasladará a <code class="docutils literal notranslate"><span class="pre">Sponsor</span></code> y formará parte de la clave primaria de <code class="docutils literal notranslate"><span class="pre">Sponsor</span></code>. En cuanto a la cardinalidad mínima, la establecemos a 0 para permitir que un atleta no tenga sponsors. Para cambiar esa cardinalidad y hacer que sea mínima, editamos la relación y desactivamos la casilla <code class="docutils literal notranslate"><span class="pre">Mandatory</span></code>.
+Para crear la relación 1:M de identificación, primero seleccionamos la tabla <code class="docutils literal notranslate"><span class="pre">Sponsor</span></code> (parte M) y después la tabla <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> (parte 1). La figura siguiente muestra la creación de la tabla <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> y la relación con la tabla <code class="docutils literal notranslate"><span class="pre">Sponsor</span></code>.</p>
+<p><img alt="" src="../../../_images/relacion1MidentificacionOpcional.png" /></p>
+<p>A continuación creamos la tabla para <code class="docutils literal notranslate"><span class="pre">País</span></code> y establecemos las relaciones con <code class="docutils literal notranslate"><span class="pre">Atleta</span></code>. Inicialmente, crearemos dos relaciones de no identificación, una para la relación <code class="docutils literal notranslate"><span class="pre">NacidoEn</span></code> y otra para la relación <code class="docutils literal notranslate"><span class="pre">FederadoEn</span></code>. Se trata de relaciones de no identificación porque no queremos que la clave primaria de <code class="docutils literal notranslate"><span class="pre">País</span></code> forme parte de la clave primaria de <code class="docutils literal notranslate"><span class="pre">Atleta</span></code>. Para crear la relación de no identificación, primero seleccionamos la tabla <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> (parte M) y después la tabla <code class="docutils literal notranslate"><span class="pre">País</span></code> (parte 1). En cuanto a la cardinalidad mínima de la relación, por un lado la establecemos a 1 con <code class="docutils literal notranslate"><span class="pre">País</span></code> para indicar que un atleta debe estar federado en un país y haber nacido en un país. Por otro lado, la establecemos a 0 con <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> para permitir que un país no tenga atletas federados o nacidos en él. La figura siguiente muestra la creación de la tabla <code class="docutils literal notranslate"><span class="pre">País</span></code> y las relaciones con la tabla <code class="docutils literal notranslate"><span class="pre">Atleta</span></code>.</p>
+<p><img alt="" src="../../../_images/nacidoEnFederadoEn.png" /></p>
+<p>Otra parte importante de la creación de este diagrama es la relacionada con el conjunto de entidades débiles <code class="docutils literal notranslate"><span class="pre">Record</span></code>. En este caso, la relación entre <code class="docutils literal notranslate"><span class="pre">Record</span></code> y <code class="docutils literal notranslate"><span class="pre">País</span></code> es de identificación, ya que la clave primaria de <code class="docutils literal notranslate"><span class="pre">País</span></code> se trasladará a <code class="docutils literal notranslate"><span class="pre">Record</span></code> y formará parte de la clave primaria de <code class="docutils literal notranslate"><span class="pre">Record</span></code>. Para la creación de la relación 1:M de identificación, primero seleccionamos la tabla <code class="docutils literal notranslate"><span class="pre">Record</span></code> (conjunto de entidades débiles al que le llegará la clave y está en el extremo <code class="docutils literal notranslate"><span class="pre">M</span></code>) y después la tabla <code class="docutils literal notranslate"><span class="pre">País</span></code> (conjunto de entidades fuertes del que depende y está en el extremo <code class="docutils literal notranslate"><span class="pre">1</span></code>). En cuanto a la cardinalidad mínima, la establecemos a 1 con <code class="docutils literal notranslate"><span class="pre">País</span></code> para indicar que un record debe estar asociado a un país y a 0 con <code class="docutils literal notranslate"><span class="pre">Record</span></code> para permitir que un país no tenga records asociados. La figura siguiente muestra la creación de la tabla <code class="docutils literal notranslate"><span class="pre">Record</span></code> y la relación con la tabla <code class="docutils literal notranslate"><span class="pre">País</span></code>.</p>
+<p><img alt="" src="../../../_images/record.png" /></p>
+<p>Para ilustrar la creación de una relación M:N ilustraremos la relación entre <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> y <code class="docutils literal notranslate"><span class="pre">Campeonato</span></code>. En este caso, la relación es de M:N porque un atleta puede estar inscrito en varios campeonatos y un campeonato puede tener varios atletas inscritos. Para crear la relación M:N, el orden en este caso no es importante. Como consecuencia de la relación M:N, se creará una tabla de relación <code class="docutils literal notranslate"><span class="pre">InscritoEn</span></code> que contendrá las claves primarias de <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> y <code class="docutils literal notranslate"><span class="pre">Campeonato</span></code>. Como esta relación además tiene atributos descriptivos (atributos de relación), en este caso el dorsal, éste se añadirá como columna en la tabla de relación. Desde el punto de vista de la cardinalidad mínima a la tabla de relación, la establecemos a 0 indicando que un atleta no tiene por qué estar inscrito en un campeonato y un campeonato no tiene por qué tener atletas inscritos. La figura siguiente muestra la creación de la relación M:N entre las tablas <code class="docutils literal notranslate"><span class="pre">Atleta</span></code> y <code class="docutils literal notranslate"><span class="pre">Campeonato</span></code>.</p>
+<p><img alt="" src="../../../_images/relacionMN.png" /></p>
+<p>Así, continuamos creando las tablas y relaciones necesarias para el resto de conjuntos de entidades y relaciones. La figura siguiente muestra el diagrama completo obtenido en MySQL Workbench.</p>
+<p><img alt="" src="../../../_images/diagramaCompeticionesAtletismo.png" /></p>
+</section>
+<section id="forward-engineering">
+<h3>Forward Engineering<a class="headerlink" href="#forward-engineering" title="Link to this heading">#</a></h3>
+<p>Una vez creado el diagrama en MySQL Workbench, podemos generar el script SQL para la creación de la base de datos. Otra opción es crear directamente la base de datos en un servidor MySQL a partir del diagrama. Sin embargo, antes de continuar debemos hacer un par de operaciones.</p>
+<p>En primer lugar, hay que cambiar el nombre del esquema, ya que por defecto es <code class="docutils literal notranslate"><span class="pre">mydb</span></code>. Para cambiar el nombre del esquema, nos situamos en la pestaña <code class="docutils literal notranslate"><span class="pre">MySQL</span> <span class="pre">Model</span></code>, y en la sección <code class="docutils literal notranslate"><span class="pre">Physical</span> <span class="pre">Schemas</span></code> cambiamos el nombre del esquema haciendo doble clic sobre el nombre de esquema actual (<code class="docutils literal notranslate"><span class="pre">mydb</span></code>). El nuevo nombre del esquema será <code class="docutils literal notranslate"><span class="pre">CompeticionesAtletismo</span></code>. La figura siguiente muestra el cambio de nombre del esquema. Si no se cambia el nombre del esquema, el script SQL generará la base de datos con el nombre <code class="docutils literal notranslate"><span class="pre">mydb</span></code> en lugar de <code class="docutils literal notranslate"><span class="pre">CompeticionesAtletismo</span></code>.</p>
+<p><img alt="" src="../../../_images/change_schema_name.png" /></p>
+<p>Otra operación a realizar es sobre la configuración de MySQL Workbench, ya que pueden producirse problemas en la generación del código SQL o en la operación de creación directa de la base de datos. El problema tiene su origen en que el código SQL que genera (y que intenta ejecutar en el servidor MySQL si nos decantamos por esta opción) incluye una opción en los índices relativos a su visibilidad. Esta opción no es soportada por versiones de MySQL anteriores a la 8.0, ni por MariaDB. Para evitar este tipo de problemas, indicaremos que la versión de MySQL de destino es la 5.7, una de las versiones más populares. Esto hará que el código generado sea compatible con versiones anteriores de MySQL y con MariaDB. Para ello, seleccionamos la opción <code class="docutils literal notranslate"><span class="pre">Edit</span> <span class="pre">|</span> <span class="pre">Preferences</span></code> del menú principal. A continuación, seleccionamos la opción <code class="docutils literal notranslate"><span class="pre">Modeling</span></code> y en la sección <code class="docutils literal notranslate"><span class="pre">MySQL</span></code> cambiamos la versión de MySQL a 5.7. La figura siguiente muestra la configuración de MySQL Workbench para la versión 5.7.</p>
+<p><img alt="" src="../../../_images/mysql_version.png" /></p>
+</section>
+<section id="generacion-del-script-sql">
+<h3>Generación del script SQL<a class="headerlink" href="#generacion-del-script-sql" title="Link to this heading">#</a></h3>
+<p>A partir del diagrama de MySQL Workbench, podemos generar el script SQL para la creación de la base de datos. Para ello, seleccionamos la opción <code class="docutils literal notranslate"><span class="pre">File</span> <span class="pre">|</span> <span class="pre">Export</span> <span class="pre">|</span> <span class="pre">Forward</span> <span class="pre">Engineer</span> <span class="pre">SQL</span> <span class="pre">CREATE</span> <span class="pre">Script...</span></code> del menú principal. A continuación, seleccionamos las opciones de exportación (p.e. si se quiere eliminar el esquema previo, si se desea omitir la creación de claves ajenas, …). La figura siguiente ilustra estas opciones y muestra que no activamos ninguna en este ejemplo. Especificaremos un nombre de archivo con las instrucciones SQL (p.e. <code class="docutils literal notranslate"><span class="pre">CompeticionesAtletismo.sql</span></code>).</p>
+<p><img alt="" src="../../../_images/export_options_competiciones.png" /></p>
+<p>En el paso siguiente seleccionamos los objetos a incluir en el script SQL. En este caso, seleccionamos todas las tablas del diagrama. La figura siguiente muestra la selección de los objetos a incluir en el script SQL.</p>
+<p><img alt="" src="../../../_images/export_objects_competiciones.png" /></p>
+<p>Finalmente, obtenemos el script SQL que podemos ejecutar en un servidor MySQL para crear la base de datos.</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="p">...</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="o">`</span><span class="n">CompeticionesAtletismo</span><span class="o">`</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">utf8</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="c1">-- (1)</span>
+<span class="n">USE</span><span class="w"> </span><span class="o">`</span><span class="n">CompeticionesAtletismo</span><span class="o">`</span><span class="w"> </span><span class="p">;</span>
+
+<span class="c1">-- -----------------------------------------------------</span>
+<span class="c1">-- Table `CompeticionesAtletismo`.`Pais`</span>
+<span class="c1">-- -----------------------------------------------------</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="o">`</span><span class="n">CompeticionesAtletismo</span><span class="o">`</span><span class="p">.</span><span class="o">`</span><span class="n">Pais</span><span class="o">`</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="o">`</span><span class="n">codigoISO</span><span class="o">`</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="o">`</span><span class="n">pais</span><span class="o">`</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">45</span><span class="p">)</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="o">`</span><span class="n">codigoISO</span><span class="o">`</span><span class="p">))</span>
+<span class="n">ENGINE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">InnoDB</span><span class="p">;</span>
+
+
+<span class="c1">-- -----------------------------------------------------</span>
+<span class="c1">-- Table `CompeticionesAtletismo`.`Atleta`</span>
+<span class="c1">-- -----------------------------------------------------</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="o">`</span><span class="n">CompeticionesAtletismo</span><span class="o">`</span><span class="p">.</span><span class="o">`</span><span class="n">Atleta</span><span class="o">`</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="o">`</span><span class="n">idAtleta</span><span class="o">`</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="n">AUTO_INCREMENT</span><span class="p">,</span>
+<span class="w">  </span><span class="o">`</span><span class="n">nombre</span><span class="o">`</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="o">`</span><span class="n">fechaNacimiento</span><span class="o">`</span><span class="w"> </span><span class="n">DATETIME</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="o">`</span><span class="n">estatura</span><span class="o">`</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="o">`</span><span class="n">peso</span><span class="o">`</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="o">`</span><span class="n">nacidoEn</span><span class="o">`</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="o">`</span><span class="n">federadoEn</span><span class="o">`</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="o">`</span><span class="n">idAtleta</span><span class="o">`</span><span class="p">),</span>
+<span class="w">  </span><span class="k">INDEX</span><span class="w"> </span><span class="o">`</span><span class="n">fk_Atleta_Pais1_idx</span><span class="o">`</span><span class="w"> </span><span class="p">(</span><span class="o">`</span><span class="n">nacidoEn</span><span class="o">`</span><span class="w"> </span><span class="k">ASC</span><span class="p">),</span><span class="w"> </span><span class="c1">-- (2)</span>
+<span class="w">  </span><span class="k">INDEX</span><span class="w"> </span><span class="o">`</span><span class="n">fk_Atleta_Pais2_idx</span><span class="o">`</span><span class="w"> </span><span class="p">(</span><span class="o">`</span><span class="n">federadoEn</span><span class="o">`</span><span class="w"> </span><span class="k">ASC</span><span class="p">),</span>
+<span class="w">  </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="o">`</span><span class="n">fk_Atleta_Pais1</span><span class="o">`</span>
+<span class="w">    </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="o">`</span><span class="n">nacidoEn</span><span class="o">`</span><span class="p">)</span>
+<span class="w">    </span><span class="k">REFERENCES</span><span class="w"> </span><span class="o">`</span><span class="n">CompeticionesAtletismo</span><span class="o">`</span><span class="p">.</span><span class="o">`</span><span class="n">Pais</span><span class="o">`</span><span class="w"> </span><span class="p">(</span><span class="o">`</span><span class="n">codigoISO</span><span class="o">`</span><span class="p">)</span>
+<span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">NO</span><span class="w"> </span><span class="n">ACTION</span>
+<span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">NO</span><span class="w"> </span><span class="n">ACTION</span><span class="p">,</span>
+<span class="w">  </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="o">`</span><span class="n">fk_Atleta_Pais2</span><span class="o">`</span>
+<span class="w">    </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="o">`</span><span class="n">federadoEn</span><span class="o">`</span><span class="p">)</span>
+<span class="w">    </span><span class="k">REFERENCES</span><span class="w"> </span><span class="o">`</span><span class="n">CompeticionesAtletismo</span><span class="o">`</span><span class="p">.</span><span class="o">`</span><span class="n">Pais</span><span class="o">`</span><span class="w"> </span><span class="p">(</span><span class="o">`</span><span class="n">codigoISO</span><span class="o">`</span><span class="p">)</span>
+<span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">NO</span><span class="w"> </span><span class="n">ACTION</span>
+<span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">NO</span><span class="w"> </span><span class="n">ACTION</span><span class="p">)</span>
+<span class="n">ENGINE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">InnoDB</span><span class="p">;</span>
+<span class="p">...</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Creación del esquema <code class="docutils literal notranslate"><span class="pre">CompeticionesAtletismo</span></code></p></li>
+<li><p>Si no se hubiera cambiado la versión de destino de MySQL a 5.7, el script SQL incluiría la visibilidad de los índices (p.e. <code class="docutils literal notranslate"><span class="pre">VISIBLE</span></code>). Como se ha indicado, esto podría producir errores en versiones anteriores de MySQL o en MariaDB.</p></li>
+</ol>
+<p><strong>Atención.</strong> Si no se hubiese cambiado el nombre de la base de datos, el script SQL generaría la base de datos con el nombre <code class="docutils literal notranslate"><span class="pre">mydb</span></code> en lugar de <code class="docutils literal notranslate"><span class="pre">CompeticionesAtletismo</span></code>.</p>
+</section>
+<section id="creacion-directa-de-la-base-de-datos">
+<h3>Creación directa de la base de datos<a class="headerlink" href="#creacion-directa-de-la-base-de-datos" title="Link to this heading">#</a></h3>
+<p>Si tenemos una conexión a un servidor MySQL, podemos crear directamente la base de datos a partir del diagrama en MySQL Workbench. Para ello, y tras haber cambiado el nombre del esquema a <code class="docutils literal notranslate"><span class="pre">CompeticionesAtletismo</span></code> (ver principio de la sección), seleccionamos la opción <code class="docutils literal notranslate"><span class="pre">Database</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Forward</span> <span class="pre">Engineer...</span></code> del menú principal. A continuación, seleccionamos la conexión a la base de datos y las opciones de exportación. Aparecerá el script SQL que se ejecutará en el servidor MySQL si continuamos adelante.
+Finalmente, MySQL Workbench creará la base de datos en el servidor MySQL con los objetos definidos en el diagrama. La figura siguiente muestra el paso de selección de la conexión a la base de datos.</p>
+<p><img alt="" src="../../../_images/forward_engineering_competiciones.png" /></p>
+<p>Tras esta opción se creará la base de datos en el servidor MySQL informando del éxito. La figura siguiente muestra el progreso satisfactorio de la creación de la base de datos.</p>
+<p><img alt="" src="../../../_images/forward_engineering_success.png" /></p>
+<p>Si ahora abrimos una conexión a la base de datos desde pantalla de inicio de MySQL Workbench, podremos ver los objetos creados. La figura siguiente muestra una captura de la base de datos creada en el servidor MySQL.</p>
+<p><img alt="" src="../../../_images/tablas_competiciones.png" /></p>
+</section>
+</section>
+<section id="migracion-de-una-base-de-datos-existente">
+<h2>Migración de una base de datos existente<a class="headerlink" href="#migracion-de-una-base-de-datos-existente" title="Link to this heading">#</a></h2>
+<p>En el caso de que tengamos una base de datos existente y queramos llevarla a MySQL, MySQL Workbench nos ayuda a realizar esa operación. La base de datos de origen no tiene por qué ser MySQL, puede ser cualquier otro SGBD. Es decir, podríamos usar el asistente de migración para migrar una base de datos SQL Server a MySQL. Pero también se puede migrar una base de datos de un servidor MySQL a otro servidor MySQL. En este caso vamos a migrar una base de datos de Microsoft Access a MySQL. Además, utilizaremos MySQL Workbench para que nos asista a crear el diagrama asociado. Para ello, necesitaremos tener acceso a la base de datos de origen y a la base de datos de destino. En este caso, la base de datos de origen es un archivo de Microsoft Access y la base de datos de destino es un servidor MySQL al que tengamos acceso. La base de datos de origen es la de datos académicos que se utilizó en un tutorial anterior. Está disponible en la carpeta de Recursos complementarios de Aula Virtual con el nombre de <code class="docutils literal notranslate"><span class="pre">Academica.accdb</span></code>.</p>
+<p><strong>Importante.</strong> Es importante contar con la versión 64 bits de Microsoft Access para poder acceder a la base de datos desde MySQL Workbench.</p>
+<p>La conexión a la base de datos de origen se realizará a través del driver ODBC (Open Database Connectivity). ODBC proporciona una capa de abstracción que permite a las aplicaciones acceder a bases de datos de forma independiente del SGBD. En el caso de Microsoft Access, el driver ODBC de Microsoft Access nos permitirá acceder a la base de datos de origen. Para ello, necesitaremos tener instalado el driver ODBC de Microsoft Access. En el caso de Windows, el driver ODBC de Microsoft Access viene instalado por defecto. Si no lo tuviéramos instalado, podríamos descargarlo de Microsoft.</p>
+<section id="creacion-de-la-entrada-dsn-para-la-base-de-datos-de-origen">
+<h3>Creación de la entrada DSN para la base de datos de origen<a class="headerlink" href="#creacion-de-la-entrada-dsn-para-la-base-de-datos-de-origen" title="Link to this heading">#</a></h3>
+<p>Comenzaremos el proceso de migración de la base de datos creando una entrada DSN para la base de datos de origen. Todo el proceso lo realizaremos mediante el Asistente de migración de MySQL Workbench. Para ello, seleccionamos la opción <code class="docutils literal notranslate"><span class="pre">Database</span> <span class="pre">|</span> <span class="pre">Migration</span> <span class="pre">Wizard</span> <span class="pre">...</span></code> del menú principal. Esto iniciará el asistente, que se muestra en la figura siguiente.</p>
+<p><img alt="" src="../../../_images/migration_wizard.png" /></p>
+<p>En el primer paso crearemos el DSN, invocando al <code class="docutils literal notranslate"><span class="pre">Administrador</span> <span class="pre">de</span> <span class="pre">origen</span> <span class="pre">de</span> <span class="pre">datos</span> <span class="pre">ODBC</span> <span class="pre">(64</span> <span class="pre">bits)</span></code> de Windows pulsando el botón <code class="docutils literal notranslate"><span class="pre">Open</span> <span class="pre">ODBC</span> <span class="pre">Administrator</span></code> en la parte inferior del asistente. Un DSN (Data Source Name) es una entrada de configuración que especifica la información necesaria para conectarse a una base de datos a través de un driver ODBC. En el caso de Microsoft Access, necesitaremos crear una entrada DSN para la base de datos de origen <code class="docutils literal notranslate"><span class="pre">Academica.accdb</span></code>. Para ello, desde el <code class="docutils literal notranslate"><span class="pre">Administrador</span> <span class="pre">de</span> <span class="pre">origen</span> <span class="pre">de</span> <span class="pre">datos</span> <span class="pre">ODBC</span> <span class="pre">(64</span> <span class="pre">bits)</span></code> de Windows de la figura siguiente seleccionamos la pestaña <code class="docutils literal notranslate"><span class="pre">DSN</span> <span class="pre">de</span> <span class="pre">usuario</span></code> y hacemos clic en el botón <code class="docutils literal notranslate"><span class="pre">Agregar...</span></code>.</p>
+<p><img alt="" src="../../../_images/administrador_odbc.png" /></p>
+<p>A continuación, seleccionamos el driver ODBC de Microsoft Access y hacemos clic en el botón <code class="docutils literal notranslate"><span class="pre">Finalizar</span></code>.</p>
+<p><img alt="" src="../../../_images/seleccion_driver.png" /></p>
+<p>En la ventana de configuración de la entrada DSN, especificamos un nombre para la entrada DSN (p.e. <code class="docutils literal notranslate"><span class="pre">Academica</span></code>) y la ruta al archivo de la base de datos de origen, tal y como muestra la figura siguiente.</p>
+<p><img alt="" src="../../../_images/configuracion_dsn.png" /></p>
+<p>Tras esto, la entrada DSN para la base de datos de origen estará creada, como muestra la figura siguiente. A partir de ahora, podremos utilizarla para conectarnos a la base de datos de origen desde cualquier aplicación que soporte ODBC. En nuestro caso, la utilizaremos para la migración de la base de datos de origen a MySQL con MySQL Workbench.</p>
+<p><img alt="" src="../../../_images/entrada_dsn.png" /></p>
+<p><strong>Consejo.</strong> Si la base de datos de Access está abierta en el momento de creación del DSN, es posible que se produzca un error al intentar conectarse a la base de datos de origen informando de <code class="docutils literal notranslate"><span class="pre">Directorio</span> <span class="pre">o</span> <span class="pre">ruta</span> <span class="pre">no</span> <span class="pre">válidos</span></code>. Para evitar este problema, la base de datos de Access debe estar cerrada antes de crear la entrada DSN.</p>
+</section>
+<section id="migracion-de-la-base-de-datos-de-origen-a-mysql">
+<h3>Migración de la base de datos de origen a MySQL<a class="headerlink" href="#migracion-de-la-base-de-datos-de-origen-a-mysql" title="Link to this heading">#</a></h3>
+<p>Una vez creada la entrada DSN para la base de datos de origen, volvemos al asistente de migración de MySQL Workbench para comenzar con el proceso en sí de migración de la base de datos. Comenzamos seleccionando la configuración de la base de datos de origen. En este caso consiste en la selección del SGBD de origen (<code class="docutils literal notranslate"><span class="pre">Microsoft</span> <span class="pre">Access</span></code>), del método de conexión (<code class="docutils literal notranslate"><span class="pre">ODBC</span> <span class="pre">Data</span> <span class="pre">Source</span></code>) y de la entrada DSN que acabamos de crear (<code class="docutils literal notranslate"><span class="pre">Academica</span></code>), tal y como muestra la figura siguiente.</p>
+<p><img alt="" src="../../../_images/configuracion_origen.png" /></p>
+<p><strong>Nota.</strong> Puedes encontrar información más detallada sobre este proceso en la <a class="reference external" href="https://dev.mysql.com/doc/workbench/en/wb-migration-database-access.html">documentación oficial de MySQL Workbench sobre la migración de bases de datos Microsoft Access con el Database Migration Wizard</a>.</p>
+<p>En el paso siguiente seleccionamos los parámetros de conexión del destino, en este caso un servidor MySQL. Para ello, seleccionamos el método de conexión (TCP/IP), el host (p.e. <code class="docutils literal notranslate"><span class="pre">localhost</span></code>), el puerto (p.e. <code class="docutils literal notranslate"><span class="pre">3306</span></code>), el usuario y la contraseña, tal y como muestra la figura siguiente. Si ya tuviéramos creada previamente una conexión a un servidor MySQL, podríamos seleccionarla en lugar de especificar los parámetros de conexión. La figura siguiente muestra la configuración del destino.</p>
+<p><img alt="" src="../../../_images/configuracion_destino.png" /></p>
+<p>A continuación, el asistente se conectará al sistema de origen, comprobará la conexión al sistema de destino y recuperará los objetos de la base de datos de origen. Si todo es correcto podremos continuar al paso siguiente en el que se obtendrán los objetos del sistema de destino, por si hubiera que realizar alguna adaptación. La figura siguiente muestra el resultado. A pesar de informar de un error, éste no es relevante y podemos continuar.</p>
+<p><img alt="" src="../../../_images/comprobacion_ingenieria_inversa.png" /></p>
+<p>En el paso siguiente, seleccionamos los objetos que queremos migrar. En este caso, seleccionamos todas las tablas de la base de datos de origen. La figura siguiente muestra la selección de los objetos a migrar.</p>
+<p><img alt="" src="../../../_images/seleccion_objetos.png" /></p>
+<p>Finalmente, el asistente generará el script SQL para la creación de la base de datos en MySQL y el asistente informará del proceso (pasos <code class="docutils literal notranslate"><span class="pre">Migration</span></code> y <code class="docutils literal notranslate"><span class="pre">Manual</span> <span class="pre">Editing</span></code> del asistente). En un paso posterior (<code class="docutils literal notranslate"><span class="pre">Target</span> <span class="pre">Creation</span> <span class="pre">Options</span></code>) se nos permitirá seleccionar las opciones de creación de la base de datos en MySQL (p.e. si se quiere crear un esquema nuevo, si se desea generar un archivo SQL, …). La figura siguiente muestra las opciones de creación de la base de datos en MySQL.</p>
+<p><img alt="" src="../../../_images/opciones_creacion_destino.png" /></p>
+<p>Tras esto, el asistente iniciará el proceso de migración de la base de datos de origen a MySQL. Una vez finalizado, se mostrará un informe con el resultado de la migración. La figura siguiente muestra el informe del progreso.</p>
+<p><img alt="" src="../../../_images/informe_migracion.png" /></p>
+<p>En el paso siguiente el asistente nos muestra todos los objetos que ha creado en el destino e informa que se han llevado a cabo con éxito. La figura siguiente muestra el resultado de la migración.</p>
+<p><img alt="" src="../../../_images/objetos_destino.png" /></p>
+<p>Finalmente, mostrará algunos pasos más informando que todo ha ido bien. Tras esto, podremos conectarnos a la base de datos de destino y ver los objetos creados. La figura siguiente muestra una captura de la base de datos creada en el servidor MySQL.</p>
+<p><img alt="" src="../../../_images/tablas_destino.png" /></p>
+</section>
+<section id="ingenieria-inversa">
+<h3>Ingeniería inversa<a class="headerlink" href="#ingenieria-inversa" title="Link to this heading">#</a></h3>
+<p>Tras realizar la migración, sería interesante obtener un diagrama de la base de datos de destino. Para ello, seleccionamos la opción <code class="docutils literal notranslate"><span class="pre">Database</span> <span class="pre">|</span> <span class="pre">Reverse</span> <span class="pre">Engineer...</span></code> del menú principal. A continuación, seleccionamos la conexión a la base de datos de destino y las opciones de importación. Se creará un diagrama de la base de datos de destino con todas las tablas que lo forman. Podemos apreciar que las tablas fueron llevadas correctamente de la base de datos MySQL al modelo. Sin embargo, en este caso no se crearon las relaciones entre las tablas. Esto se debe posiblemente a que las tablas de la base de datos de origen no tenían claves ajenas definidas. La figura siguiente muestra el diagrama de la base de datos de destino.</p>
+<p><strong>Importante.</strong> Las relaciones que se creen deben ser con la opción de crear relaciones entre columnas existentes. Si se selecciona la opción de crear relaciones entre tablas, se crearán las relaciones pero se añadirán las columnas de las claves ajenas a las tablas, lo que no es correcto, ya que en este caso las columnas de las claves ajenas ya existen en las tablas. Lo único que falta es la restricción de clave ajena y eso se realiza con la opción de crear relaciones entre columnas existentes.</p>
+<p><img alt="" src="../../../_images/diagrama_destino.png" /></p>
+<p>Para crear las relaciones entre las tablas, podemos hacerlo de forma manual utilizando el botón de creación de relaciones a partir de columnas existentes. En este proceso de creación de relaciones, primero seleccionaremos las columnas de la clave ajena y después seleccionaremos las columnas de la clave primaria a la que hacen referencia. Tras realizar este proceso, obtendremos un diagrama de la base de datos de destino con las relaciones entre las tablas. La figura siguiente muestra el diagrama de la base de datos de destino con las relaciones creadas.</p>
+<p><img alt="" src="../../../_images/diagrama_destino_relaciones.png" /></p>
+</section>
+<section id="sincronizacion-de-la-base-de-datos">
+<h3>Sincronización de la base de datos<a class="headerlink" href="#sincronizacion-de-la-base-de-datos" title="Link to this heading">#</a></h3>
+<p>Una vez creado el diagrama de la base de datos de destino, sería interesante sincronizarlo con la base de datos de destino para aplicar los cambios realizados en el diagrama a la base de datos. Este proceso es necesario porque hasta ahora se han realizado una serie de cambios en el modelo añadiendo las relaciones entre las tablas, y por tanto añadiendo las restricciones de clave ajena. Sin embargo, esta modificación ha ocurrido en el modelo pero no se ha trasladado a la base de datos de destino. Para ello realizaremos lo que se conoce como sincronización de la base de datos. El proceso de sincronización, como su nombre indica, sincroniza el modelo de la base de datos con la base de datos de destino. Es decir, por un lado, aplica los cambios realizados en el diagrama a la base de datos de destino; y por otro lado, si se han realizado cambios en la base de datos de destino, los aplica al diagrama.</p>
+<p>Para ello, con el modelo abierto, seleccionamos la opción <code class="docutils literal notranslate"><span class="pre">Database</span> <span class="pre">|</span> <span class="pre">Synchronize</span> <span class="pre">Model...</span></code> del menú principal. A continuación, seleccionamos la conexión a la base de datos de destino y las opciones de sincronización. Se aplicarán los cambios realizados en el diagrama a la base de datos de destino. La figura siguiente muestra el proceso de sincronización a realizar sobre la base de datos de destino (en concreto, en las tablas <code class="docutils literal notranslate"><span class="pre">Estudia</span></code>, <code class="docutils literal notranslate"><span class="pre">Imparte</span></code> y <code class="docutils literal notranslate"><span class="pre">Personal</span></code>).</p>
+<p><img alt="" src="../../../_images/sincronizacion.png" /></p>
+<p><strong>Nota.</strong> Los botones <code class="docutils literal notranslate"><span class="pre">Update</span> <span class="pre">Model</span></code>, <code class="docutils literal notranslate"><span class="pre">Ignore</span></code> y <code class="docutils literal notranslate"><span class="pre">Update</span> <span class="pre">Source</span></code> se usan para aplicar los cambios en el modelo desde la base de datos, ignorar los cambios en la base de datos o aplicar los cambios en la base de datos desde el modelo, respectivamente.</p>
+<p>Tras la sincronización, se mostrará una previsualización del script SQL generado para aplicar los cambios en la base de datos de destino. El script incluirá las instrucciones SQL para añadir las claves ajenas que faltan en la base de datos de destino. La figura siguiente muestra el script SQL generado.</p>
+<p><img alt="" src="../../../_images/script_sql_sincronizacion.png" /></p>
+<p>Finalmente, se aplicarán los cambios en la base de datos de destino. Tras esto, la base de datos de destino estará sincronizada con el diagrama y se habrán aplicado las relaciones entre las tablas. Si ahora comprobamos las propiedades de alguna de las claves ajenas de la base de datos de destino, veremos que se han creado correctamente. La figura siguiente muestra las propiedades de una clave ajena de la base de datos de destino.</p>
+<p><img alt="" src="../../../_images/clave_ajena_destino.png" /></p>
+<p>Esto finalizaría el proceso de migración de una base de datos de Microsoft Access a MySQL y la sincronización de la base de datos de destino con el diagrama. Ahora se contaría con la base de datos en MySQL, el modelo de la base de datos y la base de datos actualizada con las relaciones entre las tablas. Y tanto el modelo como la base de datos estarían sincronizados.</p>
+</section>
+</section>
+<section id="conclusiones">
+<h2>Conclusiones<a class="headerlink" href="#conclusiones" title="Link to this heading">#</a></h2>
+<p>MySQL Workbench es una herramienta unificada para diseñadores, programadores y administradores de bases de datos MySQL. Permite diseñar, generar y gestionar bases de datos mediante una interfaz gráfica sencilla e intuitiva. Con MySQL Workbench se pueden crear diagramas relacionales, obtener el código SQL para la creación de la base de datos a partir de diagramas relacionales, hacer ingeniería directa e inversa, y conectar a servidores MySQL. En este tutorial se han presentado las tareas principales en MySQL Workbench y se han descrito buenas prácticas en el diseño de bases de datos. Se ha incluido un caso de estudio en el que se ha aplicado el diseño de una base de datos para gestionar atletas y competiciones de atletismo. Asimismo, se ha mostrado cómo migrar una base de datos de Microsoft Access a MySQL y cómo sincronizar la base de datos de destino con el diagrama de la base de datos. En resumen, MySQL Workbench es una herramienta muy útil para estudiantes de bases de datos y profesionales que deseen aprender a utilizar MySQL Workbench para el diseño de bases de datos.</p>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/Labs/Lab02"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../Lab01/actividad.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">Lab 01. Actividad. Aplicación de gestión de una biblioteca</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="actividad.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-de-mysql-workbench">Descripción de MySQL Workbench</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tareas-principales-en-mysql-workbench">Tareas principales en MySQL Workbench</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-diagramas">Creación de diagramas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conexion-a-un-servidor-mysql">Conexión a un servidor MySQL</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ingenieria-directa-e-ingenieria-inversa">Ingeniería directa e ingeniería inversa</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generacion-de-scripts-sql-de-creacion-de-bases-de-datos">Generación de scripts SQL de creación de bases de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-la-base-de-datos-a-partir-del-diagrama-de-workbench">Creación de la base de datos a partir del diagrama de Workbench</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-del-esquema-workbench-a-partir-de-una-base-de-datos-existente">Creación del esquema Workbench a partir de una base de datos existente</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#buenas-practicas-en-el-diseno-de-bases-de-datos">Buenas prácticas en el diseño de bases de datos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nombres-de-tablas-y-columnas">Nombres de tablas y columnas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tipos-de-datos">Tipos de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uso-de-claves-primarias-y-ajenas">Uso de claves primarias y ajenas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integridad-de-los-datos">Integridad de los datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#indices">Índices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#documentacion">Documentación</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caso-de-estudio">Caso de estudio</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-del-problema">Descripción del problema</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diagrama-relacional-en-mysql-workbench">Diagrama relacional en MySQL Workbench</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forward-engineering">Forward Engineering</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generacion-del-script-sql">Generación del script SQL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-directa-de-la-base-de-datos">Creación directa de la base de datos</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#migracion-de-una-base-de-datos-existente">Migración de una base de datos existente</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-la-entrada-dsn-para-la-base-de-datos-de-origen">Creación de la entrada DSN para la base de datos de origen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#migracion-de-la-base-de-datos-de-origen-a-mysql">Migración de la base de datos de origen a MySQL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ingenieria-inversa">Ingeniería inversa</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sincronizacion-de-la-base-de-datos">Sincronización de la base de datos</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusiones">Conclusiones</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

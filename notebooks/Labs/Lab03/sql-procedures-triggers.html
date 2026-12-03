@@ -1,0 +1,891 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lab 03. Actividad. Procedimientos almacenados y triggers &#8212; Bases de datos</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=3b0a4402" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/Labs/Lab03/sql-procedures-triggers';</script>
+    <link rel="index" title="Índice" href="../../../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../../../search.html" />
+    <link rel="next" title="Lab 04. Creación de una API REST para MySQL con FastAPI" href="../Lab04/lab04.html" />
+    <link rel="prev" title="Lab 03. Actividad. Consultas SQL" href="sql-consultas.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/di.png" class="logo__image only-light" alt="Bases de datos - Home"/>
+    <script>document.write(`<img src="../../../_static/di.png" class="logo__image only-dark" alt="Bases de datos - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Búsqueda</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Bases de datos
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Antes de comenzar</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Lab00/entorno.html">Lab 00. Configuración del entorno de trabajo</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo docente</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema1/tema1.html">Tema 1. Introducción a las bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema2/tema2.html">Tema 2. Modelado conceptual de bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema3/tema3.html">Tema 3. Modelo relacional</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Docs/Tema4/tema4.html">Tema 4. Lenguajes de consulta: SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Docs/Tema4/sql-tutorial.html">Tutorial interactivo de SQL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema5/tema5.html">Tema 5. Diseño de bases de datos relacionales mediante normalización</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema6/tema6.html">Tema 6. Transacciones y seguridad</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo de trabajo</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab01/lab01.html">Lab 01. Desarrollo de bases de datos con Microsoft Access</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab01/actividad.html">Lab 01. Actividad. Aplicación de gestión de una biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab02/lab02.html">Lab 02. Diseño de bases de datos con MySQL Workbench</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab02/actividad.html">Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="lab03.html">Lab 03. SQL</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="sql-consultas.html">Lab 03. Actividad. Consultas SQL</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Lab 03. Actividad. Procedimientos almacenados y triggers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../Lab04/lab04.html">Lab 04. Creación de una API REST para MySQL con FastAPI</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Licencia</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../LICENSE.html">Licencia</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/ualmtorres/AsignaturaBasesDeDatosJupyter" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Repositorio de origen"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/notebooks/Labs/Lab03/sql-procedures-triggers.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lab 03. Actividad. Procedimientos almacenados y triggers</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuracion-del-entorno">Configuración del entorno</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-la-base-de-datos">Creación de la base de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conexion-con-la-extension-sql">Conexión con la extensión SQL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#esquema-de-la-base-de-datos">Esquema de la base de datos</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#procedimientos-triggers-y-eventos-en-notebooks">Procedimientos, triggers y eventos en notebooks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicios">Ejercicios</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-1">Ejercicio 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-2">Ejercicio 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-3">Ejercicio 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-4">Ejercicio 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-5">Ejercicio 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-6">Ejercicio 6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-7">Ejercicio 7</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-8">Ejercicio 8</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-9">Ejercicio 9</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-10">Ejercicio 10</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entrega-de-la-practica">Entrega de la práctica</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab-03-actividad-procedimientos-almacenados-y-triggers">
+<h1>Lab 03. Actividad. Procedimientos almacenados y triggers<a class="headerlink" href="#lab-03-actividad-procedimientos-almacenados-y-triggers" title="Link to this heading">#</a></h1>
+<p>Manuel Torres</p>
+<p>Bases de datos. Grado en Ingeniería Informática. Universidad de Almería</p>
+<hr class="docutils" />
+<p>En esta actividad se plantean una serie de operaciones sobre una base de datos de una biblioteca para dotarla de comportamiento. Se trabajará con procedimientos almacenados y <em>triggers</em>.</p>
+<p><strong>Objetivos</strong></p>
+<ul class="simple">
+<li><p>Añadir comportamiento a una base de datos en SQL.</p></li>
+<li><p>Familiarizarse con la sintaxis de SQL para procedimientos almacenados y <em>triggers</em>.</p></li>
+<li><p>Crear procedimientos almacenados en SQL.</p></li>
+<li><p>Crear <em>triggers</em> en SQL.</p></li>
+<li><p>Añadir restricciones a tablas en SQL.</p></li>
+<li><p>Aprender a crear trabajos programados en SQL.</p></li>
+</ul>
+<section id="configuracion-del-entorno">
+<h2>Configuración del entorno<a class="headerlink" href="#configuracion-del-entorno" title="Link to this heading">#</a></h2>
+<p>Este notebook está pensado para ejecutarse en el entorno Docker de la asignatura (ver <a class="reference internal" href="../Lab00/entorno.html"><span class="std std-doc">Lab 00. Configuración del entorno de trabajo</span></a>). Si usas otro servidor MySQL (por ejemplo, el de XAMPP), cambia los datos de conexión de la celda siguiente.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Datos de conexión al servidor MySQL</span>
+<span class="n">HOST</span> <span class="o">=</span> <span class="s2">&quot;mysql&quot;</span>       <span class="c1"># &quot;localhost&quot; si MySQL se ejecuta en tu equipo fuera de Docker</span>
+<span class="n">USUARIO</span> <span class="o">=</span> <span class="s2">&quot;bd&quot;</span>
+<span class="n">PASSWORD</span> <span class="o">=</span> <span class="s2">&quot;bd&quot;</span>
+<span class="n">URL</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;mysql+pymysql://</span><span class="si">{</span><span class="n">USUARIO</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">PASSWORD</span><span class="si">}</span><span class="s2">@</span><span class="si">{</span><span class="n">HOST</span><span class="si">}</span><span class="s2">:3306/PrestamosBiblioteca&quot;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="creacion-de-la-base-de-datos">
+<h3>Creación de la base de datos<a class="headerlink" href="#creacion-de-la-base-de-datos" title="Link to this heading">#</a></h3>
+<p>La base de datos <code class="docutils literal notranslate"><span class="pre">PrestamosBiblioteca</span></code> se crea con el script <code class="docutils literal notranslate"><span class="pre">data/biblioteca-schema.sql</span></code> y se rellena con <code class="docutils literal notranslate"><span class="pre">data/biblioteca-datos.sql</span></code>. La función <code class="docutils literal notranslate"><span class="pre">ejecutar_script</span></code> envía un script SQL completo al servidor. Puedes volver a ejecutar esta celda siempre que quieras dejar la base de datos en su estado inicial.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pymysql</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pymysql.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CLIENT</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ejecutar_script</span><span class="p">(</span><span class="n">ruta</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Ejecuta en el servidor MySQL un script SQL con varias sentencias.&quot;&quot;&quot;</span>
+    <span class="n">sql</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">ruta</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+    <span class="n">con</span> <span class="o">=</span> <span class="n">pymysql</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="n">HOST</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">USUARIO</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="n">PASSWORD</span><span class="p">,</span> <span class="n">charset</span><span class="o">=</span><span class="s2">&quot;utf8mb4&quot;</span><span class="p">,</span>
+                          <span class="n">client_flag</span><span class="o">=</span><span class="n">CLIENT</span><span class="o">.</span><span class="n">MULTI_STATEMENTS</span><span class="p">,</span> <span class="n">autocommit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">con</span><span class="p">,</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span> <span class="k">as</span> <span class="n">cur</span><span class="p">:</span>
+        <span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">)</span>
+        <span class="k">while</span> <span class="n">cur</span><span class="o">.</span><span class="n">nextset</span><span class="p">():</span>
+            <span class="k">pass</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Script ejecutado: </span><span class="si">{</span><span class="n">ruta</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<span class="n">ejecutar_script</span><span class="p">(</span><span class="s2">&quot;data/biblioteca-schema.sql&quot;</span><span class="p">)</span>
+<span class="n">ejecutar_script</span><span class="p">(</span><span class="s2">&quot;data/biblioteca-datos.sql&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="conexion-con-la-extension-sql">
+<h3>Conexión con la extensión SQL<a class="headerlink" href="#conexion-con-la-extension-sql" title="Link to this heading">#</a></h3>
+<p>Cargamos la extensión <code class="docutils literal notranslate"><span class="pre">jupysql</span></code> y nos conectamos a la base de datos a través de un motor (<em>engine</em>) de SQLAlchemy creado con la URI de conexión. A partir de aquí, cualquier celda que empiece por <code class="docutils literal notranslate"><span class="pre">%%sql</span></code> se envía directamente a MySQL.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_engine</span>
+
+<span class="o">%</span><span class="n">load_ext</span> <span class="n">sql</span>
+<span class="o">%</span><span class="n">config</span> <span class="n">SqlMagic</span><span class="o">.</span><span class="n">displaylimit</span> <span class="o">=</span> <span class="mi">50</span>
+
+<span class="n">engine</span> <span class="o">=</span> <span class="n">create_engine</span><span class="p">(</span><span class="n">URL</span><span class="p">)</span>
+<span class="o">%</span><span class="n">sql</span> <span class="n">engine</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="esquema-de-la-base-de-datos">
+<h3>Esquema de la base de datos<a class="headerlink" href="#esquema-de-la-base-de-datos" title="Link to this heading">#</a></h3>
+<p><img alt="Esquema de la base de datos de la biblioteca" src="../../../_images/biblioteca-schema.png" /></p>
+</section>
+</section>
+<section id="procedimientos-triggers-y-eventos-en-notebooks">
+<h2>Procedimientos, triggers y eventos en notebooks<a class="headerlink" href="#procedimientos-triggers-y-eventos-en-notebooks" title="Link to this heading">#</a></h2>
+<p>En MySQL Workbench o en el cliente <code class="docutils literal notranslate"><span class="pre">mysql</span></code> es necesario cambiar el delimitador (<code class="docutils literal notranslate"><span class="pre">DELIMITER</span> <span class="pre">//</span></code>) antes de crear un procedimiento o un <em>trigger</em>, porque su cuerpo contiene varias sentencias terminadas en <code class="docutils literal notranslate"><span class="pre">;</span></code>. <strong>En este notebook no hace falta</strong>: cada celda <code class="docutils literal notranslate"><span class="pre">%%sql</span></code> envía al servidor el bloque <code class="docutils literal notranslate"><span class="pre">CREATE</span> <span class="pre">PROCEDURE</span> <span class="pre">...</span> <span class="pre">BEGIN</span> <span class="pre">...</span> <span class="pre">END</span></code> completo. Por tanto:</p>
+<ul class="simple">
+<li><p>No uses <code class="docutils literal notranslate"><span class="pre">DELIMITER</span></code> en las celdas.</p></li>
+<li><p>Escribe cada <code class="docutils literal notranslate"><span class="pre">CREATE</span> <span class="pre">PROCEDURE</span></code>, <code class="docutils literal notranslate"><span class="pre">CREATE</span> <span class="pre">TRIGGER</span></code> o <code class="docutils literal notranslate"><span class="pre">CREATE</span> <span class="pre">EVENT</span></code> en su propia celda.</p></li>
+<li><p>Si quieres poder reejecutar la celda, puedes eliminar antes el objeto con <code class="docutils literal notranslate"><span class="pre">DROP</span> <span class="pre">PROCEDURE</span> <span class="pre">IF</span> <span class="pre">EXISTS</span> <span class="pre">...</span></code> (o <code class="docutils literal notranslate"><span class="pre">DROP</span> <span class="pre">TRIGGER</span></code>/<code class="docutils literal notranslate"><span class="pre">DROP</span> <span class="pre">EVENT</span></code>) en la misma celda.</p></li>
+</ul>
+<p>Cuando un procedimiento o un <em>trigger</em> lanza un error con <code class="docutils literal notranslate"><span class="pre">SIGNAL</span></code>, la celda termina con un error que muestra el mensaje. En las comprobaciones del ejercicio 10 algunos errores son precisamente el resultado esperado.</p>
+</section>
+<section id="ejercicios">
+<h2>Ejercicios<a class="headerlink" href="#ejercicios" title="Link to this heading">#</a></h2>
+<section id="ejercicio-1">
+<h3>Ejercicio 1<a class="headerlink" href="#ejercicio-1" title="Link to this heading">#</a></h3>
+<p>Crear un trabajo denominado <code class="docutils literal notranslate"><span class="pre">VerificarSanciones</span></code>. El trabajo estará programado para que se ejecute diariamente a las 00:01:00 para verificar y actualizar las sanciones de los usuarios. El evento programado se denominará <code class="docutils literal notranslate"><span class="pre">VerificarSancionesDiarias</span></code>. El trabajo programado debe actualizar la tabla <code class="docutils literal notranslate"><span class="pre">Usuario</span></code> si hay sanciones activas que deban ser levantadas si la fecha de sanción ha expirado.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-2">
+<h3>Ejercicio 2<a class="headerlink" href="#ejercicio-2" title="Link to this heading">#</a></h3>
+<p>Crear un <em>trigger</em> denominado <code class="docutils literal notranslate"><span class="pre">BeforeInsertResena</span></code>. El <em>trigger</em> debe impedir la creación de una reseña si no consta en el histórico de préstamos ningún registro que indique que el usuario tuvo prestado un ejemplar de ese libro.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-3">
+<h3>Ejercicio 3<a class="headerlink" href="#ejercicio-3" title="Link to this heading">#</a></h3>
+<p>Crear un <em>trigger</em> denominado <code class="docutils literal notranslate"><span class="pre">BeforeReservation</span></code>. El <em>trigger</em> debe evitar que un usuario realice más de tres reservas simultáneas. Para ello el <em>trigger</em> debe:</p>
+<ul class="simple">
+<li><p>Verificar si el usuario ha alcanzado el límite de reservas.</p></li>
+<li><p>Si el usuario ha alcanzado el límite, lanzar un error.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-4">
+<h3>Ejercicio 4<a class="headerlink" href="#ejercicio-4" title="Link to this heading">#</a></h3>
+<p>Crear un procedimiento almacenado denominado <code class="docutils literal notranslate"><span class="pre">RealizarPrestamo</span></code>. El procedimiento debe permitir a un usuario realizar un préstamo. Para ello, el procedimiento debe:</p>
+<ul class="simple">
+<li><p>Verificar que el usuario no tenga sanciones activas.</p></li>
+<li><p>Verificar que el ejemplar esté disponible.</p></li>
+<li><p>Registrar el préstamo en la tabla <code class="docutils literal notranslate"><span class="pre">Prestamo</span></code>.</p></li>
+<li><p>Actualizar el estado del ejemplar a <code class="docutils literal notranslate"><span class="pre">Prestado</span></code>.</p></li>
+<li><p>Eliminarlo de reservas si estaba reservado.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-5">
+<h3>Ejercicio 5<a class="headerlink" href="#ejercicio-5" title="Link to this heading">#</a></h3>
+<p>Crear un procedimiento almacenado denominado <code class="docutils literal notranslate"><span class="pre">DevolverLibro</span></code>. El procedimiento debe permitir registrar la devolución de un libro. Para ello el procedimiento debe:</p>
+<ul class="simple">
+<li><p>Verificar que el ejemplar esté prestado.</p></li>
+<li><p>Eliminar el préstamo de la tabla <code class="docutils literal notranslate"><span class="pre">Prestamo</span></code>.</p></li>
+<li><p>Actualizar el estado del ejemplar a <code class="docutils literal notranslate"><span class="pre">Disponible</span></code>.</p></li>
+<li><p>Añadir una entrada en la tabla <code class="docutils literal notranslate"><span class="pre">HistorialPrestamos</span></code>.</p></li>
+<li><p>Actualizar la tabla <code class="docutils literal notranslate"><span class="pre">Usuario</span></code> si el libro fue devuelto con retraso.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-6">
+<h3>Ejercicio 6<a class="headerlink" href="#ejercicio-6" title="Link to this heading">#</a></h3>
+<p>Modificar:</p>
+<ul class="simple">
+<li><p>La tabla <code class="docutils literal notranslate"><span class="pre">Resena</span></code> para asegurar que la valoración esté entre 1 y 5.</p></li>
+<li><p>La tabla <code class="docutils literal notranslate"><span class="pre">Prestamo</span></code> para evitar que se inserten préstamos con fecha de devolución anterior a la fecha de préstamo.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-7">
+<h3>Ejercicio 7<a class="headerlink" href="#ejercicio-7" title="Link to this heading">#</a></h3>
+<p>Actualizar los datos de ejemplar. Todos los libros con estado <code class="docutils literal notranslate"><span class="pre">Prestado</span></code> y <code class="docutils literal notranslate"><span class="pre">Reservado</span></code> deben ser actualizados a <code class="docutils literal notranslate"><span class="pre">Disponible</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-8">
+<h3>Ejercicio 8<a class="headerlink" href="#ejercicio-8" title="Link to this heading">#</a></h3>
+<p>Eliminar todos los datos de las tablas <code class="docutils literal notranslate"><span class="pre">Prestamo</span></code>, <code class="docutils literal notranslate"><span class="pre">HistorialPrestamos</span></code> y <code class="docutils literal notranslate"><span class="pre">Resena</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-9">
+<h3>Ejercicio 9<a class="headerlink" href="#ejercicio-9" title="Link to this heading">#</a></h3>
+<p>Actualizar la tabla <code class="docutils literal notranslate"><span class="pre">Usuario</span></code> para establecer:</p>
+<ul class="simple">
+<li><p>La fecha de sanción del usuario 1 a <code class="docutils literal notranslate"><span class="pre">2025-01-01</span> <span class="pre">10:00:00</span></code> (una sanción ya vencida).</p></li>
+<li><p>La fecha de sanción del usuario 4 a una fecha futura, por ejemplo un año a partir de hoy (<code class="docutils literal notranslate"><span class="pre">DATE_ADD(NOW(),</span> <span class="pre">INTERVAL</span> <span class="pre">1</span> <span class="pre">YEAR)</span></code>), para que su sanción siga activa.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-10">
+<h3>Ejercicio 10<a class="headerlink" href="#ejercicio-10" title="Link to this heading">#</a></h3>
+<p>Realizar las siguientes comprobaciones, cada una en su celda:</p>
+<p><strong>10.1.</strong> Ejecutar el trabajo programado para verificar sanciones. Debería eliminar la sanción del usuario 1, pero no la del usuario 4.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>10.2.</strong> Intentar devolver el libro con id <code class="docutils literal notranslate"><span class="pre">INV001</span></code> para el usuario 1. Esto debería provocar un error informando que el ejemplar no está prestado.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>10.3.</strong> Intentar realizar un préstamo del libro <code class="docutils literal notranslate"><span class="pre">INV001</span></code> al usuario 4. Esto debería devolver un error informando que el usuario está sancionado y no se le pueden prestar libros.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>10.4.</strong> Realizar un préstamo del libro <code class="docutils literal notranslate"><span class="pre">INV001</span></code> al usuario 1. Esto debería funcionar correctamente insertando un préstamo en la tabla <code class="docutils literal notranslate"><span class="pre">Prestamo</span></code>, actualizando el estado del ejemplar a <code class="docutils literal notranslate"><span class="pre">Prestado</span></code> y eliminando la reserva que existía.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>10.5.</strong> Intentar realizar un préstamo del libro <code class="docutils literal notranslate"><span class="pre">INV001</span></code> al usuario 2. Esto debería devolver un error informando que el ejemplar no está disponible para préstamo.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>10.6.</strong> Devolver el libro <code class="docutils literal notranslate"><span class="pre">INV001</span></code> del usuario 1. Esto debería funcionar correctamente eliminando el préstamo de la tabla <code class="docutils literal notranslate"><span class="pre">Prestamo</span></code>, actualizando el estado del ejemplar a <code class="docutils literal notranslate"><span class="pre">Disponible</span></code> y añadiendo una entrada en <code class="docutils literal notranslate"><span class="pre">HistorialPrestamos</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>10.7.</strong> Insertar una reseña para el libro 1 y el usuario 1. Esto debería funcionar correctamente ya que el usuario ha tenido un préstamo de ese libro.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>10.8.</strong> Intentar insertar una reseña para el libro 1 y el usuario 2. Esto debería devolver un error informando que el usuario no ha tenido un préstamo de ese libro.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>10.9.</strong> Insertar una reserva para el libro 3 y el usuario 2. Esto debería funcionar correctamente. Contaba con una reserva inicial y con esta tendría dos reservas.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>10.10.</strong> Insertar una reserva para el libro 4 y el usuario 2. Esto debería funcionar correctamente. Con esta reserva el usuario alcanzaría el límite de 3 reservas.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>10.11.</strong> Insertar una reserva para el libro 5 y el usuario 2. Esto debería devolver un error informando que el usuario ha alcanzado el límite de reservas.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">sql</span>
+<span class="o">--</span> <span class="n">Escribe</span> <span class="n">aquí</span> <span class="n">tu</span> <span class="n">solución</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="entrega-de-la-practica">
+<h2>Entrega de la práctica<a class="headerlink" href="#entrega-de-la-practica" title="Link to this heading">#</a></h2>
+<p>Se entregará este notebook con los ejercicios resueltos y ejecutados, con el nombre <code class="docutils literal notranslate"><span class="pre">&lt;apellido1&gt;&lt;apellido2&gt;&lt;nombre&gt;_biblioteca_procedures_triggers.ipynb</span></code>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/Labs/Lab03"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="sql-consultas.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">Lab 03. Actividad. Consultas SQL</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../Lab04/lab04.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Lab 04. Creación de una API REST para MySQL con FastAPI</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuracion-del-entorno">Configuración del entorno</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-la-base-de-datos">Creación de la base de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conexion-con-la-extension-sql">Conexión con la extensión SQL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#esquema-de-la-base-de-datos">Esquema de la base de datos</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#procedimientos-triggers-y-eventos-en-notebooks">Procedimientos, triggers y eventos en notebooks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicios">Ejercicios</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-1">Ejercicio 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-2">Ejercicio 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-3">Ejercicio 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-4">Ejercicio 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-5">Ejercicio 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-6">Ejercicio 6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-7">Ejercicio 7</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-8">Ejercicio 8</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-9">Ejercicio 9</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicio-10">Ejercicio 10</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entrega-de-la-practica">Entrega de la práctica</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

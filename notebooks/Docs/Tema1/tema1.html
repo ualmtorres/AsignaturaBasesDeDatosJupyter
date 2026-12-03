@@ -1,0 +1,1132 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Tema 1. Introducción a las bases de datos &#8212; Bases de datos</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=3b0a4402" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/Docs/Tema1/tema1';</script>
+    <link rel="index" title="Índice" href="../../../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../../../search.html" />
+    <link rel="next" title="Tema 2. Modelado conceptual de bases de datos" href="../Tema2/tema2.html" />
+    <link rel="prev" title="Lab 00. Configuración del entorno de trabajo" href="../../Labs/Lab00/entorno.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/di.png" class="logo__image only-light" alt="Bases de datos - Home"/>
+    <script>document.write(`<img src="../../../_static/di.png" class="logo__image only-dark" alt="Bases de datos - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Búsqueda</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Bases de datos
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Antes de comenzar</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Labs/Lab00/entorno.html">Lab 00. Configuración del entorno de trabajo</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo docente</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Tema 1. Introducción a las bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tema2/tema2.html">Tema 2. Modelado conceptual de bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tema3/tema3.html">Tema 3. Modelo relacional</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Tema4/tema4.html">Tema 4. Lenguajes de consulta: SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Tema4/sql-tutorial.html">Tutorial interactivo de SQL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tema5/tema5.html">Tema 5. Diseño de bases de datos relacionales mediante normalización</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tema6/tema6.html">Tema 6. Transacciones y seguridad</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo de trabajo</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Labs/Lab01/lab01.html">Lab 01. Desarrollo de bases de datos con Microsoft Access</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Labs/Lab01/actividad.html">Lab 01. Actividad. Aplicación de gestión de una biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Labs/Lab02/lab02.html">Lab 02. Diseño de bases de datos con MySQL Workbench</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Labs/Lab02/actividad.html">Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Labs/Lab03/lab03.html">Lab 03. SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Labs/Lab03/sql-consultas.html">Lab 03. Actividad. Consultas SQL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Labs/Lab03/sql-procedures-triggers.html">Lab 03. Actividad. Procedimientos almacenados y triggers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Labs/Lab04/lab04.html">Lab 04. Creación de una API REST para MySQL con FastAPI</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Licencia</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../LICENSE.html">Licencia</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/ualmtorres/AsignaturaBasesDeDatosJupyter" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Repositorio de origen"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/notebooks/Docs/Tema1/tema1.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Tema 1. Introducción a las bases de datos</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bases-de-datos-y-sgbd">1. Bases de datos y SGBD</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#las-bases-de-datos-estan-en-todas-partes">1.1 Las bases de datos están en todas partes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#datos-bases-de-datos-y-sgbd">1.2 Datos, bases de datos y SGBD</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones-de-un-sgbd">1.3 Funciones de un SGBD</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sistema-de-bases-de-datos">1.4 Sistema de bases de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sgbd-frente-a-sistemas-de-gestion-de-archivos">1.5 SGBD frente a sistemas de gestión de archivos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#desarrollo-de-la-base-de-datos">1.6 Desarrollo de la base de datos</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arquitectura-e-independencia-de-datos">2. Arquitectura e independencia de datos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arquitectura-ansi-sparc">2.1 Arquitectura ANSI/SPARC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#independencia-de-datos">2.2 Independencia de datos</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-de-datos">3. Modelos de datos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#que-es-un-modelo-de-datos">3.1 Qué es un modelo de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tipos-de-modelos-de-datos">3.2 Tipos de modelos de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-relacional">3.3 Modelo relacional</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-semiestructurado">3.4 Modelo semiestructurado</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-jerarquico-y-en-red">3.5 Modelos jerárquico y en red</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-entidad-relacion">3.6 Modelo Entidad-Relación</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uml-en-bases-de-datos">3.7 UML en bases de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-nosql">3.8 Modelos NoSQL</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#el-sgbd-en-funcionamiento">4. El SGBD en funcionamiento</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-la-base-de-datos-y-diccionario-de-datos">4.1 Creación de la base de datos y diccionario de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones-del-administrador-de-la-base-de-datos">4.2 Funciones del administrador de la base de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gestion-de-transacciones">4.3 Gestión de transacciones</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estructura-de-un-sgbd">4.4 Estructura de un SGBD</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen">Resumen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicios-de-autoevaluacion">Ejercicios de autoevaluación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bibliografia">Bibliografía</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursos">Recursos</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="tema-1-introduccion-a-las-bases-de-datos">
+<h1>Tema 1. Introducción a las bases de datos<a class="headerlink" href="#tema-1-introduccion-a-las-bases-de-datos" title="Link to this heading">#</a></h1>
+<p>Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería</p>
+<p>Bases de datos. Grado en Ingeniería Informática. Universidad de Almería</p>
+<hr class="docutils" />
+<p>Este tema presenta los conceptos sobre los que se apoya el resto de la asignatura: qué es una base de datos, qué hace el software que la gestiona, cómo se organiza ese software por niveles y con qué modelos describimos los datos. Termina con una visión del SGBD en funcionamiento: cómo se crea una base de datos, qué hace su administrador, cómo se protegen las operaciones mediante transacciones y qué componentes tiene un SGBD.</p>
+<p><strong>Objetivos del tema.</strong> Al terminar este tema deberías ser capaz de:</p>
+<ul class="simple">
+<li><p>Distinguir entre dato, base de datos, sistema gestor de bases de datos (SGBD) y sistema de bases de datos.</p></li>
+<li><p>Enumerar las funciones de un SGBD y explicar qué problemas de los sistemas de archivos resuelve.</p></li>
+<li><p>Describir los tres niveles de la arquitectura ANSI/SPARC y los dos tipos de independencia de datos.</p></li>
+<li><p>Reconocer los principales modelos de datos y saber cuándo se usa cada uno.</p></li>
+<li><p>Explicar las propiedades ACID de las transacciones y las tareas del administrador de la base de datos.</p></li>
+</ul>
+<p><strong>Duración estimada:</strong> 3 horas.</p>
+<p><strong>Presentación del tema:</strong> <a class="reference download internal" download="" href="../../../_downloads/37343cdcaaebadae640fcb456293dd3e/tema1-presentacion.pdf"><span class="xref download myst">Tema 1. Introducción a las bases de datos (PDF)</span></a></p>
+<section id="bases-de-datos-y-sgbd">
+<h2>1. Bases de datos y SGBD<a class="headerlink" href="#bases-de-datos-y-sgbd" title="Link to this heading">#</a></h2>
+<section id="las-bases-de-datos-estan-en-todas-partes">
+<h3>1.1 Las bases de datos están en todas partes<a class="headerlink" href="#las-bases-de-datos-estan-en-todas-partes" title="Link to this heading">#</a></h3>
+<p>Piensa en lo que has hecho hoy. Quizá has consultado una nota en el campus virtual, has pagado con el móvil, has comprado algo por Internet o has visto una serie en una plataforma de streaming. Detrás de todas esas acciones hay una base de datos que guarda información y la devuelve en milisegundos: tus calificaciones, el saldo de tu cuenta, el catálogo de productos, el punto exacto en que dejaste el último capítulo.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../../_images/mundo-bd.png"><img alt="Una base de datos en el centro rodeada de servicios que la usan: campus virtual, banca online, comercio electrónico, redes sociales, streaming y apps móviles." src="../../../_images/mundo-bd.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 1 </span><span class="caption-text">Las bases de datos están detrás de casi cualquier servicio que usamos a diario.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Las organizaciones no solo <em>guardan</em> sus datos en bases de datos: <strong>basan su actividad en ellas</strong>. Una universidad no puede matricular a un estudiante, un banco no puede hacer una transferencia y una tienda online no puede servir un pedido si su base de datos no está disponible. Por eso se dice que la base de datos es el <strong>núcleo de los sistemas de información</strong> de una organización.</p>
+</section>
+<section id="datos-bases-de-datos-y-sgbd">
+<h3>1.2 Datos, bases de datos y SGBD<a class="headerlink" href="#datos-bases-de-datos-y-sgbd" title="Link to this heading">#</a></h3>
+<p>Conviene fijar desde el principio tres conceptos que se usan continuamente y que a veces se confunden.</p>
+<dl class="simple myst">
+<dt>Dato</dt><dd><p>Un hecho aislado que se puede registrar. Por ejemplo, «el saldo de la cuenta 12 es 100 €». Un dato por sí solo tiene poco valor: lo adquiere al relacionarse con otros (de quién es la cuenta, qué movimientos ha tenido).</p>
+</dd>
+<dt>Base de datos</dt><dd><p>Un conjunto de datos <strong>relacionados</strong> entre sí que <strong>persisten</strong> durante un periodo de tiempo. Por ejemplo, los clientes, cuentas y movimientos de un banco. Las dos palabras en negrita son importantes: los datos de una base de datos no son una colección arbitraria, sino que describen una parte del mundo real (un banco, una universidad, una biblioteca), y no desaparecen al apagar el ordenador.</p>
+</dd>
+<dt>Sistema Gestor de Bases de Datos (SGBD)</dt><dd><p>El software que facilita <strong>definir</strong>, <strong>construir</strong> y <strong>manipular</strong> la base de datos. En inglés se llama <em>Database Management System</em> (DBMS). Ejemplos: MySQL, PostgreSQL, Oracle, SQL Server o MongoDB.</p>
+</dd>
+</dl>
+<p>Las tres tareas que facilita un SGBD son:</p>
+<ul class="simple">
+<li><p><strong>Definir</strong> la base de datos: indicar qué datos se van a guardar, de qué tipo son y qué restricciones deben cumplir. Por ejemplo, que una cuenta tiene un número, un titular y un saldo, y que el número no se puede repetir.</p></li>
+<li><p><strong>Construir</strong> la base de datos: almacenar los datos en un soporte controlado por el SGBD.</p></li>
+<li><p><strong>Manipular</strong> la base de datos: consultar los datos, añadir datos nuevos, modificarlos y borrarlos.</p></li>
+</ul>
+<p>En esta asignatura usaremos <strong>MySQL</strong> como SGBD. En el <a class="reference internal" href="../../Labs/Lab00/entorno.html"><span class="std std-doc">Lab 00</span></a> tienes el entorno preparado para trabajar con él desde Jupyter.</p>
+</section>
+<section id="funciones-de-un-sgbd">
+<h3>1.3 Funciones de un SGBD<a class="headerlink" href="#funciones-de-un-sgbd" title="Link to this heading">#</a></h3>
+<p>Un SGBD hace mucho más que guardar datos. Sus funciones principales son:</p>
+<ol class="arabic simple">
+<li><p><strong>Definir.</strong> Permite crear bases de datos y especificar sus esquemas (su estructura) mediante un lenguaje especializado, el <strong>DDL</strong> (<em>Data Definition Language</em>, lenguaje de definición de datos).</p></li>
+<li><p><strong>Manipular.</strong> Permite consultar y modificar los datos mediante un <strong>DML</strong> (<em>Data Manipulation Language</em>, lenguaje de manipulación de datos). En los SGBD relacionales, DDL y DML forman parte del mismo lenguaje: <strong>SQL</strong>.</p></li>
+<li><p><strong>Almacenar.</strong> Guarda grandes volúmenes de datos (miles de millones de filas no son raros) y permite acceder a ellos de forma eficiente, por ejemplo mediante índices.</p></li>
+<li><p><strong>Recuperar.</strong> Si se produce un fallo (un corte de luz, un error del disco, la caída del servidor), el SGBD es capaz de devolver la base de datos a un estado correcto.</p></li>
+<li><p><strong>Controlar la concurrencia.</strong> Muchos usuarios trabajan a la vez sobre los mismos datos. El SGBD agrupa las operaciones en <strong>transacciones</strong> y evita que se interfieran entre sí.</p></li>
+<li><p><strong>Proteger.</strong> Controla quién puede ver o modificar cada dato mediante usuarios y permisos.</p></li>
+</ol>
+</section>
+<section id="sistema-de-bases-de-datos">
+<h3>1.4 Sistema de bases de datos<a class="headerlink" href="#sistema-de-bases-de-datos" title="Link to this heading">#</a></h3>
+<p>Un <strong>sistema de bases de datos</strong> es el conjunto formado por:</p>
+<ul class="simple">
+<li><p>la base de datos,</p></li>
+<li><p>el SGBD, y</p></li>
+<li><p>los programas que interactúan con el SGBD.</p></li>
+</ul>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../../../_images/sistema-bd.png"><img alt="El usuario se comunica con un programa de usuario, que se comunica con el SGBD, que accede a la definición de los datos y a los datos." src="../../../_images/sistema-bd.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 2 </span><span class="caption-text">Componentes de un sistema de bases de datos.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>El usuario nunca accede directamente a los ficheros donde se guardan los datos: lo hace siempre a través de un programa (una aplicación web, una app móvil, una herramienta como MySQL Workbench o un cuaderno Jupyter), y ese programa se comunica con el SGBD. Observa también en la figura que el SGBD guarda <strong>dos tipos de información</strong>: los propios datos y la <strong>definición de los datos</strong> (los metadatos: qué tablas hay, qué columnas tienen, de qué tipo son…). Volveremos a esta idea al hablar del diccionario de datos.</p>
+</section>
+<section id="sgbd-frente-a-sistemas-de-gestion-de-archivos">
+<h3>1.5 SGBD frente a sistemas de gestión de archivos<a class="headerlink" href="#sgbd-frente-a-sistemas-de-gestion-de-archivos" title="Link to this heading">#</a></h3>
+<p>Antes de los SGBD, las aplicaciones guardaban sus datos directamente en ficheros mediante el <strong>sistema de gestión de archivos</strong> (SGA) del sistema operativo. Cada programa definía el formato de sus propios ficheros y los leía y escribía por su cuenta. Este enfoque plantea varios problemas que los SGBD vinieron a resolver:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Sistema de gestión de archivos</p></th>
+<th class="head"><p>Sistema gestor de bases de datos</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Hay que saber en qué archivos están los datos</p></td>
+<td><p>Se accede por nombre lógico, sin saber dónde se almacenan</p></td>
+</tr>
+<tr class="row-odd"><td><p>No hay esquema, solo un listado de archivos</p></td>
+<td><p>El esquema se guarda en el diccionario de datos</p></td>
+</tr>
+<tr class="row-even"><td><p>No hay lenguaje de consulta</p></td>
+<td><p>Lenguaje declarativo de consulta (SQL)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Problemas con los accesos concurrentes</p></td>
+<td><p>Control de concurrencia mediante transacciones</p></td>
+</tr>
+<tr class="row-even"><td><p>Todos los usuarios ven lo mismo</p></td>
+<td><p>Cada usuario puede tener su propia vista</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Un ejemplo ayuda a verlo. Supongamos que la secretaría de una facultad guarda los estudiantes en un fichero <code class="docutils literal notranslate"><span class="pre">alumnos.csv</span></code> y las notas en <code class="docutils literal notranslate"><span class="pre">notas.csv</span></code>. Para obtener «los estudiantes con alguna asignatura suspensa» hay que escribir un programa que abra ambos ficheros, los recorra y cruce los datos. Si mañana se añade una columna a <code class="docutils literal notranslate"><span class="pre">alumnos.csv</span></code>, todos los programas que leen ese fichero pueden dejar de funcionar. Si dos personas modifican el fichero a la vez, una puede sobrescribir los cambios de la otra. Con un SGBD, la misma pregunta se resuelve con una consulta SQL de pocas líneas, y el SGBD se encarga del formato de almacenamiento, de los accesos simultáneos y de los permisos.</p>
+</section>
+<section id="desarrollo-de-la-base-de-datos">
+<h3>1.6 Desarrollo de la base de datos<a class="headerlink" href="#desarrollo-de-la-base-de-datos" title="Link to this heading">#</a></h3>
+<p>Como la base de datos es el núcleo del sistema de información, es también un <strong>elemento crítico</strong>: un error en su diseño se arrastra a todas las aplicaciones que la usan y es muy costoso de corregir más adelante. Por eso su diseño exige un <strong>análisis exhaustivo de los datos y de los procesos</strong> de la organización.</p>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../../../_images/desarrollo-bd.png"><img alt="El equipo del proyecto en el centro recibe información de dirección, secretaría, profesorado, estudiantes, servicios TIC y biblioteca." src="../../../_images/desarrollo-bd.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 3 </span><span class="caption-text">El equipo del proyecto sintetiza lo que aportan los distintos usuarios (ejemplo: una universidad).</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>En este análisis:</p>
+<ul class="simple">
+<li><p>Los <strong>usuarios con más experiencia</strong> de cada área identifican los procesos, las actividades y las entidades que manejan. En una universidad, la secretaría conoce el proceso de matrícula, el profesorado conoce la evaluación y la biblioteca conoce los préstamos.</p></li>
+<li><p>El <strong>equipo del proyecto</strong> sintetiza toda esa información en un modelo del negocio y en una estructura de la información común para toda la organización.</p></li>
+</ul>
+<p>Las técnicas para hacer este diseño de forma sistemática (el modelo Entidad-Relación y el paso al modelo relacional) se estudian en los temas siguientes.</p>
+</section>
+</section>
+<section id="arquitectura-e-independencia-de-datos">
+<h2>2. Arquitectura e independencia de datos<a class="headerlink" href="#arquitectura-e-independencia-de-datos" title="Link to this heading">#</a></h2>
+<section id="arquitectura-ansi-sparc">
+<h3>2.1 Arquitectura ANSI/SPARC<a class="headerlink" href="#arquitectura-ansi-sparc" title="Link to this heading">#</a></h3>
+<p>Una de las grandes ventajas de los SGBD es que ofrecen una <strong>visión abstracta de los datos</strong>: ocultan los detalles de cómo se almacenan realmente. La arquitectura <strong>ANSI/SPARC</strong>, propuesta en los años 70 por el comité de estándares estadounidense, organiza esa abstracción en <strong>tres niveles</strong>, cada uno descrito por un esquema:</p>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="../../../_images/ansi-sparc.png"><img alt="Tres niveles: varias vistas en el nivel externo, el nivel conceptual en el centro y el nivel físico abajo." src="../../../_images/ansi-sparc.png" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 4 </span><span class="caption-text">Los tres niveles de la arquitectura ANSI/SPARC.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<dl class="simple myst">
+<dt>Nivel externo</dt><dd><p>Las <strong>vistas</strong> o parcelas de la base de datos que ve cada usuario o aplicación. Cada una se describe con un <strong>esquema externo</strong>. Puede haber muchas.</p>
+</dd>
+<dt>Nivel conceptual</dt><dd><p>Describe <strong>todos los datos</strong> de la organización y las relaciones entre ellos, sin entrar en cómo se almacenan. Se describe con el <strong>esquema conceptual</strong>, y hay uno solo.</p>
+</dd>
+<dt>Nivel interno (físico)</dt><dd><p>Describe <strong>cómo se almacenan</strong> los datos en disco: ficheros, estructuras de almacenamiento, índices… Se describe con el <strong>esquema interno</strong>.</p>
+</dd>
+</dl>
+<p>Veámoslo con la base de datos de una universidad:</p>
+<ul class="simple">
+<li><p><strong>Esquema conceptual:</strong> las tablas <code class="docutils literal notranslate"><span class="pre">Estudiante</span></code>, <code class="docutils literal notranslate"><span class="pre">Asignatura</span></code> y <code class="docutils literal notranslate"><span class="pre">Matricula</span></code>, con todas sus columnas y restricciones.</p></li>
+<li><p><strong>Esquemas externos:</strong> la secretaría ve los datos personales y las matrículas de todos los estudiantes; un profesor ve solo la lista de estudiantes de sus asignaturas; un estudiante ve solo su propio expediente. En SQL, estas vistas se implementan con <code class="docutils literal notranslate"><span class="pre">CREATE</span> <span class="pre">VIEW</span></code> y con permisos.</p></li>
+<li><p><strong>Esquema interno:</strong> en MySQL, cada tabla se guarda en ficheros del motor de almacenamiento InnoDB, organizada como un árbol B+ por la clave primaria, con índices adicionales sobre algunas columnas.</p></li>
+</ul>
+</section>
+<section id="independencia-de-datos">
+<h3>2.2 Independencia de datos<a class="headerlink" href="#independencia-de-datos" title="Link to this heading">#</a></h3>
+<p>La consecuencia más importante de separar los niveles es la <strong>independencia de datos</strong>: la capacidad de modificar un esquema sin afectar a los esquemas de nivel superior. Hay dos tipos.</p>
+<p><strong>Independencia física.</strong> Se puede modificar el esquema interno sin afectar al esquema conceptual. Por ejemplo, si las consultas por apellido son lentas, el administrador puede crear un índice:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_apellidos</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Estudiante</span><span class="w"> </span><span class="p">(</span><span class="n">apellidos</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Las tablas no cambian, las consultas se escriben igual y las aplicaciones no se enteran: simplemente van más rápido.</p>
+<p><strong>Independencia lógica.</strong> Se puede modificar el esquema conceptual sin afectar a los esquemas externos. Por ejemplo, si hay que guardar el correo institucional de cada estudiante:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Estudiante</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Las vistas y los programas que ya existían siguen funcionando, porque no usan la columna nueva.</p>
+<p>La independencia lógica es más difícil de conseguir que la física. Si en lugar de añadir una columna se elimina una que una vista utiliza, esa vista dejará de funcionar. Aun así, los SGBD permiten absorber muchos cambios redefiniendo las vistas sin tocar las aplicaciones.</p>
+<p>Sin independencia de datos, cualquier cambio en el almacenamiento o en la estructura obligaría a revisar y recompilar todas las aplicaciones. Es exactamente el problema que tenían los sistemas de archivos.</p>
+</section>
+</section>
+<section id="modelos-de-datos">
+<h2>3. Modelos de datos<a class="headerlink" href="#modelos-de-datos" title="Link to this heading">#</a></h2>
+<section id="que-es-un-modelo-de-datos">
+<h3>3.1 Qué es un modelo de datos<a class="headerlink" href="#que-es-un-modelo-de-datos" title="Link to this heading">#</a></h3>
+<p>Un <strong>modelo de datos</strong> es una notación para describir los datos. Dicho de forma más precisa, es un conjunto de herramientas para:</p>
+<ol class="arabic simple">
+<li><p><strong>Describir los datos:</strong> qué información se guarda.</p></li>
+<li><p><strong>Expresar las relaciones</strong> entre ellos: cómo se conectan.</p></li>
+<li><p><strong>Establecer la semántica:</strong> qué significa cada dato.</p></li>
+<li><p><strong>Definir restricciones:</strong> qué valores son válidos.</p></li>
+</ol>
+<p>Todo modelo de datos proporciona, además, unas <strong>operaciones</strong> para consultar y modificar los datos. En el modelo relacional, por ejemplo, la estructura son las tablas, las restricciones son las claves y las operaciones son las del álgebra relacional y SQL.</p>
+</section>
+<section id="tipos-de-modelos-de-datos">
+<h3>3.2 Tipos de modelos de datos<a class="headerlink" href="#tipos-de-modelos-de-datos" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Grupo</p></th>
+<th class="head"><p>Modelos</p></th>
+<th class="head"><p>Uso típico</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Los más utilizados</p></td>
+<td><p>Relacional (y sus extensiones objeto-relacionales); semiestructurado (JSON, XML)</p></td>
+<td><p>Sistemas de gestión, intercambio de datos, aplicaciones web</p></td>
+</tr>
+<tr class="row-odd"><td><p>NoSQL</p></td>
+<td><p>Documentos, clave-valor, columnas anchas, grafos</p></td>
+<td><p>Grandes volúmenes distribuidos, estructura flexible</p></td>
+</tr>
+<tr class="row-even"><td><p>Para análisis</p></td>
+<td><p>Multidimensional; vectorial</p></td>
+<td><p>Almacenes de datos; búsqueda semántica e inteligencia artificial</p></td>
+</tr>
+<tr class="row-odd"><td><p>Históricos</p></td>
+<td><p>Jerárquico; red</p></td>
+<td><p>Sistemas antiguos que aún siguen en uso</p></td>
+</tr>
+<tr class="row-even"><td><p>De alto nivel (diseño)</p></td>
+<td><p>Entidad-Relación; UML</p></td>
+<td><p>Diseño conceptual, independiente del SGBD</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>En esta asignatura usaremos el <strong>modelo Entidad-Relación</strong> para el diseño y el <strong>modelo relacional</strong> (con SQL) para la implementación.</p>
+</section>
+<section id="modelo-relacional">
+<h3>3.3 Modelo relacional<a class="headerlink" href="#modelo-relacional" title="Link to this heading">#</a></h3>
+<p>El modelo relacional, propuesto por E. F. Codd en 1970, representa los datos como <strong>filas</strong> (tuplas) de <strong>tablas</strong> (relaciones). Cada columna es un <strong>atributo</strong> y cada fila describe un elemento:</p>
+<p><strong>Tabla <code class="docutils literal notranslate"><span class="pre">Peliculas</span></code></strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>titulo</p></th>
+<th class="head text-right"><p>anio</p></th>
+<th class="head text-right"><p>duracion</p></th>
+<th class="head"><p>genero</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Lo que el viento se llevó</p></td>
+<td class="text-right"><p>1939</p></td>
+<td class="text-right"><p>231</p></td>
+<td><p>drama</p></td>
+</tr>
+<tr class="row-odd"><td><p>La guerra de las galaxias</p></td>
+<td class="text-right"><p>1977</p></td>
+<td class="text-right"><p>124</p></td>
+<td><p>cienciaFicción</p></td>
+</tr>
+<tr class="row-even"><td><p>Wayne’s World</p></td>
+<td class="text-right"><p>1992</p></td>
+<td class="text-right"><p>95</p></td>
+<td><p>comedia</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Su gran ventaja es la sencillez: todo son tablas, y las consultas se expresan de forma <strong>declarativa</strong>, indicando <em>qué</em> queremos y no <em>cómo</em> obtenerlo:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="n">titulo</span><span class="p">,</span><span class="w"> </span><span class="n">anio</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Peliculas</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">anio</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1970</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>El resultado de una consulta es, a su vez, otra tabla:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>titulo</p></th>
+<th class="head text-right"><p>anio</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>La guerra de las galaxias</p></td>
+<td class="text-right"><p>1977</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wayne’s World</p></td>
+<td class="text-right"><p>1992</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>El modelo relacional es el más extendido en los sistemas de gestión y es el protagonista de esta asignatura. Lo estudiaremos con detalle en los temas 3 y 4.</p>
+</section>
+<section id="modelo-semiestructurado">
+<h3>3.4 Modelo semiestructurado<a class="headerlink" href="#modelo-semiestructurado" title="Link to this heading">#</a></h3>
+<p>El modelo semiestructurado representa los datos como <strong>árboles o grafos</strong>. Tiene dos rasgos característicos:</p>
+<ul class="simple">
+<li><p>Los datos son <strong>autodescriptivos</strong>: cada valor va acompañado de su etiqueta, así que no hace falta un esquema separado para interpretarlos.</p></li>
+<li><p>La estructura es <strong>flexible</strong>: no todos los elementos tienen que tener los mismos campos.</p></li>
+</ul>
+<p>Hoy su formato más extendido es <strong>JSON</strong>, el que usan casi todas las API web y bases de datos documentales como MongoDB. <strong>XML</strong> sigue muy presente en documentos, configuración e intercambio entre organizaciones. Fíjate en que la segunda película no tiene duración ni género, algo que en una tabla relacional obligaría a usar valores nulos:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;título&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Star Wars&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;año&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1977</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;duración&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">124</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;género&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sciFi&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;título&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Alien&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;año&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1979</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;Películas&gt;</span>
+<span class="w">  </span><span class="nt">&lt;Película&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Título&gt;</span>Star<span class="w"> </span>Wars<span class="nt">&lt;/Título&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Año&gt;</span>1977<span class="nt">&lt;/Año&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Duración&gt;</span>124<span class="nt">&lt;/Duración&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Género&gt;</span>sciFi<span class="nt">&lt;/Género&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/Película&gt;</span>
+<span class="w">  </span><span class="nt">&lt;Película&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Título&gt;</span>Alien<span class="nt">&lt;/Título&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Año&gt;</span>1979<span class="nt">&lt;/Año&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/Película&gt;</span>
+<span class="nt">&lt;/Películas&gt;</span>
+</pre></div>
+</div>
+<p>Los SGBD relacionales actuales también admiten datos semiestructurados. MySQL, por ejemplo, tiene un tipo de columna <code class="docutils literal notranslate"><span class="pre">JSON</span></code> y funciones para consultarlo.</p>
+</section>
+<section id="modelos-jerarquico-y-en-red">
+<h3>3.5 Modelos jerárquico y en red<a class="headerlink" href="#modelos-jerarquico-y-en-red" title="Link to this heading">#</a></h3>
+<p>Son los modelos de los primeros SGBD, en los años 60 y 70. Los dos guardan los datos en <strong>registros</strong> unidos por <strong>enlaces</strong> (punteros), y se diferencian en la forma de organizarlos.</p>
+<p>En el <strong>modelo jerárquico</strong>, los registros se organizan en <strong>árboles</strong>: cada registro tiene un único padre. El ejemplo más conocido es IMS, de IBM (1966), que se usó en el programa Apolo y todavía funciona en grandes bancos.</p>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="../../../_images/modelo-jerarquico.png"><img alt="Árbol con clientes y sus cuentas; la cuenta 2 aparece duplicada bajo Ángel y bajo Alberto." src="../../../_images/modelo-jerarquico.png" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 5 </span><span class="caption-text">Modelo jerárquico: clientes y sus cuentas.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>El problema aparece cuando un dato tiene dos «padres». La cuenta 2 es compartida por Ángel y Alberto, y en un árbol hay que <strong>duplicarla</strong>. Esa redundancia es peligrosa: si se actualiza el saldo en una copia y no en la otra, la base de datos queda inconsistente.</p>
+<p>En el <strong>modelo en red</strong> (estándar CODASYL, SGBD como IDMS), los registros se organizan en <strong>grafos</strong>: un registro puede tener varios padres, así que la cuenta compartida aparece una sola vez.</p>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="../../../_images/modelo-red.png"><img alt="Clientes a la izquierda y cuentas a la derecha unidos por enlaces; la cuenta 2 está enlazada con Ángel y con Alberto." src="../../../_images/modelo-red.png" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 6 </span><span class="caption-text">Modelo en red: la cuenta 2 se comparte sin duplicarla.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Los dos modelos tenían una limitación común: para consultar los datos, el programador tenía que <strong>navegar</strong> por los enlaces registro a registro y conocer la estructura física. El modelo relacional sustituyó los punteros por valores (las claves) y la navegación por consultas declarativas, y por eso acabó desplazándolos.</p>
+</section>
+<section id="modelo-entidad-relacion">
+<h3>3.6 Modelo Entidad-Relación<a class="headerlink" href="#modelo-entidad-relacion" title="Link to this heading">#</a></h3>
+<p>El modelo Entidad-Relación (E-R), propuesto por P. Chen en 1976, es un <strong>modelo de alto nivel</strong>: sirve para diseñar la base de datos de forma independiente del SGBD que se vaya a usar. Representa la base de datos como:</p>
+<ul class="simple">
+<li><p><strong>Conjuntos de entidades</strong> (rectángulos): los objetos del mundo real sobre los que guardamos información, como actores, películas o estudios.</p></li>
+<li><p><strong>Relaciones</strong> (rombos): las asociaciones entre entidades, como «un actor actúa en una película».</p></li>
+<li><p><strong>Atributos</strong> (óvalos): las propiedades de cada entidad. Los subrayados forman la clave.</p></li>
+</ul>
+<figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="../../../_images/modelo-er.png"><img alt="Diagrama E-R con las entidades Actores, Películas y Estudios y las relaciones Actúa en y Pertenece a." src="../../../_images/modelo-er.png" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 7 </span><span class="caption-text">Diagrama Entidad-Relación de una base de datos de películas.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>La flecha que apunta a <em>Estudios</em> indica que cada película pertenece <strong>como mucho a un</strong> estudio, mientras que un estudio puede tener muchas películas. El modelado conceptual con el modelo E-R se estudia en el Tema 2.</p>
+</section>
+<section id="uml-en-bases-de-datos">
+<h3>3.7 UML en bases de datos<a class="headerlink" href="#uml-en-bases-de-datos" title="Link to this heading">#</a></h3>
+<p>UML (<em>Unified Modeling Language</em>) es el lenguaje estándar de modelado en ingeniería del software. Sus <strong>diagramas de clases</strong> también sirven para diseñar bases de datos, como alternativa al modelo E-R:</p>
+<ul class="simple">
+<li><p>las <strong>clases</strong> equivalen a los conjuntos de entidades, con sus atributos dentro de la caja (PK marca la clave primaria);</p></li>
+<li><p>las <strong>asociaciones</strong> equivalen a las relaciones, y la <strong>multiplicidad</strong> (<code class="docutils literal notranslate"><span class="pre">0..1</span></code>, <code class="docutils literal notranslate"><span class="pre">0..*</span></code>) indica cuántos objetos pueden participar en cada extremo.</p></li>
+</ul>
+<figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="../../../_images/modelo-uml.png"><img alt="Diagrama de clases UML con Estudios, Películas y Actores y sus asociaciones con multiplicidades." src="../../../_images/modelo-uml.png" style="width: 65%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 8 </span><span class="caption-text">El mismo diseño expresado en UML.</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>El diagrama expresa lo mismo que el E-R anterior: una película pertenece a 0 o 1 estudios (<code class="docutils literal notranslate"><span class="pre">0..1</span></code>), un estudio tiene cualquier número de películas (<code class="docutils literal notranslate"><span class="pre">0..*</span></code>) y la relación entre actores y películas es de muchos a muchos.</p>
+</section>
+<section id="modelos-nosql">
+<h3>3.8 Modelos NoSQL<a class="headerlink" href="#modelos-nosql" title="Link to this heading">#</a></h3>
+<p>Con el crecimiento de la Web aparecieron aplicaciones con volúmenes de datos enormes, repartidos entre muchos servidores y con estructuras que cambian con frecuencia. Para ellas surgieron los SGBD <strong>NoSQL</strong> (<em>Not only SQL</em>), que renuncian a parte de las garantías del modelo relacional a cambio de escalabilidad y flexibilidad. Hay cuatro familias principales:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Modelo</p></th>
+<th class="head"><p>Idea</p></th>
+<th class="head"><p>Ejemplo de dato</p></th>
+<th class="head"><p>SGBD</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Documentos</p></td>
+<td><p>Documentos JSON con estructura flexible</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;título&quot;:</span> <span class="pre">&quot;Star</span> <span class="pre">Wars&quot;,</span> <span class="pre">&quot;año&quot;:</span> <span class="pre">1977}</span></code></p></td>
+<td><p>MongoDB</p></td>
+</tr>
+<tr class="row-odd"><td><p>Clave-valor</p></td>
+<td><p>Acceso muy rápido a un valor a partir de su clave</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sesion:42</span> <span class="pre">→</span> <span class="pre">&quot;ana&quot;</span></code></p></td>
+<td><p>Redis</p></td>
+</tr>
+<tr class="row-even"><td><p>Columnas anchas</p></td>
+<td><p>Filas con muchas columnas repartidas entre servidores</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fila</span> <span class="pre">→</span> <span class="pre">col1,</span> <span class="pre">col2,</span> <span class="pre">…</span></code></p></td>
+<td><p>Cassandra</p></td>
+</tr>
+<tr class="row-odd"><td><p>Grafos</p></td>
+<td><p>Nodos y aristas: las relaciones son lo principal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(Ana)-[:SIGUE]-&gt;(Luis)</span></code></p></td>
+<td><p>Neo4j</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Los modelos NoSQL no sustituyen al relacional: lo complementan. Es habitual que una misma organización use un SGBD relacional para su gestión y uno NoSQL para, por ejemplo, la caché de sesiones o un sistema de recomendaciones.</p>
+</section>
+</section>
+<section id="el-sgbd-en-funcionamiento">
+<h2>4. El SGBD en funcionamiento<a class="headerlink" href="#el-sgbd-en-funcionamiento" title="Link to this heading">#</a></h2>
+<section id="creacion-de-la-base-de-datos-y-diccionario-de-datos">
+<h3>4.1 Creación de la base de datos y diccionario de datos<a class="headerlink" href="#creacion-de-la-base-de-datos-y-diccionario-de-datos" title="Link to this heading">#</a></h3>
+<p>Los SGBD ofrecen <strong>lenguajes e interfaces distintos</strong> para cada tipo de usuario: herramientas gráficas, lenguajes de consulta, bibliotecas para lenguajes de programación… Para crear la base de datos se usa el <strong>DDL</strong>:</p>
+<ol class="arabic simple">
+<li><p>Se <strong>especifica el esquema conceptual</strong> con sentencias DDL.</p></li>
+<li><p>El SGBD <strong>compila</strong> esas sentencias.</p></li>
+<li><p>El resultado se guarda en el <strong>diccionario de datos</strong> (también llamado catálogo).</p></li>
+</ol>
+<figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="../../../_images/creacion-bd.png"><img alt="Una sentencia CREATE TABLE pasa por el compilador DDL y su resultado se guarda en el diccionario de datos." src="../../../_images/creacion-bd.png" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 9 </span><span class="caption-text">Las sentencias DDL se compilan y su resultado se guarda en el diccionario de datos.</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>El diccionario de datos <strong>almacena metadatos</strong> (datos sobre los datos): qué tablas existen, qué columnas tienen, de qué tipo son, qué restricciones, índices y permisos hay… El SGBD lo <strong>consulta en cada operación</strong>: antes de ejecutar una consulta comprueba que las tablas y columnas existen, que el usuario tiene permiso y qué índices puede usar.</p>
+<p>En MySQL, el diccionario se puede consultar con SQL mediante las vistas de <code class="docutils literal notranslate"><span class="pre">INFORMATION_SCHEMA</span></code>. Por ejemplo, para ver las columnas de una tabla:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="k">COLUMN_NAME</span><span class="p">,</span><span class="w"> </span><span class="n">DATA_TYPE</span><span class="p">,</span><span class="w"> </span><span class="n">IS_NULLABLE</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">COLUMNS</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">TABLE_SCHEMA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;bd&#39;</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">TABLE_NAME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Peliculas&#39;</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Además del DDL y el DML, los SGBD relacionales incluyen un <strong>DCL</strong> (<em>Data Control Language</em>) para gestionar permisos, con sentencias como <code class="docutils literal notranslate"><span class="pre">GRANT</span></code> y <code class="docutils literal notranslate"><span class="pre">REVOKE</span></code>.</p>
+</section>
+<section id="funciones-del-administrador-de-la-base-de-datos">
+<h3>4.2 Funciones del administrador de la base de datos<a class="headerlink" href="#funciones-del-administrador-de-la-base-de-datos" title="Link to this heading">#</a></h3>
+<p>El <strong>administrador de la base de datos</strong> (DBA, <em>Database Administrator</em>) es la persona o equipo que tiene el <strong>control centralizado</strong> de la base de datos. Sus funciones son:</p>
+<ol class="arabic simple">
+<li><p><strong>Definir el esquema conceptual</strong> con el DDL.</p></li>
+<li><p><strong>Definir el esquema interno:</strong> decidir los índices y las estructuras de almacenamiento para que el sistema tenga un buen rendimiento.</p></li>
+<li><p><strong>Modificar los esquemas</strong> cuando cambian los requisitos de la organización.</p></li>
+<li><p><strong>Gestionar la seguridad:</strong> crear cuentas de usuario y concederles permisos y autorizaciones.</p></li>
+<li><p><strong>Especificar las restricciones de integridad</strong> que deben cumplir los datos (por ejemplo, que el saldo de una cuenta no puede ser negativo).</p></li>
+<li><p><strong>Mantener el sistema en operación:</strong> planificar copias de seguridad, recuperar el sistema tras un fallo y vigilar el rendimiento.</p></li>
+</ol>
+<p>En organizaciones pequeñas estas tareas las suele hacer el propio equipo de desarrollo. En los servicios de bases de datos en la nube, parte de ellas (copias de seguridad, actualizaciones, réplicas) las asume el proveedor.</p>
+</section>
+<section id="gestion-de-transacciones">
+<h3>4.3 Gestión de transacciones<a class="headerlink" href="#gestion-de-transacciones" title="Link to this heading">#</a></h3>
+<p>Las operaciones DML se agrupan en <strong>transacciones</strong>: unidades de trabajo que se ejecutan de forma <strong>atómica</strong> y <strong>aislada</strong> respecto a las demás, y cuyo efecto debe <strong>perdurar</strong> en la base de datos. El ejemplo clásico es una transferencia bancaria de 100 € de la cuenta 1 a la cuenta 2:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">Cuenta</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">Cuenta</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Si el sistema falla entre las dos sentencias, no puede quedar el cargo hecho y el abono sin hacer: o se ejecutan las dos o no se ejecuta ninguna. Las garantías que ofrece un SGBD sobre las transacciones se resumen en las <strong>propiedades ACID</strong>:</p>
+<dl class="simple myst">
+<dt>Atomicidad (<em>Atomicity</em>)</dt><dd><p>La transacción se ejecuta entera o no se ejecuta. Si algo falla a mitad, el SGBD deshace lo que se hubiera hecho (<code class="docutils literal notranslate"><span class="pre">ROLLBACK</span></code>).</p>
+</dd>
+<dt>Consistencia (<em>Consistency</em>)</dt><dd><p>La base de datos pasa de un estado válido a otro válido. Por ejemplo, peticiones concurrentes de compra no pueden dejar un stock negativo.</p>
+</dd>
+<dt>Aislamiento (<em>Isolation</em>)</dt><dd><p>El efecto de una transacción es el mismo que si se ejecutara en solitario, aunque haya otras ejecutándose a la vez.</p>
+</dd>
+<dt>Durabilidad (<em>Durability</em>)</dt><dd><p>Una vez confirmada la transacción (<code class="docutils literal notranslate"><span class="pre">COMMIT</span></code>), su efecto no se pierde, aunque el sistema falle justo después.</p>
+</dd>
+</dl>
+<p>Las transacciones, junto con la seguridad, se estudian a fondo en el Tema 6.</p>
+</section>
+<section id="estructura-de-un-sgbd">
+<h3>4.4 Estructura de un SGBD<a class="headerlink" href="#estructura-de-un-sgbd" title="Link to this heading">#</a></h3>
+<p>Para terminar, veamos cómo encajan todas las piezas dentro de un SGBD.</p>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="../../../_images/estructura-sgbd.png"><img alt="Usuarios, interfaces y componentes internos de un SGBD: precompilador DML, procesador de consultas, compilador DDL, gestor de la base de datos, gestor de archivos, archivos de datos y diccionario de datos." src="../../../_images/estructura-sgbd.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figura 10 </span><span class="caption-text">Estructura de un SGBD.</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Cada tipo de usuario accede al SGBD por una vía distinta:</p>
+<ul class="simple">
+<li><p>Los <strong>usuarios finales</strong> usan <strong>programas de aplicación</strong> ya hechos (la web de matrícula, la app del banco). No necesitan saber que hay una base de datos detrás.</p></li>
+<li><p>Los <strong>programadores de aplicaciones</strong> escriben esos programas en un lenguaje de propósito general (el <em>lenguaje anfitrión</em>: Python, Java…) e incluyen en ellos llamadas al SGBD. El <strong>precompilador DML</strong> traduce esas llamadas y el resultado forma parte del <strong>código objeto</strong> de la aplicación.</p></li>
+<li><p>Los <strong>usuarios avanzados</strong> escriben directamente <strong>consultas</strong> en SQL, que analiza y optimiza el <strong>procesador de consultas</strong>.</p></li>
+<li><p>El <strong>administrador</strong> define el <strong>esquema</strong> con sentencias DDL, que traduce el <strong>compilador DDL</strong> y que se guardan en el <strong>diccionario de datos</strong>.</p></li>
+</ul>
+<p>Todas las peticiones llegan al <strong>gestor de la base de datos</strong>, el corazón del SGBD, que comprueba los permisos y las restricciones, coordina las transacciones y pide los datos al <strong>gestor de archivos</strong>. Este, a su vez, lee y escribe en disco los <strong>archivos de datos</strong>. El gestor de la base de datos consulta continuamente el <strong>diccionario de datos</strong>, que también reside en disco.</p>
+</section>
+</section>
+<section id="resumen">
+<h2>Resumen<a class="headerlink" href="#resumen" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Una <strong>base de datos</strong> es un conjunto de datos relacionados que persisten en el tiempo. El <strong>SGBD</strong> es el software que permite definirla, construirla y manipularla, y el <strong>sistema de bases de datos</strong> incluye además los programas que la usan.</p></li>
+<li><p>Los SGBD resuelven los problemas de los <strong>sistemas de archivos</strong>: acceso por nombre lógico, esquema explícito, lenguaje de consulta, control de concurrencia y vistas por usuario.</p></li>
+<li><p>La <strong>arquitectura ANSI/SPARC</strong> separa tres niveles (externo, conceptual e interno). Esa separación proporciona <strong>independencia física</strong> y <strong>lógica</strong> de los datos.</p></li>
+<li><p>Un <strong>modelo de datos</strong> sirve para describir datos, relaciones, semántica y restricciones. El <strong>relacional</strong> es el más extendido; el <strong>E-R</strong> y <strong>UML</strong> se usan para el diseño, y los modelos <strong>semiestructurado</strong> y <strong>NoSQL</strong> dan flexibilidad y escalabilidad.</p></li>
+<li><p>El <strong>DDL</strong> define el esquema, que se guarda en el <strong>diccionario de datos</strong>; el <strong>DML</strong> consulta y modifica los datos. El <strong>DBA</strong> tiene el control centralizado de la base de datos.</p></li>
+<li><p>Las <strong>transacciones</strong> garantizan las propiedades <strong>ACID</strong>: atomicidad, consistencia, aislamiento y durabilidad.</p></li>
+</ul>
+</section>
+<section id="ejercicios-de-autoevaluacion">
+<h2>Ejercicios de autoevaluación<a class="headerlink" href="#ejercicios-de-autoevaluacion" title="Link to this heading">#</a></h2>
+<p><strong>Ejercicio 1.</strong> Explica con tus palabras la diferencia entre una base de datos, un SGBD y un sistema de bases de datos. Pon un ejemplo de cada uno relacionado con la Universidad de Almería.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">La <strong>base de datos</strong> son los datos de la universidad: estudiantes, asignaturas, matrículas, calificaciones… El <strong>SGBD</strong> es el software que los gestiona, por ejemplo Oracle o MySQL. El <strong>sistema de bases de datos</strong> es el conjunto completo: esa base de datos, el SGBD y las aplicaciones que la usan, como la web de matrícula o el campus virtual.</p>
+</div>
+</details><p><strong>Ejercicio 2.</strong> Una empresa guarda sus pedidos en hojas de cálculo que comparten varios empleados por correo electrónico. Identifica al menos tres problemas de este enfoque y explica cómo los resolvería un SGBD.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Algunos problemas: <strong>varias copias</strong> del mismo fichero que se desincronizan (redundancia e inconsistencia); <strong>accesos concurrentes</strong>, porque dos empleados modifican el mismo pedido y uno pierde sus cambios; <strong>no hay lenguaje de consulta</strong>, así que una pregunta como «pedidos pendientes de clientes de Almería» exige filtrar a mano; <strong>no hay control de acceso</strong>, porque cualquiera que reciba el fichero ve todos los datos; y <strong>no hay recuperación ante fallos</strong>. Un SGBD mantiene una única copia de los datos, controla la concurrencia con transacciones, ofrece SQL para consultar, gestiona usuarios y permisos y permite recuperar el sistema mediante copias de seguridad.</p>
+</div>
+</details><p><strong>Ejercicio 3.</strong> Indica si cada uno de estos cambios pone a prueba la independencia física o la lógica: (a) mover la base de datos a un disco SSD más rápido; (b) dividir la tabla <code class="docutils literal notranslate"><span class="pre">Cliente</span></code> en <code class="docutils literal notranslate"><span class="pre">Cliente</span></code> y <code class="docutils literal notranslate"><span class="pre">DireccionCliente</span></code>; (c) crear un índice sobre la columna <code class="docutils literal notranslate"><span class="pre">fecha</span></code> de <code class="docutils literal notranslate"><span class="pre">Pedido</span></code>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">(a) <strong>Física</strong>: cambia el almacenamiento, no el esquema conceptual. (b) <strong>Lógica</strong>: cambia el esquema conceptual; las vistas que usaban <code class="docutils literal notranslate"><span class="pre">Cliente</span></code> tendrán que redefinirse (por ejemplo, como una combinación de las dos tablas) para que las aplicaciones no se vean afectadas. (c) <strong>Física</strong>: un índice es parte del esquema interno.</p>
+</div>
+</details><p><strong>Ejercicio 4.</strong> ¿Qué modelo de datos elegirías para cada caso? (a) La contabilidad de una empresa; (b) la red de «seguidores» de una red social; (c) el catálogo de una tienda online en la que cada tipo de producto tiene atributos distintos; (d) el diseño inicial de la base de datos de una biblioteca, antes de elegir SGBD.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">(a) <strong>Relacional</strong>: datos muy estructurados y necesidad de transacciones ACID. (b) <strong>Grafos</strong>: lo importante son las relaciones entre usuarios. (c) <strong>Documentos</strong> (o semiestructurado): cada producto puede tener campos distintos. (d) <strong>Entidad-Relación</strong> o <strong>UML</strong>: son modelos de alto nivel, independientes del SGBD.</p>
+</div>
+</details><p><strong>Ejercicio 5.</strong> En la transferencia bancaria de la sección 4.3, ¿qué propiedad ACID se vería comprometida en cada caso? (a) Se cae el servidor después del primer <code class="docutils literal notranslate"><span class="pre">UPDATE</span></code>; (b) otra transacción lee el saldo de la cuenta 1 entre los dos <code class="docutils literal notranslate"><span class="pre">UPDATE</span></code> y lo usa para conceder un préstamo; (c) tras el <code class="docutils literal notranslate"><span class="pre">COMMIT</span></code>, un corte de luz hace que se pierda la transferencia.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">(a) <strong>Atomicidad</strong>: el cargo se habría hecho sin el abono. (b) <strong>Aislamiento</strong>: la otra transacción ha visto un estado intermedio. (c) <strong>Durabilidad</strong>: una transacción confirmada no puede perderse.</p>
+</div>
+</details></section>
+<section id="bibliografia">
+<h2>Bibliografía<a class="headerlink" href="#bibliografia" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>H. Garcia-Molina, J. D. Ullman, J. Widom. <em>Database Systems: The Complete Book</em>, 2.ª ed. Pearson, 2009. Capítulo 1.</p></li>
+<li><p>A. Silberschatz, H. F. Korth, S. Sudarshan. <em>Database System Concepts</em>, 7.ª ed. McGraw-Hill, 2020. Capítulo 1.</p></li>
+<li><p>R. Elmasri, S. B. Navathe. <em>Fundamentals of Database Systems</em>, 7.ª ed. Pearson, 2016. Capítulos 1 y 2.</p></li>
+<li><p><a class="reference external" href="https://dev.mysql.com/doc/refman/8.4/en/">Documentación de MySQL 8.4</a>.</p></li>
+</ul>
+</section>
+<section id="recursos">
+<h2>Recursos<a class="headerlink" href="#recursos" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="../../../_downloads/37343cdcaaebadae640fcb456293dd3e/tema1-presentacion.pdf"><span class="xref download myst">Presentación del tema (PDF)</span></a></p></li>
+<li><p><a class="reference internal" href="../../Labs/Lab00/entorno.html"><span class="std std-doc">Lab 00. Entorno de trabajo</span></a>: MySQL y Jupyter para probar las sentencias SQL de este tema.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/Docs/Tema1"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../Labs/Lab00/entorno.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">Lab 00. Configuración del entorno de trabajo</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../Tema2/tema2.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Tema 2. Modelado conceptual de bases de datos</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bases-de-datos-y-sgbd">1. Bases de datos y SGBD</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#las-bases-de-datos-estan-en-todas-partes">1.1 Las bases de datos están en todas partes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#datos-bases-de-datos-y-sgbd">1.2 Datos, bases de datos y SGBD</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones-de-un-sgbd">1.3 Funciones de un SGBD</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sistema-de-bases-de-datos">1.4 Sistema de bases de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sgbd-frente-a-sistemas-de-gestion-de-archivos">1.5 SGBD frente a sistemas de gestión de archivos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#desarrollo-de-la-base-de-datos">1.6 Desarrollo de la base de datos</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arquitectura-e-independencia-de-datos">2. Arquitectura e independencia de datos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arquitectura-ansi-sparc">2.1 Arquitectura ANSI/SPARC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#independencia-de-datos">2.2 Independencia de datos</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-de-datos">3. Modelos de datos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#que-es-un-modelo-de-datos">3.1 Qué es un modelo de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tipos-de-modelos-de-datos">3.2 Tipos de modelos de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-relacional">3.3 Modelo relacional</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-semiestructurado">3.4 Modelo semiestructurado</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-jerarquico-y-en-red">3.5 Modelos jerárquico y en red</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-entidad-relacion">3.6 Modelo Entidad-Relación</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uml-en-bases-de-datos">3.7 UML en bases de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-nosql">3.8 Modelos NoSQL</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#el-sgbd-en-funcionamiento">4. El SGBD en funcionamiento</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creacion-de-la-base-de-datos-y-diccionario-de-datos">4.1 Creación de la base de datos y diccionario de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones-del-administrador-de-la-base-de-datos">4.2 Funciones del administrador de la base de datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gestion-de-transacciones">4.3 Gestión de transacciones</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estructura-de-un-sgbd">4.4 Estructura de un SGBD</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen">Resumen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ejercicios-de-autoevaluacion">Ejercicios de autoevaluación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bibliografia">Bibliografía</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursos">Recursos</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

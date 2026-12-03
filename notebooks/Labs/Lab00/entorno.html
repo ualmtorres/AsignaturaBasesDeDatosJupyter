@@ -1,0 +1,769 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lab 00. Configuración del entorno de trabajo &#8212; Bases de datos</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=3b0a4402" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/Labs/Lab00/entorno';</script>
+    <link rel="index" title="Índice" href="../../../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../../../search.html" />
+    <link rel="next" title="Tema 1. Introducción a las bases de datos" href="../../Docs/Tema1/tema1.html" />
+    <link rel="prev" title="Bases de datos" href="../../intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/di.png" class="logo__image only-light" alt="Bases de datos - Home"/>
+    <script>document.write(`<img src="../../../_static/di.png" class="logo__image only-dark" alt="Bases de datos - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Búsqueda</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Bases de datos
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Antes de comenzar</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Lab 00. Configuración del entorno de trabajo</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo docente</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema1/tema1.html">Tema 1. Introducción a las bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema2/tema2.html">Tema 2. Modelado conceptual de bases de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema3/tema3.html">Tema 3. Modelo relacional</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Docs/Tema4/tema4.html">Tema 4. Lenguajes de consulta: SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Docs/Tema4/sql-tutorial.html">Tutorial interactivo de SQL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema5/tema5.html">Tema 5. Diseño de bases de datos relacionales mediante normalización</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Docs/Tema6/tema6.html">Tema 6. Transacciones y seguridad</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grupo de trabajo</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab01/lab01.html">Lab 01. Desarrollo de bases de datos con Microsoft Access</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab01/actividad.html">Lab 01. Actividad. Aplicación de gestión de una biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab02/lab02.html">Lab 02. Diseño de bases de datos con MySQL Workbench</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab02/actividad.html">Lab 02. Actividad. Migración a MySQL y ampliación de la base de datos de la biblioteca</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Lab03/lab03.html">Lab 03. SQL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Lab03/sql-consultas.html">Lab 03. Actividad. Consultas SQL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Lab03/sql-procedures-triggers.html">Lab 03. Actividad. Procedimientos almacenados y triggers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../Lab04/lab04.html">Lab 04. Creación de una API REST para MySQL con FastAPI</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Licencia</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../LICENSE.html">Licencia</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/ualmtorres/AsignaturaBasesDeDatosJupyter" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Repositorio de origen"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/notebooks/Labs/Lab00/entorno.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lab 00. Configuración del entorno de trabajo</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyter-notebook">Jupyter Notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#puesta-en-marcha-del-entorno-con-docker">Puesta en marcha del entorno con Docker</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comprobacion-de-dependencias">Comprobación de dependencias</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extension-sql-en-jupyter">Extensión SQL en Jupyter</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uri-de-conexion">URI de conexión</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#primeras-consultas">Primeras consultas</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resultados-como-dataframe-de-pandas">Resultados como <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> de pandas</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ejecucion-de-scripts-sql-completos">Ejecución de scripts SQL completos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limpieza">Limpieza</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#otras-opciones-de-trabajo">Otras opciones de trabajo</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab-00-configuracion-del-entorno-de-trabajo">
+<h1>Lab 00. Configuración del entorno de trabajo<a class="headerlink" href="#lab-00-configuracion-del-entorno-de-trabajo" title="Link to this heading">#</a></h1>
+<p>Manuel Torres</p>
+<p>Bases de datos. Grado en Ingeniería Informática. Universidad de Almería</p>
+<hr class="docutils" />
+<p>En este laboratorio se prepara el entorno de trabajo de la asignatura: un entorno Docker con JupyterLab y un servidor MySQL. Este mismo notebook sirve para comprobar que todo funciona: si puedes ejecutar todas sus celdas sin errores, el entorno está listo para el resto de laboratorios.</p>
+<p><strong>Objetivos</strong></p>
+<ul class="simple">
+<li><p>Poner en marcha el entorno de la asignatura con Docker Compose.</p></li>
+<li><p>Conocer el funcionamiento básico de los notebooks de Jupyter.</p></li>
+<li><p>Conectarse a MySQL desde un notebook con la extensión <code class="docutils literal notranslate"><span class="pre">jupysql</span></code>.</p></li>
+<li><p>Ejecutar consultas SQL y scripts SQL completos desde un notebook.</p></li>
+</ul>
+<section id="jupyter-notebook">
+<h2>Jupyter Notebook<a class="headerlink" href="#jupyter-notebook" title="Link to this heading">#</a></h2>
+<p>Jupyter Notebook es una herramienta interactiva que permite combinar en un único documento texto, código y los resultados de su ejecución. Un <em>notebook</em> está formado por <em>celdas</em>:</p>
+<ul class="simple">
+<li><p><strong>Celdas Markdown</strong>: texto con formato, como esta.</p></li>
+<li><p><strong>Celdas de código</strong>: código Python que se ejecuta pulsando <code class="docutils literal notranslate"><span class="pre">Mayús</span> <span class="pre">+</span> <span class="pre">Intro</span></code>. El resultado aparece justo debajo de la celda.</p></li>
+</ul>
+<p>Con la extensión <code class="docutils literal notranslate"><span class="pre">jupysql</span></code>, las celdas que empiezan por <code class="docutils literal notranslate"><span class="pre">%%sql</span></code> se envían directamente a la base de datos, lo que permite escribir y probar consultas SQL en el mismo documento en el que se explican.</p>
+<p>Todos los laboratorios de la asignatura están en la carpeta <code class="docutils literal notranslate"><span class="pre">notebooks</span></code> del repositorio y se pueden abrir y ejecutar desde JupyterLab.</p>
+</section>
+<section id="puesta-en-marcha-del-entorno-con-docker">
+<h2>Puesta en marcha del entorno con Docker<a class="headerlink" href="#puesta-en-marcha-del-entorno-con-docker" title="Link to this heading">#</a></h2>
+<p><strong>Requisitos</strong>: <a class="reference external" href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a> (o Docker Engine con Docker Compose) y Git.</p>
+<ol class="arabic">
+<li><p>Clonar el repositorio de la asignatura.</p></li>
+<li><p>Abrir un terminal en la carpeta <code class="docutils literal notranslate"><span class="pre">setup-environment</span></code> y levantar el entorno:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</pre></div>
+</div>
+<p>La primera vez se construye la imagen de Jupyter, lo que puede tardar unos minutos.</p>
+</li>
+<li><p>Abrir JupyterLab en <a class="reference external" href="http://localhost:8888">http://localhost:8888</a> (no pide contraseña). La carpeta <code class="docutils literal notranslate"><span class="pre">work</span></code> contiene los notebooks de la asignatura.</p></li>
+</ol>
+<p>El entorno ofrece estos servicios:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Servicio</p></th>
+<th class="head"><p>Desde el navegador o tu equipo</p></th>
+<th class="head"><p>Desde los notebooks</p></th>
+<th class="head"><p>Credenciales</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>JupyterLab</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">http://localhost:8888</span></code></p></td>
+<td><p></p></td>
+<td><p>sin contraseña</p></td>
+</tr>
+<tr class="row-odd"><td><p>MySQL 8.4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">localhost:3306</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mysql:3306</span></code></p></td>
+<td><p>usuario <code class="docutils literal notranslate"><span class="pre">bd</span></code>, contraseña <code class="docutils literal notranslate"><span class="pre">bd</span></code> (<code class="docutils literal notranslate"><span class="pre">root</span></code>/<code class="docutils literal notranslate"><span class="pre">bd</span></code> como administrador)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Desde los notebooks el servidor MySQL se llama <code class="docutils literal notranslate"><span class="pre">mysql</span></code>, que es el nombre del servicio en <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code>. Desde tu equipo (por ejemplo, desde MySQL Workbench en el Lab 02) el servidor está en <code class="docutils literal notranslate"><span class="pre">localhost</span></code>, puerto <code class="docutils literal notranslate"><span class="pre">3306</span></code>.</p>
+<p>Para detener el entorno:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w">        </span><span class="c1"># Detiene los contenedores y conserva los datos</span>
+docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"> </span>-v<span class="w">     </span><span class="c1"># Detiene los contenedores y borra los datos de MySQL</span>
+</pre></div>
+</div>
+<p><strong>Nota.</strong> Los cambios que hagas en los notebooks se guardan directamente en la carpeta <code class="docutils literal notranslate"><span class="pre">notebooks</span></code> de tu copia del repositorio, ya que está montada dentro del contenedor de Jupyter.</p>
+</section>
+<section id="comprobacion-de-dependencias">
+<h2>Comprobación de dependencias<a class="headerlink" href="#comprobacion-de-dependencias" title="Link to this heading">#</a></h2>
+<p>Para conectarse a MySQL desde Python se usan <code class="docutils literal notranslate"><span class="pre">SQLAlchemy</span></code> y el controlador <code class="docutils literal notranslate"><span class="pre">PyMySQL</span></code>. La imagen de Jupyter del entorno ya los incluye. Si la celda siguiente se ejecuta sin errores, las dependencias están instaladas:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sqlalchemy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pymysql</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sql</span>  <span class="c1"># jupysql</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SQLAlchemy&quot;</span><span class="p">,</span> <span class="n">sqlalchemy</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;PyMySQL&quot;</span><span class="p">,</span> <span class="n">pymysql</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Si trabajas fuera del entorno Docker y se produce un error de importación, instala las dependencias desde una celda con:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="n">jupysql</span> <span class="n">sqlalchemy</span> <span class="n">pymysql</span> <span class="n">cryptography</span>
+</pre></div>
+</div>
+</section>
+<section id="extension-sql-en-jupyter">
+<h2>Extensión SQL en Jupyter<a class="headerlink" href="#extension-sql-en-jupyter" title="Link to this heading">#</a></h2>
+<p>La extensión se carga con <code class="docutils literal notranslate"><span class="pre">%load_ext</span> <span class="pre">sql</span></code>. A partir de ese momento se puede usar <code class="docutils literal notranslate"><span class="pre">%sql</span></code> para una línea de SQL y <code class="docutils literal notranslate"><span class="pre">%%sql</span></code> al principio de una celda para que toda la celda sea SQL. Con <code class="docutils literal notranslate"><span class="pre">displaylimit</span></code> se fija el número máximo de filas que se muestran en los resultados.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">load_ext</span> sql
+<span class="o">%</span><span class="k">config</span> SqlMagic.displaylimit = 50
+</pre></div>
+</div>
+</div>
+</div>
+<section id="uri-de-conexion">
+<h3>URI de conexión<a class="headerlink" href="#uri-de-conexion" title="Link to this heading">#</a></h3>
+<p>Para conectarse a una base de datos se usa una URI con el formato:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dialecto+controlador://usuario:contraseña@servidor:puerto/base_de_datos
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>El <strong>dialecto</strong> indica el tipo de base de datos (<code class="docutils literal notranslate"><span class="pre">mysql</span></code>, <code class="docutils literal notranslate"><span class="pre">postgresql</span></code>, <code class="docutils literal notranslate"><span class="pre">sqlite</span></code>, …).</p></li>
+<li><p>El <strong>controlador</strong> es la biblioteca Python que se usa para comunicarse con ella (<code class="docutils literal notranslate"><span class="pre">pymysql</span></code> para MySQL).</p></li>
+</ul>
+<p>En el entorno de la asignatura, la conexión a la base de datos <code class="docutils literal notranslate"><span class="pre">bd</span></code> es:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">sql</span> mysql+pymysql://bd:bd@mysql:3306/bd
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Consejo.</strong> Si usas un MySQL instalado en tu equipo (por ejemplo, el de XAMPP) y Jupyter fuera de Docker, la URI sería del tipo <code class="docutils literal notranslate"><span class="pre">mysql+pymysql://root:&#64;localhost:3306/bd</span></code>.</p>
+</section>
+</section>
+<section id="primeras-consultas">
+<h2>Primeras consultas<a class="headerlink" href="#primeras-consultas" title="Link to this heading">#</a></h2>
+<p>Con la conexión establecida podemos crear una tabla, insertar datos y consultarlos:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">sql</span>
+DROP TABLE IF EXISTS Alumno;
+
+CREATE TABLE Alumno (
+    dni       CHAR(9) PRIMARY KEY,
+    nombre    VARCHAR(50) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    curso     TINYINT
+);
+
+INSERT INTO Alumno VALUES
+    (&#39;11111111A&#39;, &#39;Ana&#39;, &#39;García López&#39;, 2),
+    (&#39;22222222B&#39;, &#39;Luis&#39;, &#39;Martínez Ruiz&#39;, 2),
+    (&#39;33333333C&#39;, &#39;Marta&#39;, &#39;Sánchez Gil&#39;, 3);
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">sql</span>
+SELECT *
+FROM Alumno
+ORDER BY apellidos;
+</pre></div>
+</div>
+</div>
+</div>
+<section id="resultados-como-dataframe-de-pandas">
+<h3>Resultados como <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> de pandas<a class="headerlink" href="#resultados-como-dataframe-de-pandas" title="Link to this heading">#</a></h3>
+<p>El resultado de una consulta se puede guardar en una variable y convertir en un <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> de pandas para seguir trabajando con él en Python:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resultado</span> <span class="o">=</span> <span class="o">%</span><span class="k">sql</span> SELECT curso, COUNT(*) AS alumnos FROM Alumno GROUP BY curso
+<span class="n">df</span> <span class="o">=</span> <span class="n">resultado</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+<span class="n">df</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ejecucion-de-scripts-sql-completos">
+<h2>Ejecución de scripts SQL completos<a class="headerlink" href="#ejecucion-de-scripts-sql-completos" title="Link to this heading">#</a></h2>
+<p>En varios laboratorios hay que ejecutar scripts SQL con muchas sentencias (por ejemplo, la creación de la base de datos de la biblioteca en el Lab 03). Para ello usaremos una pequeña función que envía el script completo al servidor:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pymysql</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pymysql.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CLIENT</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ejecutar_script</span><span class="p">(</span><span class="n">ruta</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="s2">&quot;mysql&quot;</span><span class="p">,</span> <span class="n">usuario</span><span class="o">=</span><span class="s2">&quot;bd&quot;</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">&quot;bd&quot;</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Ejecuta en el servidor MySQL un script SQL con varias sentencias.&quot;&quot;&quot;</span>
+    <span class="n">sql</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">ruta</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+    <span class="n">con</span> <span class="o">=</span> <span class="n">pymysql</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">usuario</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="n">password</span><span class="p">,</span> <span class="n">charset</span><span class="o">=</span><span class="s2">&quot;utf8mb4&quot;</span><span class="p">,</span>
+                          <span class="n">client_flag</span><span class="o">=</span><span class="n">CLIENT</span><span class="o">.</span><span class="n">MULTI_STATEMENTS</span><span class="p">,</span> <span class="n">autocommit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">con</span><span class="p">,</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span> <span class="k">as</span> <span class="n">cur</span><span class="p">:</span>
+        <span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">)</span>
+        <span class="k">while</span> <span class="n">cur</span><span class="o">.</span><span class="n">nextset</span><span class="p">():</span>
+            <span class="k">pass</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Script ejecutado: </span><span class="si">{</span><span class="n">ruta</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<span class="n">ejecutar_script</span><span class="p">(</span><span class="s2">&quot;../Lab03/data/biblioteca-schema.sql&quot;</span><span class="p">)</span>
+<span class="n">ejecutar_script</span><span class="p">(</span><span class="s2">&quot;../Lab03/data/biblioteca-datos.sql&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">sql</span>
+SELECT table_name, table_rows
+FROM information_schema.tables
+WHERE table_schema = &#39;PrestamosBiblioteca&#39;
+ORDER BY table_name;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="limpieza">
+<h2>Limpieza<a class="headerlink" href="#limpieza" title="Link to this heading">#</a></h2>
+<p>Para terminar, eliminamos la tabla de prueba:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">sql</span>
+DROP TABLE IF EXISTS Alumno;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="otras-opciones-de-trabajo">
+<h2>Otras opciones de trabajo<a class="headerlink" href="#otras-opciones-de-trabajo" title="Link to this heading">#</a></h2>
+<p>Si no puedes usar Docker, hay otras alternativas:</p>
+<ul class="simple">
+<li><p><strong>Jupyter y MySQL locales</strong>: instala JupyterLab (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">jupyterlab</span> <span class="pre">jupysql</span> <span class="pre">pymysql</span> <span class="pre">cryptography</span></code>) y usa un servidor MySQL local, como el de XAMPP. Solo hay que cambiar el servidor, el usuario y la contraseña en la URI de conexión.</p></li>
+<li><p><strong>Entorno online</strong>: abre los notebooks en Google Colab y conéctate a un servidor MySQL en la nube (por ejemplo, el plan gratuito de <a class="reference external" href="https://aiven.io/mysql">Aiven</a>).</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/Labs/Lab00"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../intro.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">Bases de datos</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../Docs/Tema1/tema1.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Tema 1. Introducción a las bases de datos</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyter-notebook">Jupyter Notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#puesta-en-marcha-del-entorno-con-docker">Puesta en marcha del entorno con Docker</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comprobacion-de-dependencias">Comprobación de dependencias</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extension-sql-en-jupyter">Extensión SQL en Jupyter</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uri-de-conexion">URI de conexión</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#primeras-consultas">Primeras consultas</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resultados-como-dataframe-de-pandas">Resultados como <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> de pandas</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ejecucion-de-scripts-sql-completos">Ejecución de scripts SQL completos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limpieza">Limpieza</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#otras-opciones-de-trabajo">Otras opciones de trabajo</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Manuel Torres, Manuel Muñoz - Departamento de Informática - Universidad de Almería
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
